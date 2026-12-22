@@ -1,22 +1,29 @@
 {
  "4cytepathology": {
   "file": "4cyte-pathology.png",
-  "fit": "icon",
-  "credit": "4Cyte Pathology site icon",
+  "fit": "contain",
+  "credit": "4Cyte Pathology website logo",
   "license": "trademark",
   "page": "https://www.4cyte.com.au/"
  },
  "4wdsupacentre": {
   "file": "4wd-supacentre.png",
-  "fit": "icon",
-  "credit": "4WD Supacentre site icon",
+  "fit": "contain",
+  "credit": "4WD Supacentre website logo",
   "license": "trademark",
   "page": "https://www.4wdsupacentre.com.au/"
  },
+ "actcourtstranscriptprovider": {
+  "file": "act-courts-transcript-provider-epiq.png",
+  "fit": "contain",
+  "credit": "ACT courts transcript provider website logo",
+  "license": "trademark",
+  "page": "https://www.epiqglobal.com/"
+ },
  "alburywodongahealth": {
   "file": "albury-wodonga-health.png",
-  "fit": "icon",
-  "credit": "Albury Wodonga Health site icon",
+  "fit": "contain",
+  "credit": "Albury Wodonga Health website logo",
   "license": "trademark",
   "page": "https://www.awh.org.au/"
  },
@@ -29,8 +36,8 @@
  },
  "alphah": {
   "file": "alpha-h.png",
-  "fit": "icon",
-  "credit": "Alpha-H site icon",
+  "fit": "contain",
+  "credit": "Alpha-H website logo",
   "license": "trademark",
   "page": "https://www.alpha-h.com/"
  },
@@ -50,8 +57,8 @@
  },
  "ascolour": {
   "file": "as-colour.png",
-  "fit": "icon",
-  "credit": "AS Colour site icon",
+  "fit": "contain",
+  "credit": "AS Colour website logo",
   "license": "trademark",
   "page": "https://www.ascolour.com.au/"
  },
@@ -78,15 +85,15 @@
  },
  "australianfinancegroup": {
   "file": "australian-finance-group.png",
-  "fit": "icon",
-  "credit": "Australian Finance Group site icon",
+  "fit": "contain",
+  "credit": "Australian Finance Group website logo",
   "license": "trademark",
   "page": "https://www.afgonline.com.au/"
  },
  "australianunions": {
-  "file": "australian-unions.png",
-  "fit": "icon",
-  "credit": "Australian unions site icon",
+  "file": "australian-unions-union-innovation-hub.png",
+  "fit": "contain",
+  "credit": "Australian unions website logo",
   "license": "trademark",
   "page": "https://www.australianunions.org.au/"
  },
@@ -106,8 +113,8 @@
  },
  "bonds": {
   "file": "bonds.png",
-  "fit": "icon",
-  "credit": "Bonds site icon",
+  "fit": "contain",
+  "credit": "Bonds website logo",
   "license": "trademark",
   "page": "https://www.bonds.com.au/"
  },
@@ -133,24 +140,24 @@
   "page": "https://www.bunnings.com.au/"
  },
  "cabrinihealth": {
-  "file": "cabrini-health.png",
-  "fit": "icon",
-  "credit": "Cabrini Health site icon",
-  "license": "trademark",
+  "file": "cabrini-health.jpg",
+  "fit": "cover",
+  "credit": "Cabrini Health website image",
+  "license": "© owner",
   "page": "https://www.cabrini.com.au/"
  },
  "correctiveservicesnsw": {
   "file": "corrective-services-nsw.png",
-  "fit": "icon",
-  "credit": "Corrective Services NSW site icon",
+  "fit": "contain",
+  "credit": "Corrective Services NSW website logo",
   "license": "trademark",
   "page": "https://www.correctiveservices.dcj.nsw.gov.au/"
  },
  "crownresorts": {
-  "file": "crown-resorts.png",
-  "fit": "icon",
-  "credit": "Crown Resorts site icon",
-  "license": "trademark",
+  "file": "crown-resorts.jpg",
+  "fit": "cover",
+  "credit": "Crown Resorts website image",
+  "license": "© owner",
   "page": "https://www.crownresorts.com.au/"
  },
  "davidjones": {
@@ -162,15 +169,15 @@
  },
  "decjuba": {
   "file": "decjuba.png",
-  "fit": "icon",
-  "credit": "Decjuba site icon",
+  "fit": "contain",
+  "credit": "Decjuba website logo",
   "license": "trademark",
   "page": "https://www.decjuba.com.au/"
  },
  "dickerdata": {
   "file": "dicker-data.png",
-  "fit": "icon",
-  "credit": "Dicker Data site icon",
+  "fit": "contain",
+  "credit": "Dicker Data website logo",
   "license": "trademark",
   "page": "https://www.dickerdata.com.au/"
  },
@@ -181,17 +188,24 @@
   "license": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:DoorDash_Logo.svg"
  },
+ "dyedurhamaustralia": {
+  "file": "dye-durham-australia.png",
+  "fit": "contain",
+  "credit": "Dye & Durham Australia website logo",
+  "license": "trademark",
+  "page": "https://dyedurham.com.au/"
+ },
  "estiahealth": {
   "file": "estia-health.png",
-  "fit": "icon",
-  "credit": "Estia Health site icon",
+  "fit": "contain",
+  "credit": "Estia Health website logo",
   "license": "trademark",
   "page": "https://www.estiahealth.com.au/"
  },
  "forhealth": {
   "file": "forhealth.png",
-  "fit": "icon",
-  "credit": "ForHealth site icon",
+  "fit": "contain",
+  "credit": "ForHealth website logo",
   "license": "trademark",
   "page": "https://www.forhealth.com.au/"
  },
@@ -211,29 +225,29 @@
  },
  "hearingaustralia": {
   "file": "hearing-australia.png",
-  "fit": "icon",
-  "credit": "Hearing Australia site icon",
+  "fit": "contain",
+  "credit": "Hearing Australia website logo",
   "license": "trademark",
   "page": "https://www.hearing.com.au/"
  },
  "hellomolly": {
   "file": "hello-molly.png",
-  "fit": "icon",
-  "credit": "Hello Molly site icon",
+  "fit": "contain",
+  "credit": "Hello Molly website logo",
   "license": "trademark",
   "page": "https://www.hellomolly.com/"
  },
  "henne": {
   "file": "henne.png",
-  "fit": "icon",
-  "credit": "Henne site icon",
+  "fit": "contain",
+  "credit": "Henne website logo",
   "license": "trademark",
   "page": "https://www.henne.com.au/"
  },
  "hostelworld": {
   "file": "hostelworld.png",
-  "fit": "icon",
-  "credit": "Hostelworld site icon",
+  "fit": "contain",
+  "credit": "Hostelworld website logo",
   "license": "trademark",
   "page": "https://www.hostelworld.com/"
  },
@@ -246,8 +260,8 @@
  },
  "industrie": {
   "file": "industrie.png",
-  "fit": "icon",
-  "credit": "Industrie site icon",
+  "fit": "contain",
+  "credit": "Industrie website logo",
   "license": "trademark",
   "page": "https://www.industrie.com.au/"
  },
@@ -266,16 +280,16 @@
   "page": "https://commons.wikimedia.org/wiki/File:JCU_Entrance.jpg"
  },
  "jbhifi": {
-  "file": "jb-hi-fi.png",
-  "fit": "icon",
-  "credit": "JB Hi-Fi site icon",
+  "file": "jb-hi-fi-reviews.png",
+  "fit": "contain",
+  "credit": "JB Hi-Fi website logo",
   "license": "trademark",
   "page": "https://www.jbhifi.com.au/"
  },
  "jumbointeractive": {
-  "file": "jumbo-interactive.png",
-  "fit": "icon",
-  "credit": "Jumbo Interactive site icon",
+  "file": "jumbo-interactive-uk-lottery-arm.png",
+  "fit": "contain",
+  "credit": "Jumbo Interactive website logo",
   "license": "trademark",
   "page": "https://www.jumbointeractive.com/"
  },
@@ -287,9 +301,9 @@
   "page": "https://www.kikki-k.com/"
  },
  "klevogroup": {
-  "file": "klevo-group.png",
-  "fit": "icon",
-  "credit": "Klevo Group site icon",
+  "file": "klevo-group-flywallet.png",
+  "fit": "contain",
+  "credit": "Klevo Group website logo",
   "license": "trademark",
   "page": "https://www.klevo.com.au/"
  },
@@ -309,29 +323,29 @@
  },
  "legalaidnsw": {
   "file": "legal-aid-nsw.png",
-  "fit": "icon",
-  "credit": "Legal Aid NSW site icon",
+  "fit": "contain",
+  "credit": "Legal Aid NSW website logo",
   "license": "trademark",
   "page": "https://www.legalaid.nsw.gov.au/"
  },
  "lskd": {
   "file": "lskd.png",
-  "fit": "icon",
-  "credit": "LSKD site icon",
+  "fit": "contain",
+  "credit": "LSKD website logo",
   "license": "trademark",
   "page": "https://www.lskd.co/"
  },
  "marineandsafetytasmania": {
   "file": "marine-and-safety-tasmania.png",
-  "fit": "icon",
-  "credit": "Marine and Safety Tasmania site icon",
+  "fit": "contain",
+  "credit": "Marine and Safety Tasmania website logo",
   "license": "trademark",
   "page": "https://www.mast.tas.gov.au/"
  },
  "maytronics": {
   "file": "maytronics.png",
-  "fit": "icon",
-  "credit": "Maytronics site icon",
+  "fit": "contain",
+  "credit": "Maytronics website logo",
   "license": "trademark",
   "page": "https://www.maytronics.com/"
  },
@@ -344,8 +358,8 @@
  },
  "mindaustralia": {
   "file": "mind-australia.png",
-  "fit": "icon",
-  "credit": "Mind Australia site icon",
+  "fit": "contain",
+  "credit": "Mind Australia website logo",
   "license": "trademark",
   "page": "https://www.mindaustralia.org.au/"
  },
@@ -407,8 +421,8 @@
  },
  "petsure": {
   "file": "petsure.png",
-  "fit": "icon",
-  "credit": "PetSure site icon",
+  "fit": "contain",
+  "credit": "PetSure website logo",
   "license": "trademark",
   "page": "https://www.petsure.com.au/"
  },
@@ -421,15 +435,15 @@
  },
  "regionalaustraliabank": {
   "file": "regional-australia-bank.png",
-  "fit": "icon",
-  "credit": "Regional Australia Bank site icon",
+  "fit": "contain",
+  "credit": "Regional Australia Bank website logo",
   "license": "trademark",
   "page": "https://www.regionalaustraliabank.com.au/"
  },
  "regishealthcare": {
   "file": "regis-healthcare.png",
-  "fit": "icon",
-  "credit": "Regis Healthcare site icon",
+  "fit": "contain",
+  "credit": "Regis Healthcare website logo",
   "license": "trademark",
   "page": "https://www.regis.com.au/"
  },
@@ -442,8 +456,8 @@
  },
  "scanlantheodore": {
   "file": "scanlan-theodore.png",
-  "fit": "icon",
-  "credit": "Scanlan Theodore site icon",
+  "fit": "contain",
+  "credit": "Scanlan Theodore website logo",
   "license": "trademark",
   "page": "https://www.scanlantheodore.com/"
  },
@@ -456,8 +470,8 @@
  },
  "strandbags": {
   "file": "strandbags.png",
-  "fit": "icon",
-  "credit": "Strandbags site icon",
+  "fit": "contain",
+  "credit": "Strandbags website logo",
   "license": "trademark",
   "page": "https://www.strandbags.com.au/"
  },
@@ -470,29 +484,29 @@
  },
  "tafensw": {
   "file": "tafe-nsw.png",
-  "fit": "icon",
-  "credit": "TAFE NSW site icon",
+  "fit": "contain",
+  "credit": "TAFE NSW website logo",
   "license": "trademark",
   "page": "https://www.tafensw.edu.au/"
  },
  "tfehotels": {
   "file": "tfe-hotels.png",
-  "fit": "icon",
-  "credit": "TFE Hotels site icon",
+  "fit": "contain",
+  "credit": "TFE Hotels website logo",
   "license": "trademark",
   "page": "https://www.tfehotels.com/"
  },
  "theordinary": {
-  "file": "the-ordinary.png",
-  "fit": "icon",
-  "credit": "The Ordinary site icon",
-  "license": "trademark",
+  "file": "the-ordinary.jpg",
+  "fit": "cover",
+  "credit": "The Ordinary website image",
+  "license": "© owner",
   "page": "https://www.theordinary.com/"
  },
  "universalstore": {
   "file": "universal-store.png",
-  "fit": "icon",
-  "credit": "Universal Store site icon",
+  "fit": "contain",
+  "credit": "Universal Store website logo",
   "license": "trademark",
   "page": "https://www.universalstore.com/"
  },
@@ -525,16 +539,16 @@
   "page": "https://www.woolworths.com.au/"
  },
  "yazio": {
-  "file": "yazio.png",
-  "fit": "icon",
-  "credit": "Yazio site icon",
+  "file": "yazio-calorie-app.png",
+  "fit": "contain",
+  "credit": "Yazio website logo",
   "license": "trademark",
   "page": "https://www.yazio.com/"
  },
  "yotpo": {
   "file": "yotpo.png",
-  "fit": "icon",
-  "credit": "Yotpo site icon",
+  "fit": "contain",
+  "credit": "Yotpo website logo",
   "license": "trademark",
   "page": "https://www.yotpo.com/"
  }

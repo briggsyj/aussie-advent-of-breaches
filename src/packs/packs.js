@@ -323,12 +323,16 @@
     head.replaceChildren.apply(head, [h('h2', { text: main }), sub ? h('p', { class: 'sub', text: sub }) : null].filter(Boolean));
   }
 
-  // Put what you are playing with in the middle of the screen, rather than back at the page top.
-  // If the heading will not fit as well, centre on the pack or cards and their buttons alone.
+  // The pack and the cards share one spot on screen, placed so the card buttons fit beneath it.
+  // So ripping, "Next pack" and picking a day never shift what you are looking at.
+  var BELOW = 190; // dots, caption, hint and buttons under a card
   function land() {
+    var play = stage.querySelector('.pack-wrap, .deck, .flat-pack');
+    if (!play) return;
     var view = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-    var all = stage.parentNode.getBoundingClientRect(), box = all.height + 16 <= view ? all : stage.getBoundingClientRect();
-    window.scrollBy({ top: box.top - Math.max(8, (view - box.height) / 2), behavior: reduceMotion ? 'auto' : 'smooth' });
+    var r = play.getBoundingClientRect(), card = r.height - (play.classList.contains('pack-wrap') ? 16 : 0);
+    var want = Math.max(8, (view - card - BELOW) / 2) + card / 2;
+    window.scrollBy({ top: r.top + r.height / 2 - want, behavior: reduceMotion ? 'auto' : 'smooth' });
   }
   function showSealed() {
     var day = sel, list = fresh(day), before = packsOf(day).length;
@@ -453,7 +457,7 @@
       s.classList.toggle('waiting', d > 0);
       s.classList.toggle('up', !!flipped[i]);
       s.style.setProperty('--d', Math.max(0, Math.min(d, 4)));
-      s.style.zIndex = d < 0 ? 1 : 100 - d;
+      s.style.zIndex = d < 0 ? 200 + d : 100 - d; // leaving cards fly off over the top, as returning ones arrive
       s.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
       s.inert = d !== 0;
     });
