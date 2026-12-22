@@ -9,6 +9,9 @@
   var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var isLocal = ['localhost', '127.0.0.1'].indexOf(location.hostname) >= 0;
   var qs = new URLSearchParams(location.search);
+  // Phones get the lighter effects: fewer particles and nothing that repaints every frame.
+  var lite = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+  if (lite) document.documentElement.classList.add('lite');
 
   /* ---------- helpers ---------- */
   function h(tag, props, kids) {
@@ -103,6 +106,7 @@
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function emit(x, y, n, o) {
     if (reduceMotion) return;
+    if (lite) n = Math.ceil(n * 0.4);
     for (var i = 0; i < n; i++) {
       var a = o.angle != null ? o.angle + rnd(-o.spread, o.spread) : rnd(0, Math.PI * 2), v = rnd(o.speed * 0.25, o.speed);
       bits.push({
@@ -111,13 +115,14 @@
         shape: o.shapes[(Math.random() * o.shapes.length) | 0], rot: rnd(0, 6), spin: rnd(-7, 7),
       });
     }
-    if (bits.length > 900) bits.splice(0, bits.length - 900);
+    var most = lite ? 220 : 700;
+    if (bits.length > most) bits.splice(0, bits.length - most);
     if (!fxRaf) { fxLast = 0; fxRaf = requestAnimationFrame(fxFrame); }
   }
   function fxFrame(now) {
     var dt = fxLast ? Math.min(0.05, (now - fxLast) / 1000) : 0.016;
     fxLast = now;
-    var W = innerWidth, H = innerHeight, dpr = Math.min(2, devicePixelRatio || 1);
+    var W = innerWidth, H = innerHeight, dpr = lite ? 1 : Math.min(2, devicePixelRatio || 1);
     if (fx.width !== Math.round(W * dpr) || fx.height !== Math.round(H * dpr)) { fx.width = Math.round(W * dpr); fx.height = Math.round(H * dpr); }
     fxg.setTransform(dpr, 0, 0, dpr, 0, 0);
     fxg.clearRect(0, 0, W, H);
@@ -131,7 +136,6 @@
       fxg.fillStyle = p.color; fxg.strokeStyle = p.color;
       if (p.shape === 'star' || p.shape === 'spark') {
         var pts = p.shape === 'star' ? 5 : 4, inner = p.shape === 'star' ? 0.45 : 0.18;
-        fxg.shadowColor = p.color; fxg.shadowBlur = 8;
         fxg.beginPath();
         for (var i = 0; i < pts * 2; i++) { var a = i * Math.PI / pts, r = i % 2 ? s * inner : s; fxg.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
         fxg.closePath(); fxg.fill();
@@ -201,19 +205,67 @@
   function pad(n) { return ('00' + n).slice(-3); }
   // Rare and up: a burst foil built out of the card's own picture, repeated in rings around it.
   function burst(b) {
-    var a = artFor(b), copies = [];
+    var a = artFor(b), groups = [];
     [[10, 37, 17, 0, 'near'], [8, 57, 24, 22, 'far']].forEach(function (ring) {
+      var copies = [];
       for (var k = 0; k < ring[0]; k++) {
         var turn = ring[3] + k * 360 / ring[0];
-        var spot = h('span', { class: ring[4], style: 'width:' + ring[2] + 'cqw;height:' + ring[2] + 'cqw;margin:' + (-ring[2] / 2) + 'cqw;transform:rotate(' + turn + 'deg) translateY(-' + ring[1] + 'cqw)' + (a ? ';background-image:url("../art/' + a.file + '")' : '') }, a ? [] : [emblem(b)]);
+        var spot = h('span', { style: 'width:' + ring[2] + 'cqw;height:' + ring[2] + 'cqw;margin:' + (-ring[2] / 2) + 'cqw;transform:rotate(' + turn + 'deg) translateY(-' + ring[1] + 'cqw)' + (a ? ';background-image:url("../art/' + a.file + '")' : '') }, a ? [] : [emblem(b)]);
         copies.push(spot);
       }
+      groups.push(h('span', { class: ring[4] }, copies));
     });
-    return h('span', { class: 'burst', 'aria-hidden': 'true' }, [h('span', { class: 'burst-rays' }), h('span', { class: 'burst-art' }, copies)]);
+    return h('span', { class: 'burst', 'aria-hidden': 'true' }, [h('span', { class: 'burst-rays' }), h('span', { class: 'burst-art' }, groups)]);
+  }
+  // Borderless cards sit on a blurred copy of their picture. It is shrunk to a few pixels once and
+  // stretched back up: a CSS blur filter would be redone every time the card moved.
+  var soft = {};
+  function backdrop(a) {
+    var el = h('span', { class: 'backdrop', 'aria-hidden': 'true' }), url = '../art/' + a.file;
+    function apply(data) { el.style.backgroundImage = 'url("' + data + '")'; }
+    if (soft[url]) { apply(soft[url]); return el; }
+    var img = new Image();
+    img.onload = function () {
+      var small = document.createElement('canvas'), big = document.createElement('canvas');
+      small.width = small.height = 12; big.width = big.height = 96;
+      try {
+        small.getContext('2d').drawImage(img, 0, 0, 12, 12);
+        big.getContext('2d').drawImage(small, 0, 0, 96, 96);
+        apply(soft[url] = big.toDataURL());
+      } catch (e) { /* the colour behind will do */ }
+    };
+    img.src = url;
+    return el;
+  }
+  // Mythic foil is rainbow with the company's own colours running through it, at its own angle.
+  // No usable colour in the picture: the name picks a pair, so no two foils look quite alike.
+  function tint(face, b) {
+    var seed = L.cardKey(b.org).split('').reduce(function (n, c) { return (n * 31 + c.charCodeAt(0)) >>> 0; }, 7);
+    function wear(hues) {
+      var one = hues.length ? hues[0] : seed % 360, two = hues.length > 1 ? hues[1] : (one + 40) % 360;
+      face.style.setProperty('--k1', 'hsl(' + one + ',92%,45%)');
+      face.style.setProperty('--k2', 'hsl(' + two + ',95%,62%)');
+    }
+    face.style.setProperty('--angle', (95 + seed % 45) + 'deg');
+    wear([]);
+    var a = artFor(b);
+    if (!a) return;
+    var img = new Image();
+    img.onload = function () {
+      var c = document.createElement('canvas'), g;
+      c.width = c.height = 32;
+      try {
+        g = c.getContext('2d');
+        g.drawImage(img, 0, 0, 32, 32);
+        var hues = L.brandHues(g.getImageData(0, 0, 32, 32).data);
+        if (hues.length) wear(hues);
+      } catch (e) { /* keep the named pair */ }
+    };
+    img.src = '../art/' + a.file;
   }
   function cardFace(b, i, n, day) {
     var r = L.rarityOf(b.spice), name = L.RARITIES[r], kind = KINDS[kindOf(b)], a = artFor(b);
-    return h('div', { class: 'face front ' + name + (r ? ' full' : '') + (a ? ' has-art art-' + a.fit : '') }, [
+    var face = h('div', { class: 'face front ' + name + (r ? ' full' : '') + (a ? ' has-art art-' + a.fit : '') }, [
       h('div', { class: 'c-inner' }, [
         h('div', { class: 'c-top' }, [
           h('span', { class: 'c-seal', 'aria-hidden': 'true' }, [emblem(b)]),
@@ -222,7 +274,7 @@
         ]),
         h('div', { class: 'c-art' }, [
           // borderless cards take their background from the picture itself
-          r && a ? h('span', { class: 'backdrop', 'aria-hidden': 'true', style: 'background-image:url("../art/' + a.file + '")' }) : null,
+          r && a ? backdrop(a) : null,
           h('span', { class: 'rays', 'aria-hidden': 'true' }),
           r >= 2 ? burst(b) : null,
           picture(b),
@@ -247,6 +299,8 @@
       h('span', { class: 'glint', 'aria-hidden': 'true' }),
       h('span', { class: 'glare', 'aria-hidden': 'true' }),
     ]);
+    if (r === 3) tint(face, b);
+    return face;
   }
   function cardBack() {
     return h('div', { class: 'face back', 'aria-hidden': 'true' }, [h('span', { class: 'b-ring' }, [h('b', { text: 'God help us' })]),
@@ -265,12 +319,8 @@
     for (var k in extra || {}) p[k] = extra[k];
     return h('button', p);
   }
-  function title(main, sub, badge) {
-    head.replaceChildren.apply(head, [
-      badge ? h('p', { class: 'badge', text: badge }) : null,
-      h('h2', { text: main }),
-      sub ? h('p', { class: 'sub', text: sub }) : null,
-    ].filter(Boolean));
+  function title(main, sub) {
+    head.replaceChildren.apply(head, [h('h2', { text: main }), sub ? h('p', { class: 'sub', text: sub }) : null].filter(Boolean));
   }
 
   function showSealed() {
@@ -278,8 +328,7 @@
     if (!list.length) return show('home');
     var isToday = day === today(), when = asOf(day);
     title('Dec ' + day + (before ? ' \u00b7 round ' + (before + 1) : isToday ? ' \u00b7 fresh drop' : ' \u00b7 day-old leaks'),
-      plural(list.length, 'card') + (when ? ' \u00b7 ' + when : ''),
-      before ? 'THEY DID IT AGAIN: ' + plural(list.length, 'fresh breach', 'fresh breaches') + ' since your last rip' : null);
+      (before ? 'THEY DID IT AGAIN \u00b7 ' : '') + plural(list.length, before ? 'new card' : 'card') + (when ? ' \u00b7 ' + when : ''));
     var canvas = h('canvas', { class: 'pack-canvas', role: 'button', tabindex: '0', 'aria-label': 'Sealed booster pack for December ' + day + '. Swipe across it to tear it open, or press Enter.' });
     var opening = false, lastBit = 0;
     var keys = list.map(function (b) { return L.cardKey(b.org); });
@@ -301,13 +350,14 @@
       h('span', { text: 'Swipe to tear' }),
     ]);
     var others = before ? button('Ogle my ' + plural(owned(day).length, 'card'), function () { show('spread'); }, 'quiet') : null;
+    var wrap = h('div', { class: 'pack-wrap' }, [canvas, swipe]);
     stage.replaceChildren(
-      h('div', { class: 'pack-wrap' }, [canvas, swipe]),
+      wrap,
       h('p', { class: 'hint', text: 'Swipe along the dotted line, or slash it any way you like.' }),
       h('div', { class: 'row' }, [others]));
     stop();
     pack = window.Pack3D && window.Pack3D.create(canvas, {
-      skin: before, title: 'DEC ' + day, day: day, cards: list.length, bonus: before > 0, asof: when,
+      input: wrap, skin: before, title: 'DEC ' + day, day: day, cards: list.length, bonus: before > 0, asof: when,
     }, {
       grab: function () { Party.unlock(); swipe.remove(); },
       tap: function () { Party.unlock(); Party.toot(); },
@@ -338,12 +388,13 @@
   }
   // Without WebGL there is nothing to tear, so the flat pack opens on a tap or swipe (or Enter).
   function flatPack(day, n, open) {
-    var from = null;
+    var from = null, done = false;
+    var once = function () { if (done) return; done = true; Party.unlock(); open(); };
     return h('button', {
       class: 'flat-pack', type: 'button', 'aria-label': 'Open the booster pack',
-      onclick: function () { Party.unlock(); open(); },
+      onclick: once,
       onpointerdown: function (e) { from = e.clientX; },
-      onpointerup: function (e) { if (from !== null && Math.abs(e.clientX - from) > 60) { Party.unlock(); open(); } from = null; },
+      onpointerup: function (e) { if (from !== null && Math.abs(e.clientX - from) > 60) once(); from = null; },
     }, [h('b', { text: 'BREACH BOOSTER' }), h('span', { text: 'DEC ' + day }), h('span', { text: plural(n, 'card') }), h('span', { text: 'Tap to tear' })]);
   }
 
@@ -370,7 +421,7 @@
       var after = nextPack();
       if (after) after.open(); else show('spread');
     }, 'primary');
-    stage.replaceChildren(deck, h('div', { class: 'dots' }, dots), caption, h('p', { class: 'hint', text: 'Drag to spin it any way. Tap for the next one.' }), h('div', { class: 'row' }, [prevBtn, nextBtn]));
+    stage.replaceChildren(deck, h('div', { class: 'dots' }, dots), caption, h('p', { class: 'hint', text: 'Flick to change card. Drag slowly to spin it.' }), h('div', { class: 'row' }, [prevBtn, nextBtn]));
     bindDeck(deck);
     layout();
     // let the face-down stack land before the first card turns over
@@ -435,7 +486,10 @@
   function clamp(v, max) { return Math.max(-max, Math.min(max, v)); }
   // tx, ty (-1..1) say where the light is; tilt how far from flat. They drive the foil.
   function shine(s, tx, ty) {
-    var v = { '--tx': tx.toFixed(3), '--ty': ty.toFixed(3), '--tilt': Math.min(1, Math.hypot(tx, ty)).toFixed(3), '--mx': (50 + tx * 50).toFixed(1) + '%', '--my': (50 + ty * 50).toFixed(1) + '%' };
+    var key = tx.toFixed(2) + ',' + ty.toFixed(2);
+    if (s.lit === key) return; // restyling the card is not free: only when the light has moved
+    s.lit = key;
+    var v = { '--tx': tx.toFixed(2), '--ty': ty.toFixed(2), '--tilt': Math.min(1, Math.hypot(tx, ty)).toFixed(2) };
     for (var k in v) s.style.setProperty(k, v[k]);
   }
   function hold(s, q) {
@@ -450,20 +504,29 @@
   function straighten(s) {
     s.querySelector('.tilt').style.transform = '';
     s.classList.remove('reversed');
-    ['--tx', '--ty', '--tilt', '--mx', '--my'].forEach(function (k) { s.style.removeProperty(k); });
+    ['--tx', '--ty', '--tilt'].forEach(function (k) { s.style.removeProperty(k); });
+    s.lit = null;
+    s.straightened = true;
   }
-  // Drag to spin the card any way; it coasts, then settles face or back up. Tap for the next one.
+  // A quick sideways flick goes forward or back a card; a slower drag spins it any way, then it
+  // coasts and settles face or back up. A tap turns to the next one.
+  var FLICK_MS = 320;
   function bindDeck(el) {
-    var on = null, q = FRONT, start = null, spin = [0, 0], raf = 0;
+    var on = null, q = FRONT, start = null, spin = [0, 0], raf = 0, painting = 0, latest = null, width = 300, dragged = false;
     function card() {
       var s = slots[idx];
-      if (s && (s !== on || !s.querySelector('.tilt').style.transform)) { on = s; q = FRONT; stop(); }
+      if (s && (s !== on || s.straightened)) { on = s; s.straightened = false; q = FRONT; stop(); }
       return s;
     }
-    function stop() { cancelAnimationFrame(raf); raf = 0; }
+    function stop() { cancelAnimationFrame(raf); cancelAnimationFrame(painting); raf = painting = 0; }
+    // pointer events can outpace the screen: draw once per frame
+    function draw(s, pose) {
+      latest = [s, pose];
+      if (!painting) painting = requestAnimationFrame(function () { painting = 0; if (latest[0] === slots[idx] && el.isConnected) hold(latest[0], latest[1]); });
+    }
     function backUp() { return 1 - 2 * (q[1] * q[1] + q[2] * q[2]) < 0; }
     // rotate about the screen's axes, so the card always follows the finger
-    function nudge(dx, dy) { var k = 200 / (el.clientWidth || 300); q = unit(times(times(turn(1, 0, -dy * k), turn(0, 1, dx * k)), q)); }
+    function nudge(dx, dy) { var k = 200 / width; q = unit(times(times(turn(1, 0, -dy * k), turn(0, 1, dx * k)), q)); }
     function settle(target) {
       stop();
       var s = card(); if (!s) return;
@@ -482,40 +545,60 @@
         raf = requestAnimationFrame(step);
       })();
     }
+    // a swipe that began on a link must not follow it
+    el.addEventListener('click', function (e) { if (dragged) { e.preventDefault(); dragged = false; } }, true);
+    el.addEventListener('dragstart', function (e) { e.preventDefault(); });
     el.addEventListener('pointerdown', function (e) {
       Party.unlock();
-      if (e.button > 0 || (e.target.closest && e.target.closest('a'))) return;
-      card(); stop(); spin = [0, 0];
-      start = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, at: e.timeStamp, moved: false };
+      if (start || e.button > 0) return; // one finger at a time
+      card(); stop(); spin = [0, 0]; width = el.clientWidth || 300; dragged = false;
+      start = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, from: 0, at: e.timeStamp, moved: false, link: !!(e.target.closest && e.target.closest('a')) };
       el.classList.add('dragging');
-      try { el.setPointerCapture(e.pointerId); } catch (err) { /* older browsers */ }
     });
     el.addEventListener('pointermove', function (e) {
+      if (start && e.pointerId !== start.id) return;
       var s = card(); if (!s) return;
       if (start) {
         if (!start.moved && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 8) return;
-        start.moved = true;
+        if (!start.moved) {
+          start.moved = true; start.from = e.timeStamp;
+          // captured only once it is a drag, so that a plain tap on a link still opens it
+          try { el.setPointerCapture(e.pointerId); } catch (err) { /* older browsers */ }
+        }
         var dx = e.clientX - start.lx, dy = e.clientY - start.ly;
         start.lx = e.clientX; start.ly = e.clientY; start.at = e.timeStamp;
-        nudge(dx, dy); spin = [clamp(dx, 45), clamp(dy, 45)];
-        hold(s, q);
+        // it may yet turn out to be a flick, so ease into the spin; up-and-down never is one
+        var upright = Math.abs(e.clientY - start.y) > Math.abs(e.clientX - start.x) * 1.3;
+        var gain = upright ? 1 : Math.min(1, 0.25 + Math.max(0, e.timeStamp - start.from - 120) / 200 * 0.75);
+        nudge(dx * gain, dy * gain); spin = [clamp(dx, 45) * gain, clamp(dy, 45) * gain];
+        draw(s, q);
       } else if (e.pointerType === 'mouse' && !raf && !reduceMotion) { // hovering: a little lean toward the light
         var r = el.getBoundingClientRect(), x = clamp((e.clientX - r.left) / r.width * 2 - 1, 1), y = clamp((e.clientY - r.top) / r.height * 2 - 1, 1);
-        hold(s, unit(times(times(turn(1, 0, -y * 13), turn(0, 1, x * 16)), q)));
+        draw(s, unit(times(times(turn(1, 0, -y * 13), turn(0, 1, x * 16)), q)));
       }
     });
     el.addEventListener('pointerup', function (e) {
-      if (!start) return;
+      if (!start || e.pointerId !== start.id) return;
       var was = start; start = null; el.classList.remove('dragging');
-      if (was.moved) {
+      var dx = e.clientX - was.x, dy = e.clientY - was.y;
+      if (Math.hypot(dx, dy) >= 8) {
+        dragged = true;
+        var quick = e.timeStamp - (was.from || was.at) < FLICK_MS;
+        if (quick && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          var to = idx + (dx < 0 ? 1 : -1);
+          spin = [0, 0];
+          if (to >= 0 && to < cards.length) { stop(); return go(to); }
+          return settle(); // nothing that way
+        }
         if (e.timeStamp - was.at > 90) spin = [0, 0]; // stopped before letting go
         return settle();
       }
+      if (was.link) return;
       if (Math.abs(q[0]) < 0.99) return settle(FRONT); // turned over or askew: face it again first
       if (idx < cards.length - 1) go(idx + 1); else show('spread');
     });
-    el.addEventListener('pointercancel', function () { start = null; el.classList.remove('dragging'); settle(); });
-    el.addEventListener('pointerleave', function () { if (!start && !raf && slots[idx] === on && on) hold(on, q); });
+    el.addEventListener('pointercancel', function (e) { if (start && e.pointerId === start.id) { start = null; el.classList.remove('dragging'); settle(); } });
+    el.addEventListener('pointerleave', function () { if (!start && !raf && slots[idx] === on && on && !on.straightened) draw(on, q); });
   }
   document.addEventListener('keydown', function (e) {
     if (mode !== 'reveal' || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
@@ -556,6 +639,7 @@
     for (var d = 1; d <= L.LAST_DOOR; d++) cells.push(dayCell(d, t));
     shelf.replaceChildren(
       h('h2', { text: 'Pick a pack \u00b7 December' }),
+      h('p', { class: 'chip', id: 'chip' }),
       h('div', { class: 'month' }, cells),
       h('p', { class: 'key' }, [['ready', 'to rip'], ['done', 'opened'], ['quiet', 'no leaks'], ['locked', 'not yet']]
         .map(function (k) { return h('span', { class: 'k-' + k[0], text: k[1] }); })));
@@ -577,16 +661,16 @@
     var show_ = n && !(sel === t && mode === 'sealed');
     banner.hidden = !show_;
     if (!show_) return banner.replaceChildren();
-    var again = packsOf(t).length > 0, when = asOf(t);
+    var again = packsOf(t).length > 0;
     banner.replaceChildren(
-      h('span', { text: (again ? 'Fresh leaks, still warm: ' + n + ' new' : 'Today\u2019s pack just dropped: ' + plural(n, 'card')) + (when ? ' \u00b7 ' + when : '') }),
+      h('span', { text: again ? plural(n, 'fresh leak') + ' today' : 'Today\u2019s pack is in' }),
       button('Gimme', function () { Party.unlock(); sel = t; show('sealed'); }, 'primary'));
   }
   function renderChip() {
     var chip = document.getElementById('chip'), t = today();
     var n = (DATA.days[t] || []).length;
     chip.textContent = t < 1 ? 'Opens 1 December' : t > L.LAST_DOOR ? 'That\u2019s a wrap for ' + DATA.year
-      : asOf(t) || 'Dec ' + t + ': ' + (n ? plural(n, 'leak') : 'all quiet');
+      : asOf(t) || 'Today: ' + (n ? plural(n, 'leak') : 'all quiet');
     document.getElementById('nosave').hidden = saving;
   }
 
@@ -631,8 +715,11 @@
   if (DATA.sample) document.getElementById('sample-badge').hidden = false;
   var soundBtn = document.getElementById('sound');
   function drawSound() {
-    soundBtn.textContent = Party.isMuted() ? 'Horns off' : 'Horns on';
-    soundBtn.setAttribute('aria-pressed', Party.isMuted() ? 'false' : 'true');
+    var off = Party.isMuted();
+    soundBtn.replaceChildren(svg('<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9H3Z" fill="currentColor"/>' +
+      (off ? '<path d="m16.5 9 5 6m0-6-5 6"/>' : '<path d="M16.5 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13"/>') + '</svg>'));
+    soundBtn.title = off ? 'Sound off' : 'Sound on';
+    soundBtn.setAttribute('aria-pressed', off ? 'false' : 'true');
   }
   soundBtn.addEventListener('click', function () { Party.setMuted(!Party.isMuted()); drawSound(); });
   drawSound();

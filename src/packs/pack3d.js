@@ -379,7 +379,8 @@
     gl.bindBuffer(gl.ARRAY_BUFFER, glowBuf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([].concat(q(-gx, -gy, 0, 0), q(gx, -gy, 1, 0), q(-gx, gy, 0, 1), q(-gx, gy, 0, 1), q(gx, -gy, 1, 0), q(gx, gy, 1, 1))), gl.STATIC_DRAW);
 
-    var dead = false, raf = 0, last = 0, clock = 0;
+    var dead = false, raf = 0, last = 0, clock = 0, seen = true;
+    var input = info.input || canvas, coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
     var phase = 'idle', cut = null, pieces = null, path = [], fly = 0, run = 0, autoT = 0, seed = 1;
     var yaw = 0, pitch = 0, spin = 0, hover = null, drag = null, wiggle = 0;
 
@@ -451,7 +452,7 @@
         if (fly >= 1.15) { phase = 'done'; if (hooks.opened) hooks.opened(); if (dead) return; }
       }
 
-      var dpr = Math.min(2, window.devicePixelRatio || 1);
+      var dpr = Math.min(coarse ? 1.5 : 2, window.devicePixelRatio || 1);
       var cw = Math.round(canvas.clientWidth * dpr), ch = Math.round(canvas.clientHeight * dpr);
       if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
       gl.viewport(0, 0, cw, ch);
@@ -505,7 +506,7 @@
           draw(body, data.length / 8, pose, 1);
         });
       }
-      raf = requestAnimationFrame(frame);
+      raf = seen || phase !== 'idle' ? requestAnimationFrame(frame) : 0; // no drawing off screen
     }
 
     /* ---------- input: drag across the pack to tear it any way you like; drag beside it to spin ---------- */
@@ -514,20 +515,20 @@
       return [(e.clientX - m.r.left - m.cx) / m.ppu, -(e.clientY - m.r.top - m.cy) / m.ppu];
     }
     function down(e) {
-      if ((phase !== 'idle' && phase !== 'heal') || (e.button != null && e.button > 0)) return;
+      if (drag || (phase !== 'idle' && phase !== 'heal') || (e.button != null && e.button > 0)) return; // one finger at a time
       e.preventDefault();
       cut = null; phase = 'idle';
       var at = toPack(e);
       seed = Math.random() * 100;
-      drag = { px: e.clientX, py: e.clientY, spin: spin, last: at, mode: null };
+      drag = { id: e.pointerId, px: e.clientX, py: e.clientY, spin: spin, last: at, mode: null };
       path = inside(at, 0.03) ? [at] : [];
-      try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* older browsers */ }
+      try { input.setPointerCapture(e.pointerId); } catch (err) { /* older browsers */ }
       if (hooks.grab) hooks.grab();
     }
     function moved(e) {
       var at = toPack(e), m = metrics();
       if (e.pointerType === 'mouse') hover = [(e.clientX - m.r.left - m.cx) / (m.r.width / 2), (e.clientY - m.r.top - m.cy) / (m.r.height / 2)];
-      if (!drag) return;
+      if (!drag || e.pointerId !== drag.id) return;
       if (!drag.mode && Math.hypot(e.clientX - drag.px, e.clientY - drag.py) < 7) return;
       if (drag.mode !== 'tear') {
         // starting on the pack, or slicing into it from outside, tears
@@ -543,7 +544,7 @@
       setCut(makeCut(path, seed));
     }
     function up(e) {
-      if (!drag) return;
+      if (!drag || e.pointerId !== drag.id) return;
       var d = drag; drag = null;
       if (e.type === 'pointerup' && !d.mode) { wiggle = 1; if (hooks.tap) hooks.tap(); }
       if (cut && phase === 'idle') { if (cut.cover >= 0.5) finish(); else phase = 'heal'; }
@@ -551,19 +552,25 @@
     }
     function left() { if (!drag) hover = null; }
     function lost(e) { e.preventDefault(); if (hooks.lost) hooks.lost(); }
-    canvas.addEventListener('pointerdown', down);
-    canvas.addEventListener('pointermove', moved);
-    canvas.addEventListener('pointerup', up);
-    canvas.addEventListener('pointercancel', up);
-    canvas.addEventListener('pointerleave', left);
+    input.addEventListener('pointerdown', down);
+    input.addEventListener('pointermove', moved);
+    input.addEventListener('pointerup', up);
+    input.addEventListener('pointercancel', up);
+    input.addEventListener('pointerleave', left);
     canvas.addEventListener('webglcontextlost', lost);
     raf = requestAnimationFrame(frame);
+    var watch = window.IntersectionObserver && new IntersectionObserver(function (entries) {
+      seen = entries[entries.length - 1].isIntersecting;
+      if (seen && !raf && !dead) { last = 0; raf = requestAnimationFrame(frame); }
+    });
+    if (watch) watch.observe(canvas);
 
     return {
-      rip: function () { if (phase === 'idle' || phase === 'heal') { drag = null; cut = null; autoT = 0; phase = 'auto'; } },
+      rip: function () { if (phase === 'idle' || phase === 'heal') { drag = null; cut = null; autoT = 0; phase = 'auto'; if (!raf) raf = requestAnimationFrame(frame); } },
       busy: function () { return phase !== 'idle' || !!drag; },
       destroy: function () {
         dead = true; cancelAnimationFrame(raf);
+        if (watch) watch.disconnect();
         canvas.removeEventListener('webglcontextlost', lost);
         var ext = gl.getExtension('WEBGL_lose_context');
         if (ext) ext.loseContext(); // browsers only allow a handful of live contexts

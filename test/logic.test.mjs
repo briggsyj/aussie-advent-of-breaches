@@ -68,3 +68,12 @@ test('a pack holds only the cards not pulled yet, least rare first', () => {
   assert.deepEqual(L.unpulled(list, ['big', 'smallco', 'mid']), []);
   assert.equal(L.unpulled([...list, { org: 'constructor', spice: 1 }], []).length, 4);
 });
+
+test('brandHues picks the company colours and ignores white, black and transparent', () => {
+  const px = (r, g, b, a = 255, n = 1) => Array(n).fill([r, g, b, a]).flat();
+  const logo = [...px(255, 255, 255, 255, 50), ...px(10, 10, 10, 255, 20), ...px(230, 0, 0, 255, 10), ...px(0, 60, 220, 255, 4), ...px(0, 255, 0, 0, 40)];
+  const [first, second] = L.brandHues(logo);
+  assert.equal(first, 0);
+  assert.ok(second > 215 && second < 235, String(second));
+  assert.deepEqual(L.brandHues(px(128, 128, 128, 255, 9)), []);
+});

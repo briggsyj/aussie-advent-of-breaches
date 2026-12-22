@@ -82,5 +82,28 @@
     }));
   }
 
-  return { RARITIES: RARITIES, rarityOf: rarityOf, cardKey: cardKey, sortCards: sortCards, unpulled: unpulled, LAST_DOOR: LAST_DOOR, zonedDate: zonedDate, todayDoor: todayDoor, computeDoors: computeDoors, formatRecords: formatRecords };
+  // The one or two hues that stand for a picture (a company's colours, from its logo): the most
+  // common among its colourful pixels. Takes canvas RGBA bytes; white, black and grey do not count.
+  function brandHues(rgba) {
+    var bins = [], i, k;
+    for (i = 0; i < 24; i++) bins.push({ i: i, weight: 0, sum: 0 });
+    for (i = 0; i + 3 < rgba.length; i += 4) {
+      var r = rgba[i], g = rgba[i + 1], b = rgba[i + 2], max = Math.max(r, g, b), range = max - Math.min(r, g, b);
+      if (rgba[i + 3] < 128 || max < 60 || range < 40) continue;
+      var hue = max === r ? (g - b) / range : max === g ? (b - r) / range + 2 : (r - g) / range + 4;
+      hue = (hue * 60 + 360) % 360;
+      k = Math.floor(hue / 15) % 24;
+      bins[k].weight += range; bins[k].sum += hue * range;
+    }
+    var ranked = bins.filter(function (x) { return x.weight; }).sort(function (a, b) { return b.weight - a.weight; });
+    if (!ranked.length) return [];
+    var first = ranked[0];
+    var second = ranked.filter(function (x) {
+      var gap = Math.abs(x.i - first.i);
+      return Math.min(gap, 24 - gap) >= 3 && x.weight >= first.weight * 0.12;
+    })[0];
+    return [first, second].filter(Boolean).map(function (x) { return Math.round(x.sum / x.weight) % 360; });
+  }
+
+  return { brandHues: brandHues, RARITIES: RARITIES, rarityOf: rarityOf, cardKey: cardKey, sortCards: sortCards, unpulled: unpulled, LAST_DOOR: LAST_DOOR, zonedDate: zonedDate, todayDoor: todayDoor, computeDoors: computeDoors, formatRecords: formatRecords };
 });
