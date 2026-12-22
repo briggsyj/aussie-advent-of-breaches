@@ -2,6 +2,14 @@
  "date": "2026-12-07",
  "breaches": [
   {
+   "org": "DoorDash (global scale)",
+   "records": 274000000,
+   "data": "Email addresses worldwide; Australians were caught in this breach",
+   "via": "data published by extortion group",
+   "spice": 3,
+   "source": "https://techcrunch.com/2026/12/07/doordash-data-breach-leaks-over-273m-users-addresses/"
+  },
+  {
    "org": "Bendigo Health",
    "records": null,
    "data": "Internal information; contents not disclosed",

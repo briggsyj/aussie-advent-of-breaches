@@ -130,7 +130,7 @@ export async function generateDay({ client, date, site, cfg = {}, log = () => {}
   };
   if (cfg.fallbacks !== false) { params.betas = ['server-side-fallback-2026-07-01']; params.fallbacks = 'default'; }
 
-  const messages = [{ role: 'user', content: buildPrompt({ date, focus: cfg.focus || 'Australian organisations and breaches affecting Australians only', maxBreaches, timezone: site.timezone }) }];
+  const messages = [{ role: 'user', content: buildPrompt({ date, focus: cfg.focus || 'Australian breaches, plus significant overseas ones at services Australians widely use', maxBreaches, timezone: site.timezone }) }];
   const evidence = { urls: new Set(), searches: 0 };
   const usage = { input: 0, output: 0 };
   let repairs = 0;

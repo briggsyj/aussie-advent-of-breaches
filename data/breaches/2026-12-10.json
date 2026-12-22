@@ -2,6 +2,14 @@
  "date": "2026-12-10",
  "breaches": [
   {
+   "org": "Nestlé",
+   "records": null,
+   "data": "Employee, consumer and partner data; Australian impact not confirmed",
+   "via": "hackers; two groups claim it",
+   "spice": 3,
+   "source": "https://www.malwarebytes.com/blog/data-breaches/2026/12/nestle-confirms-hackers-access-employee-consumer-and-partner-data"
+  },
+  {
    "org": "Bunnings",
    "records": 70000,
    "data": "Customer and supplier names, emails and phones",

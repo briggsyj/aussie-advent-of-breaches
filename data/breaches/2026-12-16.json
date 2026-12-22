@@ -2,6 +2,14 @@
  "date": "2026-12-16",
  "breaches": [
   {
+   "org": "Hostelworld",
+   "records": null,
+   "data": "Guest names, emails, phones and bookings; Australian impact not stated",
+   "via": "IT system vulnerability",
+   "spice": 3,
+   "source": "https://malwarebytes.com/blog/data-breaches/2026/12/whatsapp-scammers-exploit-stolen-hostelworld-booking-details"
+  },
+  {
    "org": "Australian unions (Union Innovation Hub)",
    "records": null,
    "data": "Members' contact details across a platform run for 21 unions",

@@ -2,6 +2,14 @@
  "date": "2026-12-17",
  "breaches": [
   {
+   "org": "Booking.com",
+   "records": null,
+   "data": "ID documents and verification photos; Australian impact not stated",
+   "via": "breach at an ID verification provider",
+   "spice": 4,
+   "source": "https://www.malwarebytes.com/blog/news/2026/12/booking-com-data-breach-puts-customers-passports-and-ids-at-risk"
+  },
+  {
    "org": "Klevo Group (FlyWallet)",
    "records": 1800,
    "data": "Contact details and card tokens may be exposed",
