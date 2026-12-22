@@ -38,7 +38,7 @@ One file per day, `data/breaches/YYYY-MM-DD.json` (1 to 24 December 2026):
 | `source` | optional, `https://` URL of the news report |
 | `breaches` | at most 20; `[]` is a valid "quiet day" and still unlocks the door |
 
-A day with no file stays locked. Files are validated on every build (`npm run validate`), and the build refuses to ship a day that has not happened yet in Sydney. All text is shown with `textContent`, never as HTML, so scraped or AI-written text cannot inject markup.
+A day with no file stays locked. Files may also carry an optional `meta` object (provenance); it is ignored by the site. Files are validated on every build (`npm run validate`), and the build refuses to ship a day that has not happened yet in Sydney. All text is shown with `textContent`, never as HTML, so scraped or AI-written text cannot inject markup.
 
 ## Nightly pipeline (`.github/workflows/site.yml`)
 
@@ -50,14 +50,27 @@ A day with no file stays locked. Files are validated on every build (`npm run va
 
 Each deploy publishes to GitHub Pages and creates a release tagged `site-YYYY-MM-DD` (`-r<run>` for later deploys the same day) with the exact built site attached as `site.zip`.
 
-### Plugging in your news pipeline
+### The ingest step (who writes the day file)
 
-The repo ships **no news source**. Until you add one, the nightly run logs a warning and the day's door stays locked. To add one, set a repository **variable** `INGEST_COMMAND` (Settings, Secrets and variables, Actions, Variables). It is run through the shell with:
+Each scheduled or manual run calls `node scripts/ingest.mjs --date <day>`. It picks a source in this order:
 
-- `INGEST_DATE`: the day to produce, `YYYY-MM-DD`
-- `INGEST_OUT`: the file it must write, in the format above
+1. **`INGEST_COMMAND`** (repository *variable*, optional): your own shell command, run with `INGEST_DATE` and `INGEST_OUT` set. It must write the day file to `INGEST_OUT`.
+2. **`ANTHROPIC_API_KEY`** (repository *secret*): Claude researches the day with web search (`scripts/lib/ingest-ai.mjs`). This is the default. Settings, Secrets and variables, Actions, Secrets, then add `ANTHROPIC_API_KEY`.
+3. **Neither:** logs a warning and does nothing; the day's door stays locked.
 
-Its output is validated before being accepted; a bad file fails the run and is discarded. Put any API keys in repository **secrets** and pass them via the `env:` block of the "Ingest" step (there is a commented example). Run a day by hand from the Actions tab (Run workflow) and optionally give it a date to backfill.
+How the Claude source keeps itself honest:
+
+- Searches the news for the day (Sydney time) with a focus you can edit in `data/site.json` (`ingest.focus`), up to `ingest.maxBreaches` items and `ingest.maxSearches` searches.
+- **A breach is kept only if its `source` URL appeared in the search results.** Links the model invents are dropped, and if every item is dropped the run fails rather than publishing an empty day.
+- A run where the model never searched fails. A quiet day is accepted only if it genuinely searched and found nothing.
+- Text is length-clipped, record counts must be numbers or `null`, duplicates are removed, and the result passes the same validation as a hand-written file. Anything else fails the run and writes no file (so that day's door stays locked rather than showing bad data).
+- Each file records `meta` (model, time, search count) and the run's summary page lists what was kept and dropped.
+
+Override with repository variables `INGEST_MODEL` (default `claude-opus-5-6`) and `INGEST_FALLBACKS=off` (turns off Claude's server-side refusal fallback). Run a day by hand from the Actions tab (Run workflow) and optionally give it a date, e.g. to backfill. Re-running a day that already has a file does nothing; delete the file first to regenerate.
+
+The scheduled run takes roughly a minute or two and costs the model tokens plus web searches (capped by `maxSearches`). Anthropic bills it to the key's account.
+
+> The site already tells readers that summaries are gathered automatically and can be wrong, and links each item's source. If you would rather review before anything goes live, change the "Commit new data" step to open a pull request instead of pushing to `main`.
 
 ## One-time GitHub setup
 

@@ -45,11 +45,14 @@ jobs:
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         env:
           INPUT_DATE: ${{ inputs.date }}
-          # Your pipeline: a repository variable holding a shell command that writes $INGEST_OUT.
+          # Default source: Claude + web search. Add the ANTHROPIC_API_KEY repository secret to switch it on.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Optional override: a repository variable holding your own shell command that writes $INGEST_OUT.
           INGEST_COMMAND: ${{ vars.INGEST_COMMAND }}
-          # Optional secrets for that pipeline, e.g. an API key. Add them here when you set it up.
-          # ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          INGEST_MODEL: ${{ vars.INGEST_MODEL }}
+          INGEST_FALLBACKS: ${{ vars.INGEST_FALLBACKS }}
         run: |
+          npm ci --omit=dev --no-audit --no-fund
           # "6 hours ago" keeps a late-starting cron run on the day it was meant for.
           DAY="${INPUT_DATE:-$(date -u -d '6 hours ago' +%F)}"
           node scripts/ingest.mjs --date "$DAY"
