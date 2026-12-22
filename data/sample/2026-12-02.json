@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-02",
+  "breaches": [
+    {
+      "org": "Sample Hotel Group",
+      "records": 820000,
+      "data": "Passport scans",
+      "via": "third-party vendor",
+      "spice": 4
+    },
+    {
+      "org": "Demo Pizza Chain",
+      "records": 120000,
+      "data": "Delivery addresses",
+      "via": "open API endpoint",
+      "spice": 2
+    }
+  ]
+}

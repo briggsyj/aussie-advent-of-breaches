@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-10",
+  "breaches": [
+    {
+      "org": "Sample Dating App",
+      "records": 1100000,
+      "data": "Profiles + DMs",
+      "via": "broken access control",
+      "spice": 5
+    },
+    {
+      "org": "Demo Library Network",
+      "records": 20000,
+      "data": "Borrowing history",
+      "via": "ransomware",
+      "spice": 2
+    }
+  ]
+}

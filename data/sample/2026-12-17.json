@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-17",
+  "breaches": [
+    {
+      "org": "Sample Mulled Wine Club",
+      "records": 54000,
+      "data": "Emails + delivery addresses",
+      "via": "forgotten test server",
+      "spice": 2
+    },
+    {
+      "org": "Demo Ski Resort",
+      "records": 910000,
+      "data": "Lift pass photos",
+      "via": "public cloud folder",
+      "spice": 3
+    }
+  ]
+}

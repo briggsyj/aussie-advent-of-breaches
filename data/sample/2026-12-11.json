@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-11",
+  "breaches": [
+    {
+      "org": "Example Car Maker",
+      "records": 800000,
+      "data": "Vehicle GPS logs",
+      "via": "leaked API key",
+      "spice": 4
+    }
+  ]
+}

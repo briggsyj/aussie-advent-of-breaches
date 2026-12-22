@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-09",
+  "breaches": [
+    {
+      "org": "Placeholder Retailer",
+      "records": 5600000,
+      "data": "Card last-4 + emails",
+      "via": "checkout skimmer",
+      "spice": 4
+    }
+  ]
+}

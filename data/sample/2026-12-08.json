@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-08",
+  "breaches": [
+    {
+      "org": "Mock Doorbell Co.",
+      "records": 310000,
+      "data": "Camera clips",
+      "via": "default passwords",
+      "spice": 4
+    }
+  ]
+}

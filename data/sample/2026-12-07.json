@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-07",
+  "breaches": [
+    {
+      "org": "Sample Game Studio",
+      "records": 15000000,
+      "data": "Usernames + chat logs",
+      "via": "exposed search index",
+      "spice": 3
+    },
+    {
+      "org": "Demo Airline",
+      "records": 2300000,
+      "data": "Loyalty numbers",
+      "via": "credential stuffing",
+      "spice": 2
+    },
+    {
+      "org": "Example Payroll SaaS",
+      "records": 77000,
+      "data": "Bank details",
+      "via": "insider",
+      "spice": 5
+    }
+  ]
+}

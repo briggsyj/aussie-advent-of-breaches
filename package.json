@@ -1,0 +1,16 @@
+{
+  "name": "aussie-advent-of-breaches",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A data breach advent calendar for December 2026. Static site, rebuilt daily.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:sample": "node scripts/build.mjs --sample",
+    "dev": "node scripts/build.mjs --sample && node scripts/serve.mjs dist 8080",
+    "serve": "node scripts/serve.mjs dist 8080",
+    "validate": "node scripts/validate.mjs",
+    "ingest": "node scripts/ingest.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

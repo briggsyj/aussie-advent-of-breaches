@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-01",
+  "breaches": [
+    {
+      "org": "Example Fitness App",
+      "records": 3400000,
+      "data": "Emails + hashed passwords",
+      "via": "credential stuffing",
+      "spice": 3
+    }
+  ]
+}

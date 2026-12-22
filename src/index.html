@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<meta name="description" content="Twenty-four little doors, one for each day of December. Behind each, the data breaches in the news that day.">
+<meta name="theme-color" content="#0E3527">
+<meta property="og:title" content="__TITLE__">
+<meta property="og:description" content="A data breach advent calendar. A new door each day in December.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="styles.css?v=__V__">
+</head>
+<body>
+<div class="page">
+  <div class="snow" aria-hidden="true"></div><div class="snow2" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="lights" id="lights" aria-hidden="true"></div>
+
+    <header class="head">
+      <div class="head-text">
+        <div class="eyebrow">24 little doors · December 2026</div>
+        <h1 id="title">__TITLE__</h1>
+        <p class="lede">Every day in December a new door opens on the data breaches in the news that day. A door unlocks once its day is over and the day's leaks are in. Then grab a corner and peel it back.</p>
+      </div>
+      <div class="head-side">
+        <div class="gift-tag"><span class="hole"></span>To: You<br>From: The Internet</div>
+        <div class="chip" id="chip"></div>
+      </div>
+    </header>
+
+    <div class="main">
+      <div class="grid" id="grid"></div>
+      <aside class="receipt-wrap" id="receipt" aria-live="polite"></aside>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="sample-badge" id="sample-badge" hidden>Sample data. Not real news.</div>
+</div>
+
+<script type="application/json" id="advent-data">__DATA__</script>
+<script src="logic.js?v=__V__"></script>
+<script src="app.js?v=__V__"></script>
+<noscript><p style="position:relative;color:#fff;padding:24px">This calendar needs JavaScript to open its doors.</p></noscript>
+</body>
+</html>

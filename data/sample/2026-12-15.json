@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-15",
+  "breaches": [
+    {
+      "org": "Placeholder Ticketing",
+      "records": 6600000,
+      "data": "Emails + birthdays",
+      "via": "third-party vendor",
+      "spice": 3
+    },
+    {
+      "org": "Demo VPN Provider",
+      "records": 300000,
+      "data": "Connection logs",
+      "via": "the \"no-logs\" logs",
+      "spice": 4
+    }
+  ]
+}

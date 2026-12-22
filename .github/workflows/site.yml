@@ -1,0 +1,133 @@
+name: Build, release and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Day to ingest, YYYY-MM-DD (blank = the day that is just ending in Sydney)'
+        required: false
+  schedule:
+    # 12:00 UTC = 23:00 AEDT (Sydney, UTC+11), 1-24 December. The day's door unlocks as it ends.
+    - cron: '0 12 1-24 12 *'
+
+# One deploy at a time; never cancel a half-finished deploy.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # commit the day's data file
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test
+        run: npm test
+
+      # Scheduled / manual runs fetch the day's breaches first. A push or PR just rebuilds what is committed.
+      - name: Ingest the day's breaches
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          INPUT_DATE: ${{ inputs.date }}
+          # Your pipeline: a repository variable holding a shell command that writes $INGEST_OUT.
+          INGEST_COMMAND: ${{ vars.INGEST_COMMAND }}
+          # Optional secrets for that pipeline, e.g. an API key. Add them here when you set it up.
+          # ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          # "6 hours ago" keeps a late-starting cron run on the day it was meant for.
+          DAY="${INPUT_DATE:-$(date -u -d '6 hours ago' +%F)}"
+          node scripts/ingest.mjs --date "$DAY"
+
+      - name: Validate data
+        run: npm run validate
+
+      - name: Commit new data
+        id: commit
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ] && [ -n "$(git status --porcelain data/breaches)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/breaches
+            NAMES="$(git diff --cached --name-only | xargs -n1 basename | sed 's/\.json$//' | tr '\n' ' ')"
+            git commit -m "Add breaches for ${NAMES}"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Build site
+        run: npm run build
+
+      - name: Package release asset
+        if: github.event_name != 'pull_request'
+        run: (cd dist && zip -qr ../site.zip .)
+
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: site-zip
+          path: site.zip
+          retention-days: 7
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  release:
+    # Tag and publish a release for every successful deploy, with the built site attached.
+    if: github.event_name != 'pull_request'
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-zip
+      - name: Create tag and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.build.outputs.sha }}
+        run: |
+          DAY="$(TZ=Australia/Sydney date +%F)"
+          TAG="site-${DAY}"
+          # A second deploy on the same day gets a numbered tag instead of clobbering the first.
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            TAG="site-${DAY}-r${GITHUB_RUN_NUMBER}"
+          fi
+          gh release create "$TAG" site.zip \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$SHA" \
+            --title "Aussie Advent of Breaches, ${DAY}" \
+            --notes "Automated build for ${DAY} (Sydney). Deployed to GitHub Pages from commit ${SHA}. The attached site.zip is exactly what was deployed."

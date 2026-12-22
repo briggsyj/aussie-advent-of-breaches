@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-05",
+  "breaches": [
+    {
+      "org": "Sample Health Clinic",
+      "records": 440000,
+      "data": "Medical notes",
+      "via": "ransomware",
+      "spice": 5
+    }
+  ]
+}

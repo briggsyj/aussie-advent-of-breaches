@@ -1,0 +1,62 @@
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { createRequire } from 'node:module';
+
+const logic = createRequire(import.meta.url)('../../src/logic.js');
+export { logic };
+
+export function loadSite(root) {
+  const site = JSON.parse(readFileSync(join(root, 'data', 'site.json'), 'utf8'));
+  for (const k of ['edition', 'year', 'timezone', 'title']) {
+    if (!site[k]) throw new Error(`data/site.json is missing "${k}"`);
+  }
+  return site;
+}
+
+const isStr = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
+
+/** Throws a readable Error if a day file is malformed. Returns the day number. */
+export function validateDay(entry, file, site) {
+  const where = `${file}:`;
+  if (!entry || typeof entry !== 'object') throw new Error(`${where} not an object`);
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(entry.date || '');
+  if (!m) throw new Error(`${where} "date" must be YYYY-MM-DD`);
+  const [y, mo, d] = [+m[1], +m[2], +m[3]];
+  if (y !== site.year || mo !== 12 || d < 1 || d > logic.LAST_DOOR) {
+    throw new Error(`${where} date ${entry.date} is not 1-24 December ${site.year}`);
+  }
+  if (!file.endsWith(`${entry.date}.json`)) throw new Error(`${where} filename must be ${entry.date}.json`);
+  if (!Array.isArray(entry.breaches) || entry.breaches.length > 20) {
+    throw new Error(`${where} "breaches" must be an array of at most 20 items (use [] for a quiet day)`);
+  }
+  entry.breaches.forEach((b, i) => {
+    const at = `${where} breaches[${i}]`;
+    if (!isStr(b.org, 120)) throw new Error(`${at}.org must be a non-empty string (max 120)`);
+    if (!(b.records === null || (Number.isInteger(b.records) && b.records >= 0))) {
+      throw new Error(`${at}.records must be a whole number >= 0, or null if unknown`);
+    }
+    if (!isStr(b.data, 160)) throw new Error(`${at}.data must be a non-empty string (max 160)`);
+    if (!isStr(b.via, 120)) throw new Error(`${at}.via must be a non-empty string (max 120)`);
+    if (!(Number.isInteger(b.spice) && b.spice >= 1 && b.spice <= 5)) throw new Error(`${at}.spice must be 1-5`);
+    if (b.source !== undefined) {
+      let u;
+      try { u = new URL(b.source); } catch { /* handled below */ }
+      if (!u || u.protocol !== 'https:' || b.source.length > 300) throw new Error(`${at}.source must be an https URL (max 300)`);
+    }
+  });
+  return d;
+}
+
+/** Reads every YYYY-MM-DD.json in dir. Returns { [day]: breaches[] }. */
+export function loadDays(dir, site) {
+  const days = {};
+  if (!existsSync(dir)) return days;
+  for (const f of readdirSync(dir).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort()) {
+    const entry = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+    const day = validateDay(entry, f, site);
+    days[day] = entry.breaches.map((b) => ({
+      org: b.org, records: b.records, data: b.data, via: b.via, spice: b.spice, ...(b.source ? { source: b.source } : {}),
+    }));
+  }
+  return days;
+}

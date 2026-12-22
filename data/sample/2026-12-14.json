@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-14",
+  "breaches": [
+    {
+      "org": "Example Bank",
+      "records": 240000,
+      "data": "Account numbers",
+      "via": "SIM swap",
+      "spice": 5
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+const L = createRequire(import.meta.url)('../src/logic.js');
+
+const TZ = 'Australia/Sydney';
+const stateOf = (c, d) => c.doors.find((x) => x.day === d).state;
+
+test('todayDoor uses Sydney time, not UTC', () => {
+  // 13:30 UTC on 21 Dec is 00:30 AEDT on 22 Dec
+  assert.equal(L.todayDoor(new Date('2026-12-21T13:30:00Z'), TZ, 2026), 22);
+  assert.equal(L.todayDoor(new Date('2026-12-21T12:30:00Z'), TZ, 2026), 21);
+});
+
+test('todayDoor is 0 before December and 25 after the 24th / after the year', () => {
+  assert.equal(L.todayDoor(new Date('2026-11-30T12:00:00Z'), TZ, 2026), 0);
+  assert.equal(L.todayDoor(new Date('2026-12-28T12:00:00Z'), TZ, 2026), 25);
+  assert.equal(L.todayDoor(new Date('2027-02-01T12:00:00Z'), TZ, 2026), 25);
+  assert.equal(L.todayDoor(new Date('2025-12-10T12:00:00Z'), TZ, 2026), 0);
+});
+
+test('future doors are never openable, even if their data somehow exists', () => {
+  const c = L.computeDoors(10, [1, 2, 3, 12, 20]);
+  for (let d = 11; d <= 24; d++) assert.equal(stateOf(c, d), 'future');
+  assert.equal(c.latest, 3);
+  assert.equal(stateOf(c, 3), 'featured');
+});
+
+test('only the latest published, arrived door is featured; earlier ones are open', () => {
+  const c = L.computeDoors(5, [1, 2, 5]);
+  assert.equal(stateOf(c, 5), 'featured');
+  assert.equal(stateOf(c, 2), 'open');
+  assert.equal(stateOf(c, 1), 'open');
+  assert.equal(stateOf(c, 3), 'missing');
+  assert.equal(stateOf(c, 4), 'missing');
+  assert.equal(c.doors.filter((d) => d.state === 'featured').length, 1);
+});
+
+test("today's door waits (awaiting) until its report exists", () => {
+  const c = L.computeDoors(6, [1, 2, 3, 4, 5]);
+  assert.equal(stateOf(c, 6), 'awaiting');
+  assert.equal(stateOf(c, 5), 'featured');
+});
+
+test('before December nothing is openable; with no data nothing is featured', () => {
+  assert.ok(L.computeDoors(0, [1]).doors.every((d) => d.state === 'future'));
+  const empty = L.computeDoors(12, []);
+  assert.equal(empty.latest, 0);
+  assert.ok(empty.doors.every((d) => d.state !== 'featured'));
+});
+
+test('formatRecords', () => {
+  assert.equal(L.formatRecords(null), 'unknown');
+  assert.equal(L.formatRecords(999), '999');
+  assert.equal(L.formatRecords(1500), '1.5K');
+  assert.equal(L.formatRecords(2400000), '2.4M');
+  assert.equal(L.formatRecords(1.2e9), '1.2B');
+});

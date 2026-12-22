@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-04",
+  "breaches": [
+    {
+      "org": "Mock University",
+      "records": 61000,
+      "data": "Student records",
+      "via": "phished admin",
+      "spice": 3
+    },
+    {
+      "org": "Test Crypto Wallet",
+      "records": 9000,
+      "data": "Seed phrases",
+      "via": "malicious extension",
+      "spice": 5
+    }
+  ]
+}

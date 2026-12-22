@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-16",
+  "breaches": [
+    {
+      "org": "Sample Santa Tracker",
+      "records": 2400000,
+      "data": "Wish lists + home addresses",
+      "via": "elf with admin rights",
+      "spice": 4
+    },
+    {
+      "org": "Example Gift Card Co.",
+      "records": 1800000,
+      "data": "Unredeemed codes",
+      "via": "brute-forced API",
+      "spice": 5
+    },
+    {
+      "org": "Mock Reindeer Logistics",
+      "records": 9,
+      "data": "Flight paths",
+      "via": "unsecured sleigh telemetry",
+      "spice": 2
+    }
+  ]
+}

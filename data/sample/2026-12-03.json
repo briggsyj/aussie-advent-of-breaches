@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-03",
+  "breaches": [
+    {
+      "org": "Placeholder Telecom",
+      "records": 29000000,
+      "data": "Phone numbers",
+      "via": "misconfigured bucket",
+      "spice": 4
+    }
+  ]
+}

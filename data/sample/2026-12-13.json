@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-13",
+  "breaches": [
+    {
+      "org": "Test Code Host",
+      "records": 4000,
+      "data": "Private source code",
+      "via": "stolen OAuth token",
+      "spice": 3
+    },
+    {
+      "org": "Sample Food Delivery",
+      "records": 9900000,
+      "data": "Order history",
+      "via": "misconfigured bucket",
+      "spice": 3
+    }
+  ]
+}

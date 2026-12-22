@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-12",
+  "breaches": [
+    {
+      "org": "Mock Gov Portal",
+      "records": 120000000,
+      "data": "National ID numbers",
+      "via": "scraped endpoint",
+      "spice": 5
+    }
+  ]
+}

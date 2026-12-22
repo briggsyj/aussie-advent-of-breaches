@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-18",
+  "breaches": [
+    {
+      "org": "Example Advent Chocolates",
+      "records": 380000,
+      "data": "Order history + emails",
+      "via": "third-party vendor",
+      "spice": 2
+    },
+    {
+      "org": "Mock Sleigh Rentals",
+      "records": 1200000,
+      "data": "Driver licence numbers",
+      "via": "exposed database",
+      "spice": 5
+    },
+    {
+      "org": "Placeholder Carol Streaming",
+      "records": 7400000,
+      "data": "Listening history",
+      "via": "credential stuffing",
+      "spice": 2
+    }
+  ]
+}
