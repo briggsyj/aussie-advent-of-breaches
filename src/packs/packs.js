@@ -249,7 +249,7 @@
     ]);
   }
   function cardBack() {
-    return h('div', { class: 'face back', 'aria-hidden': 'true' }, [h('span', { class: 'b-ring' }, [h('b', { text: 'BB' }), 'BREACH BOOSTER']),
+    return h('div', { class: 'face back', 'aria-hidden': 'true' }, [h('span', { class: 'b-ring' }, [h('b', { text: 'God help us' })]),
       h('span', { class: 'holo', 'aria-hidden': 'true' }), h('span', { class: 'glint', 'aria-hidden': 'true' })]);
   }
 

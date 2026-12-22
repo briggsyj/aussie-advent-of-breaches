@@ -70,7 +70,7 @@ button.flat-pack{border-inline:0;color:var(--cream);cursor:pointer;touch-action:
 /* card back: waves and a seal */
 .back{transform:rotateY(180deg);display:flex;align-items:center;justify-content:center;border:3cqw solid var(--frame);box-shadow:0 12px 24px rgba(0,0,0,.45);background:radial-gradient(circle at 50% 100%,transparent 0 24%,#E8B84B 25% 27%,transparent 28% 44%,#E8B84B 45% 47%,transparent 48% 64%,#E8B84B 65% 67%,transparent 68%) 0 0/14cqw 7cqw,#1B1452}
 .b-ring{width:74%;aspect-ratio:1;clip-path:polygon(50% 0,62% 14%,86% 10%,84% 34%,100% 50%,84% 66%,86% 90%,62% 86%,50% 100%,38% 86%,14% 90%,16% 66%,0 50%,16% 34%,14% 10%,38% 14%);display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--red);border:2cqw solid var(--gold);font-family:'Fredoka',sans-serif;font-weight:700;font-size:4.6cqw;letter-spacing:.08em;color:var(--gold)}
-.b-ring b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:15cqw;line-height:1.15}
+.b-ring b{width:min-content;text-align:center;text-transform:uppercase;font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:10cqw;line-height:1.12}
 
 /* card front: inked anime panels, hard corners, and a torn "breach" edge on the text box */
 .front{padding:2.4cqw;background:var(--edge);color:#1B1420;text-align:left;box-shadow:0 14px 28px rgba(0,0,0,.5)}
