@@ -7,7 +7,8 @@
    "data": "Names, addresses, emails, phones, birth dates, purchase history",
    "via": "customer information system accessed",
    "spice": 4,
-   "source": "https://www.itnews.com.au/news/david-jones-customer-information-system-breached-631063"
+   "source": "https://www.itnews.com.au/news/david-jones-customer-information-system-breached-631063",
+   "flavor": "Also in this season's catalogue: your birth date."
   },
   {
    "org": "Attorney-General's Department",
@@ -15,7 +16,8 @@
    "data": "Family dispute practitioners' contacts, addresses, birth dates",
    "via": "register vulnerability",
    "spice": 3,
-   "source": "https://www.itnews.com.au/news/a-gs-dept-reveals-breach-of-practitioner-register-631056"
+   "source": "https://www.itnews.com.au/news/a-gs-dept-reveals-breach-of-practitioner-register-631056",
+   "flavor": "Even the register of mediators needs mediation."
   },
   {
    "org": "Virgin Australia",
@@ -23,7 +25,8 @@
    "data": "Staff names, work emails, job titles",
    "via": "third-party enquiry system",
    "spice": 2,
-   "source": "https://www.hrleader.com.au/business/29063-virgin-australia-says-customers-not-affected-by-recent-data-breach"
+   "source": "https://www.hrleader.com.au/business/29063-virgin-australia-says-customers-not-affected-by-recent-data-breach",
+   "flavor": "Please stow your work email in the overhead locker."
   },
   {
    "org": "Australian Finance Group",
@@ -31,7 +34,8 @@
    "data": "Data belonging to 13 brokers",
    "via": "online forms on broker websites",
    "spice": 1,
-   "source": "https://afgonline.com.au/update-on-the-recent-afg-cyber-incident/"
+   "source": "https://afgonline.com.au/update-on-the-recent-afg-cyber-incident/",
+   "flavor": "The broker forms were taking more than applications."
   }
  ]
 }

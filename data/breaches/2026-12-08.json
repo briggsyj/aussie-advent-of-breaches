@@ -7,7 +7,8 @@
    "data": "Customer names, addresses, emails; fuller records for 335,000 staff",
    "via": "test environments accessed",
    "spice": 4,
-   "source": "https://newsroom.auspost.com.au/australia-post-statement-regarding-cyber-security-incident"
+   "source": "https://newsroom.auspost.com.au/australia-post-statement-regarding-cyber-security-incident",
+   "flavor": "Return to sender? Too late."
   },
   {
    "org": "Estia Health",
@@ -15,7 +16,8 @@
    "data": "Aged-care data stolen and published",
    "via": "unauthorised access, extortion",
    "spice": 5,
-   "source": "https://www.estiahealth.com.au/news/media-releases/cyber-security-incident/"
+   "source": "https://www.estiahealth.com.au/news/media-releases/cyber-security-incident/",
+   "flavor": "Look out for your older relatives this week."
   },
   {
    "org": "St Vincent's Hospital Melbourne",
@@ -23,7 +25,8 @@
    "data": "Internal information, possibly health data",
    "via": "impersonation campaign on Victorian health services",
    "spice": 4,
-   "source": "https://www.svha.org.au/news/latest/data-breach-at-st-vincent-s-hospital-melbourne"
+   "source": "https://www.svha.org.au/news/latest/data-breach-at-st-vincent-s-hospital-melbourne",
+   "flavor": "If someone rings claiming to be IT, hang up and check."
   },
   {
    "org": "Scanlan Theodore",
@@ -31,7 +34,8 @@
    "data": "About 44% of Australian online customer records copied",
    "via": "breach at Triple Whale analytics",
    "spice": 2,
-   "source": "https://www.yourlifechoices.com.au/technology/fashion-retailer-warns-customer-data-may-have-been-exposed-in-cyber-attack/"
+   "source": "https://www.yourlifechoices.com.au/technology/fashion-retailer-warns-customer-data-may-have-been-exposed-in-cyber-attack/",
+   "flavor": "Very chic. Very copied."
   },
   {
    "org": "Megaport (Latitude.sh)",
@@ -39,7 +43,8 @@
    "data": "Limited business customer information",
    "via": "five cloud servers compromised",
    "spice": 2,
-   "source": "https://status.latitude.sh/"
+   "source": "https://status.latitude.sh/",
+   "flavor": "Five servers walked into a breach."
   }
  ]
 }

@@ -7,7 +7,8 @@
    "data": "Reviewer emails, nicknames and order IDs",
    "via": "review provider Bazaarvoice",
    "spice": 2,
-   "source": "https://www.abc.net.au/news/2026-12-19/kmart-yotpo-data-breach/107519640"
+   "source": "https://www.abc.net.au/news/2026-12-19/kmart-yotpo-data-breach/107519640",
+   "flavor": "The reviewers have been reviewed."
   },
   {
    "org": "Golf Australia",
@@ -15,7 +16,8 @@
    "data": "Unauthorised activity; no data access confirmed",
    "via": "club software provider",
    "spice": 1,
-   "source": "https://www.golfaustralia.com.au/news/golf-australia-connect-update-third-party-connections-remain-offline-631211"
+   "source": "https://www.golfaustralia.com.au/news/golf-australia-connect-update-third-party-connections-remain-offline-631211",
+   "flavor": "Out of bounds, but no confirmed divot."
   }
  ]
 }

@@ -171,6 +171,46 @@
     do { g.font = weight + ' ' + size + 'px Fredoka, sans-serif'; size -= 2; } while (g.measureText(text).width > max && size > 14);
     g.fillText(text, x, y);
   }
+  var INK = '#0D0A26';
+  function shape(g, d, fill, line) {
+    var p = new Path2D(d);
+    if (fill) { g.fillStyle = fill; g.fill(p); }
+    if (line !== 0) { g.lineJoin = 'miter'; g.miterLimit = 6; g.lineWidth = line || 7; g.strokeStyle = INK; g.stroke(p); }
+  }
+  // a jagged manga impact burst
+  function impact(g, spikes, outer, inner, seed, fill) {
+    g.beginPath();
+    for (var i = 0; i < spikes * 2; i++) {
+      var a = i * Math.PI / spikes, r = i % 2 ? inner : outer * (0.8 + 0.2 * ((i * 7 + seed) % 5) / 4);
+      g.lineTo(Math.cos(a) * r, Math.sin(a) * r * 1.08);
+    }
+    g.closePath(); g.fillStyle = fill; g.fill();
+    g.lineJoin = 'miter'; g.lineWidth = 8; g.strokeStyle = INK; g.stroke();
+  }
+  // the emblem: a padlock sprung open and split by a crack
+  function brokenLock(g, skin) {
+    var shackle = 'M-74 -18 L-74 -92 Q-70 -160 8 -162 Q84 -158 86 -86 L86 -74 L48 -74 L48 -88 Q44 -122 8 -122 Q-34 -120 -36 -88 L-36 -18 Z';
+    var body = 'M-108 -30 L108 -30 L122 -14 L122 112 L96 138 L-108 138 L-122 122 L-122 -16 Z';
+    g.save(); g.lineJoin = 'round'; g.lineWidth = 34; g.strokeStyle = '#FFF';
+    g.stroke(new Path2D(shackle)); g.stroke(new Path2D(body)); g.restore();
+    var steel = g.createLinearGradient(-80, -160, 90, -20);
+    steel.addColorStop(0, '#FFFFFF'); steel.addColorStop(0.5, '#AEB8D8'); steel.addColorStop(0.52, '#6F79A8'); steel.addColorStop(1, '#DDE3F7');
+    shape(g, shackle, steel, 9);
+    var gold = g.createLinearGradient(-120, -30, 120, 140);
+    gold.addColorStop(0, '#FFF7B0'); gold.addColorStop(0.45, '#FFD60A'); gold.addColorStop(0.47, '#FF9500'); gold.addColorStop(1, '#FFCB2E');
+    shape(g, body, gold, 9);
+    shape(g, 'M-104 -14 L-12 -14 L-56 122 L-104 122 Z', 'rgba(255,255,255,.35)', 0);
+    shape(g, 'M0 22 A26 26 0 1 1 -1 22 M-11 58 L-20 104 L20 104 L11 58 Z', INK, 0);
+    g.beginPath(); g.arc(0, 46, 27, 0, 7); g.fillStyle = INK; g.fill();
+    // the crack
+    shape(g, 'M54 -36 L26 10 L52 20 L18 70 L44 80 L14 144 L76 66 L52 58 L90 12 L64 6 L92 -36 Z', skin[1], 6);
+    shape(g, 'M62 -36 L40 8 L66 14 L34 70 L56 74 L38 108 L68 68 L44 60 L80 10 L56 4 L80 -36 Z', '#FFF', 0);
+  }
+  function bolt(g, x, y, s, turn, fill) {
+    g.save(); g.translate(x, y); g.rotate(turn); g.scale(s, s);
+    shape(g, 'M-8 -60 L34 -60 L8 -12 L32 -12 L-26 64 L-8 6 L-32 6 Z', fill, 6);
+    g.restore();
+  }
   function paint(c, info) {
     var g = c.getContext('2d'), skin = SKINS[info.skin % SKINS.length], w = 640, h = 1024;
     var JP = '"Dela Gothic One", Fredoka, sans-serif';
@@ -205,42 +245,73 @@
     g.beginPath(); g.moveTo(24, 150); g.lineTo(616, 150); g.stroke(); g.setLineDash([]);
     jp('\u2702  RIP HERE, LEGEND  \u2702', 320, 112, 560, 30);
 
-    // anime speed lines bursting from the emblem
-    g.save(); g.beginPath(); g.rect(0, 152, w, 780); g.clip(); g.translate(320, 540);
-    for (var i = 0; i < 64; i++) {
-      var a = i / 64 * Math.PI * 2, spread = 0.012 + (i * 7 % 5) * 0.006, inner = 170 + (i * 37 % 90);
-      g.fillStyle = i % 2 ? 'rgba(255,255,255,.42)' : 'rgba(255,244,190,.24)';
+    // the graphic: split background, focus lines, halftone, impact burst, broken lock
+    g.save(); g.beginPath(); g.rect(0, 152, w, 780); g.clip();
+    shape(g, 'M0 152 L640 152 L640 932 L0 932 Z', skin[0], 0);
+    shape(g, 'M0 640 L640 330 L640 932 L0 932 Z', skin[1], 0);
+    shape(g, 'M0 622 L640 312 L640 342 L0 652 Z', '#FFF', 0);
+    shape(g, 'M0 668 L640 358 L640 372 L0 682 Z', skin[2], 0);
+    g.translate(320, 556);
+    for (var i = 0; i < 84; i++) {
+      var a = i / 84 * Math.PI * 2, spread = 0.006 + (i * 7 % 5) * 0.004, inner = 190 + (i * 37 % 110);
+      g.fillStyle = i % 4 ? 'rgba(255,255,255,.6)' : 'rgba(13,10,38,.7)';
       g.beginPath(); g.moveTo(Math.cos(a) * inner, Math.sin(a) * inner);
       g.lineTo(Math.cos(a - spread) * 700, Math.sin(a - spread) * 700);
       g.lineTo(Math.cos(a + spread) * 700, Math.sin(a + spread) * 700); g.fill();
     }
+    g.fillStyle = 'rgba(13,10,38,.3)';
+    for (var dy = -400; dy < 400; dy += 16) for (var dx = -328; dx < 328; dx += 16) {
+      var far = Math.hypot(dx, dy) / 420;
+      if (far > 0.6) { g.beginPath(); g.arc(dx + (dy % 32 ? 8 : 0), dy, Math.min(5.5, (far - 0.6) * 15), 0, 7); g.fill(); }
+    }
+    g.save(); g.rotate(-0.1);
+    impact(g, 17, 292, 190, 1, '#FFF');
+    impact(g, 15, 244, 166, 3, skin[2]);
+    impact(g, 13, 196, 140, 2, INK);
+    g.restore();
+    bolt(g, -250, -138, 1.5, -0.5, skin[2]); bolt(g, 252, -160, 1.25, 0.55, '#FFF');
+    bolt(g, -262, 150, 1.05, -1.05, '#FFF'); bolt(g, 258, 112, 1.1, 0.95, skin[2]);
+    // shards of leaked data flying off
+    [[-215, -215, 0.5, 34], [200, -232, -0.4, 26], [-270, 10, 0.9, 22], [262, -30, -0.8, 30], [-175, 205, -0.3, 26], [196, 215, 0.7, 22]].forEach(function (q, k) {
+      g.save(); g.translate(q[0], q[1]); g.rotate(q[2]);
+      shape(g, 'M0 ' + -q[3] + ' L' + q[3] * 0.7 + ' 0 L0 ' + q[3] + ' L' + -q[3] * 0.5 + ' 4 Z', k % 2 ? '#FFF' : skin[2], 5);
+      g.restore();
+    });
+    g.rotate(-0.12); g.translate(0, 16); g.scale(1.08, 1.08); brokenLock(g, skin);
     g.restore();
 
-    // a hanko-style emblem: an open padlock in a scalloped seal
-    g.save(); g.translate(320, 545);
-    g.fillStyle = skin[2]; star(g, 0, 0, 176, 24, 0.9); g.fill();
-    g.fillStyle = '#FFF8E8'; g.beginPath(); g.arc(0, 0, 138, 0, 7); g.fill();
-    g.strokeStyle = skin[0]; g.lineWidth = 10; g.beginPath(); g.arc(0, 0, 122, 0, 7); g.stroke();
-    g.strokeStyle = skin[1]; g.lineWidth = 24; g.lineCap = 'round';
-    g.beginPath(); g.moveTo(-40, -6); g.lineTo(-40, -44); g.arc(2, -44, 42, Math.PI, 0); g.lineTo(44, -32); g.stroke();
-    g.fillStyle = skin[1]; g.fillRect(-64, -8, 128, 92);
-    g.fillStyle = skin[2]; g.beginPath(); g.arc(0, 30, 16, 0, 7); g.fill(); g.fillRect(-6, 34, 12, 32);
+    // title, slammed on in manga lettering
+    function slam(text, x, y, max, size, tilt) {
+      g.save(); g.translate(x, y); g.transform(1, tilt, -0.14, 1, 0, 0);
+      g.font = size + 'px ' + JP;
+      while (g.measureText(text).width > max && size > 20) g.font = (size -= 2) + 'px ' + JP;
+      g.lineJoin = 'round';
+      g.fillStyle = INK; g.fillText(text, 9, 11);
+      g.lineWidth = 28; g.strokeStyle = INK; g.strokeText(text, 0, 0);
+      g.lineWidth = 13; g.strokeStyle = '#FFF'; g.strokeText(text, 0, 0);
+      var metal = g.createLinearGradient(0, -size / 2, 0, size / 2);
+      metal.addColorStop(0, '#FFF7B0'); metal.addColorStop(0.5, '#FFD60A'); metal.addColorStop(0.52, '#FF7A00'); metal.addColorStop(1, '#FFD60A');
+      g.fillStyle = metal; g.fillText(text, 0, 0);
+      g.restore();
+    }
+    jp('BIG HACKS, RIP PACKS', 320, 186, 540, 28, INK);
+    slam('DATA LEAK', 320, 262, 560, 94, -0.08);
+    g.save(); g.translate(320, 738); g.rotate(-0.06);
+    shape(g, 'M-286 -34 L296 -42 L268 36 L-304 42 Z', INK, 0);
+    shape(g, 'M-304 42 L268 36 L262 48 L-308 54 Z', skin[2], 0);
+    jp('BREACH BOOSTER', -6, 2, 510, 46, null, '#FFF');
     g.restore();
-    g.fillStyle = '#FFF4DC';
-    [[108, 400, 24], [548, 456, 16], [112, 690, 16], [536, 660, 28], [500, 372, 11]].forEach(function (s) { star(g, s[0], s[1], s[2], 4, 0.26); g.fill(); });
 
-    // titles
-    jp('GET HACKS, RIP PACKS', 320, 190, 540, 30, skin[1]);
-    jp('DATA LEAK', 320, 262, 580, 96, skin[1], '#FFF4DC');
-    jp('BREACH BOOSTER', 320, 345, 540, 58, skin[1], skin[2]);
-    jp('SET ' + info.day, 320, 758, 500, 42, skin[1], skin[2]);
-    jp(info.title, 320, 828, 520, 70, skin[1]);
-    jp(info.cards + (info.cards === 1 ? ' CARD' : ' CARDS'), 320, 890, 500, 30);
-    if (info.asof) jp(info.asof, 320, 934, 480, 22);
+    // set plate
+    shape(g, 'M58 806 L606 790 L574 912 L32 926 Z', INK, 0);
+    shape(g, 'M70 814 L590 800 L564 902 L46 914 Z', skin[1], 0);
+    jp(info.title, 320, 846, 440, 62, INK);
+    jp('SET ' + info.day + '  \u00b7  ' + info.cards + (info.cards === 1 ? ' CARD' : ' CARDS'), 318, 891, 440, 24, null, skin[2]);
+    if (info.asof) jp(info.asof, 320, 940, 480, 22);
     if (info.bonus) {
-      g.save(); g.translate(508, 690); g.rotate(-0.35);
-      g.fillStyle = skin[2]; g.fillRect(-170, -30, 340, 60);
-      jp('BONUS PACK', 0, 2, 300, 34, null, skin[1]);
+      g.save(); g.translate(524, 390); g.rotate(0.3);
+      g.fillStyle = skin[2]; star(g, 0, 0, 92, 14, 0.74); g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke();
+      jp('BONUS', 0, -12, 116, 32, null, INK); jp('PACK!', 0, 22, 116, 28, null, INK);
       g.restore();
     }
     // back

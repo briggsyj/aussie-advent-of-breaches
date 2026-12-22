@@ -7,7 +7,8 @@
    "data": "Employee, consumer and partner data; Australian impact not confirmed",
    "via": "hackers; two groups claim it",
    "spice": 3,
-   "source": "https://www.malwarebytes.com/blog/data-breaches/2026/12/nestle-confirms-hackers-access-employee-consumer-and-partner-data"
+   "source": "https://www.malwarebytes.com/blog/data-breaches/2026/12/nestle-confirms-hackers-access-employee-consumer-and-partner-data",
+   "flavor": "Two groups claim it. Get in line."
   },
   {
    "org": "Bunnings",
@@ -15,7 +16,8 @@
    "data": "Customer and supplier names, emails and phones",
    "via": "system vulnerability",
    "spice": 2,
-   "source": "https://www.bunnings.com.au/media-centre/media-releases/2026/notice-regarding-bunnings-data-breach"
+   "source": "https://www.bunnings.com.au/media-centre/media-releases/2026/notice-regarding-bunnings-data-breach",
+   "flavor": "Sausage sizzle of customer records, onions on top."
   },
   {
    "org": "Boost Juice",
@@ -23,7 +25,8 @@
    "data": "Names, birth dates, mobiles and emails",
    "via": "loyalty program provider",
    "spice": 2,
-   "source": "https://tickernews.co/boost-juice-rewards-program-hacked-15000-members-affected/"
+   "source": "https://tickernews.co/boost-juice-rewards-program-hacked-15000-members-affected/",
+   "flavor": "Loyalty stamp ten: your birthday, free."
   },
   {
    "org": "ForHealth",
@@ -31,7 +34,8 @@
    "data": "Personal and health information",
    "via": "single internal account accessed",
    "spice": 5,
-   "source": "https://www.forhealth.com.au/notification-of-cyber-incident/"
+   "source": "https://www.forhealth.com.au/notification-of-cyber-incident/",
+   "flavor": "One account. One door. Plenty behind it."
   },
   {
    "org": "Queensland Department of Justice",
@@ -39,7 +43,8 @@
    "data": "11,600+ documents, incl. confidential details of 199 crime victims",
    "via": "fake IT support call on Teams",
    "spice": 4,
-   "source": "https://www.abc.net.au/news/2026-12-11/qld-department-of-justice-cyber-attack/107487414"
+   "source": "https://www.abc.net.au/news/2026-12-11/qld-department-of-justice-cyber-attack/107487414",
+   "flavor": "Victims deserved better. Treat odd contact with care."
   },
   {
    "org": "James Cook University",
@@ -47,7 +52,8 @@
    "data": "Singapore students' details, incl. passport and ID numbers",
    "via": "multiple systems accessed",
    "spice": 4,
-   "source": "https://www.straitstimes.com/singapore/personal-data-exposed-in-cyberattack-on-james-cook-universitys-singapore-australia-systems"
+   "source": "https://www.straitstimes.com/singapore/personal-data-exposed-in-cyberattack-on-james-cook-universitys-singapore-australia-systems",
+   "flavor": "Passports are for travelling, not leaking."
   },
   {
    "org": "Latrobe Community Health Service",
@@ -55,7 +61,8 @@
    "data": "Internal information; contents not confirmed",
    "via": "unauthorised access",
    "spice": 3,
-   "source": "https://www.lchs.com.au/updates/"
+   "source": "https://www.lchs.com.au/updates/",
+   "flavor": "Contents unconfirmed. Stay sharp anyway."
   },
   {
    "org": "JB Hi-Fi (business portal)",
@@ -63,7 +70,8 @@
    "data": "Names, emails, addresses and phones potentially involved",
    "via": "third-party hosting provider",
    "spice": 2,
-   "source": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"
+   "source": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/",
+   "flavor": "Business portal, open for the wrong business."
   },
   {
    "org": "The Ordinary",
@@ -71,7 +79,8 @@
    "data": "Names, emails, order details and locations",
    "via": "review provider Bazaarvoice",
    "spice": 2,
-   "source": "https://www.bazaarvoice.com/press/cybersecurity-incident-nov-2026"
+   "source": "https://www.bazaarvoice.com/press/cybersecurity-incident-nov-2026",
+   "flavor": "Ingredients: names, emails, orders, 0% surprise."
   }
  ]
 }

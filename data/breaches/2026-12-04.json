@@ -7,7 +7,8 @@
    "data": "Names, birth dates, addresses, emails, phones, rewards card numbers",
    "via": "customer database accessed",
    "spice": 4,
-   "source": "https://www.abc.net.au/news/2026-12-04/woolworths-database-hacked-cyber-criminals/107463078"
+   "source": "https://www.abc.net.au/news/2026-12-04/woolworths-database-hacked-cyber-criminals/107463078",
+   "flavor": "Fresh food people, fresh data people."
   },
   {
    "org": "DoorDash",
@@ -15,7 +16,8 @@
    "data": "Names, emails, phones and delivery addresses, incl. Australians",
    "via": "AI-assisted attack on a vulnerability",
    "spice": 3,
-   "source": "https://ia.acs.org.au/article/2026/australians-caught-up-in-doordash-data-breach.html"
+   "source": "https://ia.acs.org.au/article/2026/australians-caught-up-in-doordash-data-breach.html",
+   "flavor": "Your order is out for delivery. So is your address."
   },
   {
    "org": "Monash IVF",
@@ -23,7 +25,8 @@
    "data": "Patient health and treatment data, IDs; bank details for 53 people",
    "via": "social engineering and website flaw",
    "spice": 5,
-   "source": "https://www.abc.net.au/news/2026-12-04/monash-ivf-data-breach/107460716"
+   "source": "https://www.abc.net.au/news/2026-12-04/monash-ivf-data-breach/107460716",
+   "flavor": "Deeply private. Check on your accounts, and yourself."
   },
   {
    "org": "Regis Healthcare",
@@ -31,7 +34,8 @@
    "data": "Some employee, resident and visitor data",
    "via": "cyber incident",
    "spice": 4,
-   "source": "https://regis.com.au/newsroom-important-message-about-a-cyber-security-incident-affecting-regis-healthcare/"
+   "source": "https://regis.com.au/newsroom-important-message-about-a-cyber-security-incident-affecting-regis-healthcare/",
+   "flavor": "Staff, residents and visitors: nobody got skipped."
   },
   {
    "org": "Village Roadshow Theme Parks",
@@ -39,7 +43,8 @@
    "data": "Ticket buyers' contact details and birth dates",
    "via": "ticketing provider accesso",
    "spice": 2,
-   "source": "https://themeparks.com.au/update/cyber-incident"
+   "source": "https://themeparks.com.au/update/cyber-incident",
+   "flavor": "The scariest ride was the ticketing provider."
   },
   {
    "org": "Maytronics",
@@ -47,7 +52,8 @@
    "data": "Contact details, usernames and hashed passwords",
    "via": "unauthorised access to app systems",
    "spice": 3,
-   "source": "https://www.maytronics.com.au/public-notice-dec-2026/"
+   "source": "https://www.maytronics.com.au/public-notice-dec-2026/",
+   "flavor": "The pool robot cleaned up. So did someone else."
   }
  ]
 }

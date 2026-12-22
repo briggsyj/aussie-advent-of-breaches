@@ -234,7 +234,7 @@
         h('div', { class: 'c-body' }, [
           h('p', { class: 'c-move' }, [h('span', { class: 'c-cost', 'aria-hidden': 'true' }, [emblem(b)]), h('b', { text: b.via })]),
           h('p', { class: 'c-data', text: b.data }),
-          b.data.length <= 80 ? h('p', { class: 'c-flavor', text: kind[1] }) : null,
+          h('p', { class: 'c-flavor', text: b.flavor || kind[1] }),
         ]),
         h('div', { class: 'c-foot' }, [
           h('span', { text: 'SET ' + day + ' \u00b7 ' + pad(i + 1) + '/' + pad(n) }),
@@ -393,29 +393,47 @@
       }
     }, reduceMotion ? 0 : 240);
   }
-  // Swipe or tap the deck; the current card leans towards your finger.
+  // Drag the card to turn it in the light; flick it for the next one, or just tap.
   function bindDeck(el) {
     var start = null;
-    function lean(e) {
-      var s = slots[idx]; if (!s || reduceMotion) return;
-      var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      s.style.setProperty('--ry', ((x - 0.5) * 22).toFixed(1) + 'deg');
-      s.style.setProperty('--rx', ((0.5 - y) * 18).toFixed(1) + 'deg');
-      s.style.setProperty('--mx', (x * 100).toFixed(0) + '%');
-      s.style.setProperty('--my', (y * 100).toFixed(0) + '%');
+    function clamp(v, max) { return Math.max(-max, Math.min(max, v)); }
+    // tx, ty run -1..1 and drive the foil
+    function pose(rx, ry, tx, ty) {
+      var s = slots[idx]; if (!s) return;
+      s.style.setProperty('--rx', rx.toFixed(1) + 'deg');
+      s.style.setProperty('--ry', ry.toFixed(1) + 'deg');
+      s.style.setProperty('--tx', tx.toFixed(2));
+      s.style.setProperty('--ty', ty.toFixed(2));
+      s.style.setProperty('--mx', (50 + tx * 50).toFixed(0) + '%');
+      s.style.setProperty('--my', (50 + ty * 50).toFixed(0) + '%');
     }
-    function rest() { var s = slots[idx]; if (s) { s.style.setProperty('--ry', '0deg'); s.style.setProperty('--rx', '0deg'); } }
-    el.addEventListener('pointerdown', function (e) { start = [e.clientX, e.clientY]; Party.unlock(); lean(e); });
+    function lean(e) {
+      if (reduceMotion) return;
+      var r = el.getBoundingClientRect();
+      if (start) { // dragging: the edge under your finger moves with it
+        var ry = clamp((e.clientX - start.x) / r.width * 90, 40), rx = clamp((start.y - e.clientY) / r.height * 80, 32);
+        pose(rx, ry, ry / 40, -rx / 32);
+      } else if (e.pointerType === 'mouse') { // hovering
+        var x = clamp((e.clientX - r.left) / r.width * 2 - 1, 1), y = clamp((e.clientY - r.top) / r.height * 2 - 1, 1);
+        pose(-y * 9, x * 11, x, y);
+      }
+    }
+    function rest() { start = null; el.classList.remove('dragging'); pose(0, 0, 0, -0.4); }
+    el.addEventListener('pointerdown', function (e) {
+      Party.unlock();
+      if (e.button > 0 || (e.target.closest && e.target.closest('a'))) return;
+      start = { x: e.clientX, y: e.clientY, at: e.timeStamp };
+      el.classList.add('dragging');
+      try { el.setPointerCapture(e.pointerId); } catch (err) { /* older browsers */ }
+    });
     el.addEventListener('pointermove', lean);
-    el.addEventListener('pointerleave', rest);
-    el.addEventListener('pointercancel', function () { start = null; rest(); });
+    el.addEventListener('pointerleave', function () { if (!start) rest(); });
+    el.addEventListener('pointercancel', rest);
     el.addEventListener('pointerup', function (e) {
       if (!start) return;
-      var dx = e.clientX - start[0], dy = e.clientY - start[1];
-      start = null;
-      if (e.pointerType !== 'mouse') rest();
-      if (e.target.closest && e.target.closest('a')) return;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(idx + (dx < 0 ? 1 : -1));
+      var dx = e.clientX - start.x, dy = e.clientY - start.y, quick = e.timeStamp - start.at < 320;
+      rest();
+      if (quick && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(idx + (dx < 0 ? 1 : -1));
       else if (Math.hypot(dx, dy) < 8) { if (idx < cards.length - 1) go(idx + 1); else show('spread'); }
     });
   }

@@ -7,7 +7,8 @@
    "data": "Information on current and former offenders accessed (about 550,000 records)",
    "via": "visit booking system",
    "spice": 4,
-   "source": "https://www.nsw.gov.au/ministerial-releases/corrective-services-nsw-cyber-security-update"
+   "source": "https://www.nsw.gov.au/ministerial-releases/corrective-services-nsw-cyber-security-update",
+   "flavor": "Visiting hours were apparently 24/7."
   },
   {
    "org": "Legal Aid NSW",
@@ -15,7 +16,8 @@
    "data": "Personal information incl. bank details",
    "via": "fake IT helpdesk call",
    "spice": 4,
-   "source": "https://www.smh.com.au/national/nsw/nsw-legal-aid-nsw-police-and-tafe-latest-victims-of-cyberattacks-20261215-p61mod.html"
+   "source": "https://www.smh.com.au/national/nsw/nsw-legal-aid-nsw-police-and-tafe-latest-victims-of-cyberattacks-20261215-p61mod.html",
+   "flavor": "\"Helpdesk here.\" No help was given."
   },
   {
    "org": "nib (World Nomads)",
@@ -23,7 +25,8 @@
    "data": "Travel customers' names, birth dates, some emails",
    "via": "web service accessed",
    "spice": 3,
-   "source": "https://www.afr.com/technology/hackers-breach-nib-travel-insurance-business-access-customer-data-20261215-p61mdf"
+   "source": "https://www.afr.com/technology/hackers-breach-nib-travel-insurance-business-access-customer-data-20261215-p61mdf",
+   "flavor": "Travel insurance, not data insurance."
   },
   {
    "org": "TAFE NSW",
@@ -31,7 +34,8 @@
    "data": "Email addresses and user IDs",
    "via": "internal system accessed",
    "spice": 1,
-   "source": "https://www.insurancebusinessmag.com/au/news/cyber/australia-hack-wave-widens-as-tafe-nsw-confirms-breach-601172.aspx"
+   "source": "https://www.insurancebusinessmag.com/au/news/cyber/australia-hack-wave-widens-as-tafe-nsw-confirms-breach-601172.aspx",
+   "flavor": "Class is in session: change that password."
   },
   {
    "org": "NSW Police",
@@ -39,7 +43,8 @@
    "data": "Insurance-related details, extent unknown",
    "via": "third-party service provider",
    "spice": 2,
-   "source": "https://www.smh.com.au/national/nsw/nsw-legal-aid-nsw-police-and-tafe-latest-victims-of-cyberattacks-20261215-p61mod.html"
+   "source": "https://www.smh.com.au/national/nsw/nsw-legal-aid-nsw-police-and-tafe-latest-victims-of-cyberattacks-20261215-p61mod.html",
+   "flavor": "Someone should report this to the police. Oh."
   },
   {
    "org": "Alpha-H",
@@ -47,7 +52,8 @@
    "data": "Names, emails and phone numbers",
    "via": "Yotpo reviews and loyalty platform",
    "spice": 2,
-   "source": "https://theaussiecorporate.com/blogs/pickandscrollnews/alpha-h-data-breach-yotpo-customer-names-emails-phone-numbers"
+   "source": "https://theaussiecorporate.com/blogs/pickandscrollnews/alpha-h-data-breach-yotpo-customer-names-emails-phone-numbers",
+   "flavor": "Reviews: one star, would not leak again."
   }
  ]
 }

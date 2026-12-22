@@ -8,7 +8,8 @@
    "data": "Names, emails, birth dates; a few home addresses",
    "via": "stolen connection login of software provider MiClub",
    "spice": 3,
-   "source": "https://www.golfaustralia.com.au/news/golf-australia-connect-cyber-incident-preliminary-investigation-findings-631243"
+   "source": "https://www.golfaustralia.com.au/news/golf-australia-connect-cyber-incident-preliminary-investigation-findings-631243",
+   "flavor": "The follow-up shot landed closer than hoped."
   },
   {
    "org": "JB Hi-Fi (reviews)",
@@ -16,7 +17,8 @@
    "data": "Names, emails, review nicknames, order IDs and values",
    "via": "review provider Bazaarvoice",
    "spice": 2,
-   "source": "https://www.ipcrime.com/2026/12/22/australia-jb-hi-fi-bazaarvoice-customer-review-data-notice-december-2026"
+   "source": "https://www.ipcrime.com/2026/12/22/australia-jb-hi-fi-bazaarvoice-customer-review-data-notice-december-2026",
+   "flavor": "Five stars for your nickname's debut."
   },
   {
    "org": "ACT courts transcript provider (Epiq)",
@@ -24,7 +26,8 @@
    "data": "Possible breach under investigation; data not yet known",
    "via": "court transcription supplier",
    "spice": 2,
-   "source": "https://www.canberratimes.com.au/story/9412922/act-investigates-potential-data-breach-linked-to-transcript-provider/"
+   "source": "https://www.canberratimes.com.au/story/9412922/act-investigates-potential-data-breach-linked-to-transcript-provider/",
+   "flavor": "Court is in session. Verdict pending."
   },
   {
    "org": "Dye & Durham Australia",
@@ -32,7 +35,8 @@
    "data": "Search system taken offline; no data access confirmed",
    "via": "suspicious activity",
    "spice": 1,
-   "source": "https://www.ipcrime.com/2026/12/22/canada-dye-durham-australia-search-manager-security-incident-december-2026"
+   "source": "https://www.ipcrime.com/2026/12/22/canada-dye-durham-australia-search-manager-security-incident-december-2026",
+   "flavor": "Search: offline. Answers: also offline."
   },
   {
    "org": "Marine and Safety Tasmania",
@@ -40,7 +44,8 @@
    "data": "Suspicious activity on a server; no data access confirmed",
    "via": "cyber incident",
    "spice": 1,
-   "source": "https://www.1news.co.nz/2026/12/22/australia-says-criminal-groups-not-state-actors-behind-cyber-attacks/"
+   "source": "https://www.1news.co.nz/2026/12/22/australia-says-criminal-groups-not-state-actors-behind-cyber-attacks/",
+   "flavor": "Safety first. Server second."
   }
  ]
 }

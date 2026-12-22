@@ -7,7 +7,8 @@
    "data": "Guest names, emails, phones and bookings; Australian impact not stated",
    "via": "IT system vulnerability",
    "spice": 3,
-   "source": "https://malwarebytes.com/blog/data-breaches/2026/12/whatsapp-scammers-exploit-stolen-hostelworld-booking-details"
+   "source": "https://malwarebytes.com/blog/data-breaches/2026/12/whatsapp-scammers-exploit-stolen-hostelworld-booking-details",
+   "flavor": "Booked a bunk, got an extra roommate."
   },
   {
    "org": "Australian unions (Union Innovation Hub)",
@@ -15,7 +16,8 @@
    "data": "Members' contact details across a platform run for 21 unions",
    "via": "iMIS membership software",
    "spice": 3,
-   "source": "https://www.canberratimes.com.au/story/9410896/public-servants-details-exposed-in-australian-union-hack/"
+   "source": "https://www.canberratimes.com.au/story/9410896/public-servants-details-exposed-in-australian-union-hack/",
+   "flavor": "Solidarity: 21 unions, one platform."
   },
   {
    "org": "Origin Energy portal",
@@ -23,7 +25,8 @@
    "data": "Customer names, addresses and phones",
    "via": "online customer portal",
    "spice": 3,
-   "source": "https://www.smartcompany.com.au/information-technology/live-update-cybersecurity-incidents-and-breaches-december-16/"
+   "source": "https://www.smartcompany.com.au/information-technology/live-update-cybersecurity-incidents-and-breaches-december-16/",
+   "flavor": "The power was on. So was the portal."
   },
   {
    "org": "Universal Store",
@@ -31,7 +34,8 @@
    "data": "Customer contact and order data; staff data",
    "via": "database accessed",
    "spice": 4,
-   "source": "https://insideretail.com.au/digital/security/universal-store-among-the-growing-list-of-retailers-hit-by-data-breaches-202612"
+   "source": "https://insideretail.com.au/digital/security/universal-store-among-the-growing-list-of-retailers-hit-by-data-breaches-202612",
+   "flavor": "New in store: you."
   },
   {
    "org": "Jumbo Interactive (UK lottery arm)",
@@ -39,7 +43,8 @@
    "data": "Names, addresses, emails, birth dates, lottery transactions",
    "via": "cyber incident at Gatherwell",
    "spice": 3,
-   "source": "https://www.smartcompany.com.au/information-technology/australia-cyber-crisis-albanese-national-cabinet-latest-updates-woolworths-yotpo-more/"
+   "source": "https://www.smartcompany.com.au/information-technology/australia-cyber-crisis-albanese-national-cabinet-latest-updates-woolworths-yotpo-more/",
+   "flavor": "Your numbers came up. Not the ones you wanted."
   },
   {
    "org": "KMD Brands (Kathmandu, Rip Curl)",
@@ -47,7 +52,8 @@
    "data": "Names, emails and phone numbers, possibly addresses",
    "via": "Yotpo reviews and loyalty platform",
    "spice": 2,
-   "source": "https://www.capitalbrief.com/briefing/rip-curl-owner-kmd-brands-flags-customer-data-breach-2e7b78a6-e446-4337-b2c2-d73d399c8d38/"
+   "source": "https://www.capitalbrief.com/briefing/rip-curl-owner-kmd-brands-flags-customer-data-breach-2e7b78a6-e446-4337-b2c2-d73d399c8d38/",
+   "flavor": "Waterproof jacket. Data, less so."
   },
   {
    "org": "Alliance Airlines",
@@ -55,7 +61,8 @@
    "data": "Some staff and contractor information, commercial data",
    "via": "cyber incident",
    "spice": 3,
-   "source": "https://www.cyberdaily.au/security/14616-alliance-airlines-staff-and-commercial-data-stolen-in-cyber-attack"
+   "source": "https://www.cyberdaily.au/security/14616-alliance-airlines-staff-and-commercial-data-stolen-in-cyber-attack",
+   "flavor": "Unscheduled departure of information."
   },
   {
    "org": "Arnold Thomas & Becker",
@@ -63,7 +70,8 @@
    "data": "Four clients' personal documents",
    "via": "unauthorised access at law firm",
    "spice": 2,
-   "source": "https://www.theage.com.au/national/victoria/sensitive-patient-data-stolen-as-victoria-s-health-system-comes-under-attack-20261216-p61mzu.html"
+   "source": "https://www.theage.com.au/national/victoria/sensitive-patient-data-stolen-as-victoria-s-health-system-comes-under-attack-20261216-p61mzu.html",
+   "flavor": "Lawyers are reviewing this very closely."
   },
   {
    "org": "Decjuba",
@@ -71,7 +79,8 @@
    "data": "Names, emails and phone numbers",
    "via": "Yotpo reviews and loyalty platform",
    "spice": 2,
-   "source": "https://www.1news.co.nz/2026/12/16/skycity-decjuba-latest-companies-to-be-hit-by-data-breach/"
+   "source": "https://www.1news.co.nz/2026/12/16/skycity-decjuba-latest-companies-to-be-hit-by-data-breach/",
+   "flavor": "Cute fit. Shame about the leak."
   },
   {
    "org": "Quad Lock",
@@ -79,7 +88,8 @@
    "data": "Customer information held for reviews",
    "via": "Yotpo reviews and loyalty platform",
    "spice": 2,
-   "source": "https://www.quadlockcase.com.au/blogs/news/data-breach"
+   "source": "https://www.quadlockcase.com.au/blogs/news/data-breach",
+   "flavor": "Locked your phone down. The review list, not so much."
   }
  ]
 }

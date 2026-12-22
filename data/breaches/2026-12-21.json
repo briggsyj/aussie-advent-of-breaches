@@ -7,7 +7,8 @@
    "data": "App user data, not passwords or cards; Australian impact not stated",
    "via": "internal analytics system",
    "spice": 3,
-   "source": "https://computing.net/yazio-data-breach-hits-26-5-million-users-but-some-may-never-get-an-email/"
+   "source": "https://computing.net/yazio-data-breach-hits-26-5-million-users-but-some-may-never-get-an-email/",
+   "flavor": "It was counting your calories. Someone counted the data."
   },
   {
    "org": "IKEA Australia",
@@ -15,7 +16,8 @@
    "data": "Data of some product reviewers",
    "via": "Yotpo reviews and loyalty platform",
    "spice": 2,
-   "source": "https://www.ikea.com/au/en/newsroom/corporate-news/yotpo-data-security-incident-and-ikea-australia-pub7c4d0a10/"
+   "source": "https://www.ikea.com/au/en/newsroom/corporate-news/yotpo-data-security-incident-and-ikea-australia-pub7c4d0a10/",
+   "flavor": "Some assembly required: your name, your email, a review."
   },
   {
    "org": "GUESS Australia",
@@ -23,7 +25,8 @@
    "data": "Names, emails and phone numbers and order details may be accessed",
    "via": "Yotpo reviews and loyalty platform",
    "spice": 2,
-   "source": "https://guessau.zendesk.com/hc/en-us/articles/18804104706831-Cyber-incident-an-update-for-our-customers"
+   "source": "https://guessau.zendesk.com/hc/en-us/articles/18804104706831-Cyber-incident-an-update-for-our-customers",
+   "flavor": "GUESS who has your phone number."
   },
   {
    "org": "Alexandra Australia",
@@ -31,7 +34,8 @@
    "data": "Names, emails and phone numbers and past orders",
    "via": "Yotpo reviews and loyalty platform",
    "spice": 2,
-   "source": "https://alexandraaustralia.com/pages/yotpo-data-notice"
+   "source": "https://alexandraaustralia.com/pages/yotpo-data-notice",
+   "flavor": "Old orders, new owners."
   },
   {
    "org": "Dicker Data",
@@ -39,7 +43,8 @@
    "data": "57 Microsoft tenancies targeted; no data theft confirmed",
    "via": "stolen log-ins at an IT distributor",
    "spice": 2,
-   "source": "https://www.dickerdata.com.au/blog/cyber-security-incident-update"
+   "source": "https://www.dickerdata.com.au/blog/cyber-security-incident-update",
+   "flavor": "57 doors knocked. No theft confirmed."
   }
  ]
 }

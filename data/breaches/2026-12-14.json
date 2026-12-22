@@ -7,7 +7,8 @@
    "data": "Stolen customer data listed for sale online",
    "via": "dark web forum listing",
    "spice": 4,
-   "source": "https://www.abc.net.au/news/2026-12-14/australia-post-data-for-sale-on-dark-web/107490980"
+   "source": "https://www.abc.net.au/news/2026-12-14/australia-post-data-for-sale-on-dark-web/107490980",
+   "flavor": "Second-hand data, barely used, one careless seller."
   },
   {
    "org": "Bunnings (second finding)",
@@ -15,7 +16,8 @@
    "data": "Online order data incl. names, addresses, contacts",
    "via": "order platforms accessed",
    "spice": 3,
-   "source": "https://www.thestar.com.my/tech/tech-news/2026/12/14/australia039s-wesfarmers-flags-further-customer-data-breach-at-bunnings"
+   "source": "https://www.thestar.com.my/tech/tech-news/2026/12/14/australia039s-wesfarmers-flags-further-customer-data-breach-at-bunnings",
+   "flavor": "Lowest prices are just the beginning. Round two."
   },
   {
    "org": "Workforce Health Assessors",
@@ -23,7 +25,8 @@
    "data": "Names, birth dates and health assessment data potentially involved",
    "via": "flaw in Metabase analytics",
    "spice": 5,
-   "source": "https://www.nine.com.au/australia-news/workforce-health-assessors-national-health-service-cyberattack-20261214-p61mas.html"
+   "source": "https://www.nine.com.au/australia-news/workforce-health-assessors-national-health-service-cyberattack-20261214-p61mas.html",
+   "flavor": "An analytics tool got a little too analysed."
   },
   {
    "org": "Australian Charities Commission",
@@ -31,7 +34,8 @@
    "data": "Names and emails on charity portal records",
    "via": "third-party service provider",
    "spice": 1,
-   "source": "https://www.smartcompany.com.au/information-technology/live-update-cybersecurity-incidents-and-breaches-december-15/"
+   "source": "https://www.smartcompany.com.au/information-technology/live-update-cybersecurity-incidents-and-breaches-december-15/",
+   "flavor": "Charity begins at home. So should password changes."
   },
   {
    "org": "Austin Health",
@@ -39,7 +43,8 @@
    "data": "Internal information; contents not disclosed",
    "via": "fake IT staff impersonation",
    "spice": 3,
-   "source": "https://www.austin.org.au/cyber-security-incident/"
+   "source": "https://www.austin.org.au/cyber-security-incident/",
+   "flavor": "\"Hi, it's IT.\" It was not IT."
   },
   {
    "org": "1Bill (Origin Energy)",
@@ -47,7 +52,8 @@
    "data": "Customer systems accessed; data not disclosed",
    "via": "found in security testing",
    "spice": 2,
-   "source": "https://www.abc.net.au/news/2026-12-14/asx-markets-business-live-news/107494624"
+   "source": "https://www.abc.net.au/news/2026-12-14/asx-markets-business-live-news/107494624",
+   "flavor": "Found by testing. The good kind of hole-poking."
   }
  ]
 }

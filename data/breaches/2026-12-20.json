@@ -7,7 +7,8 @@
    "data": "Online services pulled; no data access confirmed",
    "via": "cyber incident",
    "spice": 1,
-   "source": "https://www.itnews.com.au/news/home-affairs-non-core-online-services-hit-by-cyber-attack-631218"
+   "source": "https://www.itnews.com.au/news/home-affairs-non-core-online-services-hit-by-cyber-attack-631218",
+   "flavor": "Services unplugged while they check under the bed."
   }
  ]
 }

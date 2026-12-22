@@ -41,6 +41,7 @@ export function validateDay(entry, file, site) {
     if (!isStr(b.data, 160)) throw new Error(`${at}.data must be a non-empty string (max 160)`);
     if (!isStr(b.via, 120)) throw new Error(`${at}.via must be a non-empty string (max 120)`);
     if (!(Number.isInteger(b.spice) && b.spice >= 1 && b.spice <= 5)) throw new Error(`${at}.spice must be 1-5`);
+    if (b.flavor !== undefined && !isStr(b.flavor, 80)) throw new Error(`${at}.flavor must be a short string (max 80)`);
     if (b.source !== undefined) {
       let u;
       try { u = new URL(b.source); } catch { /* handled below */ }
@@ -58,7 +59,7 @@ export function loadDays(dir, site) {
     const entry = JSON.parse(readFileSync(join(dir, f), 'utf8'));
     const day = validateDay(entry, f, site);
     days[day] = entry.breaches.map((b) => ({
-      org: b.org, records: b.records, data: b.data, via: b.via, spice: b.spice, ...(b.source ? { source: b.source } : {}),
+      org: b.org, records: b.records, data: b.data, via: b.via, spice: b.spice, ...(b.source ? { source: b.source } : {}), ...(b.flavor ? { flavor: b.flavor } : {}),
     }));
   }
   return days;

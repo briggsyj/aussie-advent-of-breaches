@@ -7,7 +7,8 @@
    "data": "Email addresses worldwide; Australians were caught in this breach",
    "via": "data published by extortion group",
    "spice": 3,
-   "source": "https://techcrunch.com/2026/12/07/doordash-data-breach-leaks-over-273m-users-addresses/"
+   "source": "https://techcrunch.com/2026/12/07/doordash-data-breach-leaks-over-273m-users-addresses/",
+   "flavor": "Dashed around the whole world. Extra delivery fee: you."
   },
   {
    "org": "Bendigo Health",
@@ -15,7 +16,8 @@
    "data": "Internal information; contents not disclosed",
    "via": "unauthorised access",
    "spice": 3,
-   "source": "https://www.bendigohealth.org.au/news/page/2849"
+   "source": "https://www.bendigohealth.org.au/news/page/2849",
+   "flavor": "Contents undisclosed. The suspense is clinical."
   }
  ]
 }

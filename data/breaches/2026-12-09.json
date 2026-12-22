@@ -7,7 +7,8 @@
    "data": "Personal information accessed; hackers claim health and NDIS records",
    "via": "extortion group",
    "spice": 5,
-   "source": "https://www.mindaustralia.org.au/news/notice-service-users-cyber-security-incident"
+   "source": "https://www.mindaustralia.org.au/news/notice-service-users-cyber-security-incident",
+   "flavor": "Take care: hackers' claims are not yet confirmed."
   },
   {
    "org": "4WD Supacentre",
@@ -15,7 +16,8 @@
    "data": "Order records; checkout card details may have been captured",
    "via": "website tampering",
    "spice": 4,
-   "source": "https://www.4wdsupacentre.com.au/pages/announcements"
+   "source": "https://www.4wdsupacentre.com.au/pages/announcements",
+   "flavor": "Went off-road, straight through the checkout."
   },
   {
    "org": "Regional Australia Bank",
@@ -23,7 +25,8 @@
    "data": "Contact, account and transaction details may be involved",
    "via": "unauthorised access",
    "spice": 4,
-   "source": "https://www.regionalaustraliabank.com.au/security-incident-information"
+   "source": "https://www.regionalaustraliabank.com.au/security-incident-information",
+   "flavor": "Community banking, now with uninvited members."
   },
   {
    "org": "4Cyte Pathology",
@@ -31,7 +34,8 @@
    "data": "Some staff records; patient data claim unconfirmed",
    "via": "single device accessed",
    "spice": 3,
-   "source": "https://www.cyberdaily.au/security/14556-exclusive-4cyte-pathology-investigating-data-breach-hacker-claims-lab-data-exposed"
+   "source": "https://www.cyberdaily.au/security/14556-exclusive-4cyte-pathology-investigating-data-breach-hacker-claims-lab-data-exposed",
+   "flavor": "One device. That's all it took."
   },
   {
    "org": "TFE Hotels",
@@ -39,7 +43,8 @@
    "data": "Guest names, contact details and stay dates",
    "via": "third-party guest app platform",
    "spice": 2,
-   "source": "https://tfehotels.com/en/important-notice/"
+   "source": "https://tfehotels.com/en/important-notice/",
+   "flavor": "Check-in was smooth. Check-out took your data."
   }
  ]
 }

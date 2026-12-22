@@ -7,7 +7,8 @@
    "data": "Customer names, addresses, emails and phones",
    "via": "cloud storage accessed",
    "spice": 2,
-   "source": "https://petsure.com.au/petsure-cyber-incident/"
+   "source": "https://petsure.com.au/petsure-cyber-incident/",
+   "flavor": "Even the dog's paperwork has a paper trail."
   }
  ]
 }
