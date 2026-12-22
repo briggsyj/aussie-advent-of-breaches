@@ -323,6 +323,13 @@
     head.replaceChildren.apply(head, [h('h2', { text: main }), sub ? h('p', { class: 'sub', text: sub }) : null].filter(Boolean));
   }
 
+  // Put what you are playing with in the middle of the screen, rather than back at the page top.
+  // If the heading will not fit as well, centre on the pack or cards and their buttons alone.
+  function land() {
+    var view = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    var all = stage.parentNode.getBoundingClientRect(), box = all.height + 16 <= view ? all : stage.getBoundingClientRect();
+    window.scrollBy({ top: box.top - Math.max(8, (view - box.height) / 2), behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
   function showSealed() {
     var day = sel, list = fresh(day), before = packsOf(day).length;
     if (!list.length) return show('home');
@@ -337,6 +344,7 @@
       if (!opening) messyRip = null;
       cards = list; idx = 0; flipped = {};
       show('reveal');
+      land();
     }
     // no button: you tear it. Enter or Space does it for keyboard users.
     canvas.addEventListener('keydown', function (e) {
@@ -430,11 +438,11 @@
   // Where to go after the last card: newly added leaks first, then the next unripped day back.
   function nextPack() {
     var more = fresh(sel).length;
-    if (more) return { text: 'Rip ' + more + ' new', open: function () { show('sealed'); } };
+    if (more) return { text: 'Rip ' + more + ' new', open: function () { show('sealed'); land(); } };
     var waiting = days().filter(function (d) { return d !== sel && fresh(d).length; });
     var day = waiting.filter(function (d) { return d < sel; })[0] || waiting[0];
     if (!day) return null;
-    return { text: 'Next pack: Dec ' + day, open: function () { sel = day; show('home'); window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); } };
+    return { text: 'Next pack: Dec ' + day, open: function () { sel = day; show('home'); land(); } };
   }
   function layout() {
     slots.forEach(function (s, i) {
@@ -614,7 +622,7 @@
       return h('li', {}, [h('button', {
         class: 'mini ' + L.RARITIES[r], type: 'button', style: 'animation-delay:' + i * 60 + 'ms',
         'aria-label': L.RARITIES[r] + ': ' + b.org,
-        onclick: function () { Party.unlock(); messyRip = null; cards = list; idx = i; flipped = {}; list.forEach(function (x, j) { flipped[j] = true; }); show('reveal'); },
+        onclick: function () { Party.unlock(); messyRip = null; cards = list; idx = i; flipped = {}; list.forEach(function (x, j) { flipped[j] = true; }); show('reveal'); land(); },
       }, [gems(r), h('span', { class: 'mini-art' }, [picture(b)]), h('b', { text: b.org }), h('small', { text: L.RARITIES[r] })])]);
     }));
     var after = nextPack();
@@ -653,7 +661,7 @@
       class: 'day ' + state + (d === sel ? ' sel' : '') + (d === t ? ' today' : ''), type: 'button',
       disabled: state === 'locked' || (state === 'quiet' && d !== t), title: 'Dec ' + d + ': ' + says,
       'aria-label': 'December ' + d + (d === t ? ', today' : '') + ': ' + says, 'aria-pressed': d === sel ? 'true' : 'false',
-      onclick: function () { Party.unlock(); sel = d; show('home'); window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); },
+      onclick: function () { Party.unlock(); sel = d; show('home'); land(); },
     }, [h('span', { class: 'pk', 'aria-hidden': 'true' }, [h('i')]), h('b', { text: String(d) }), h('span', { class: 'mark', text: mark }), d === t ? h('em', { text: 'today' }) : null]);
   }
   function renderBanner() {
@@ -664,7 +672,7 @@
     var again = packsOf(t).length > 0;
     banner.replaceChildren(
       h('span', { text: again ? plural(n, 'fresh leak') + ' today' : 'Today\u2019s pack is in' }),
-      button('Gimme', function () { Party.unlock(); sel = t; show('sealed'); }, 'primary'));
+      button('Gimme', function () { Party.unlock(); sel = t; show('sealed'); land(); }, 'primary'));
   }
   function renderChip() {
     var chip = document.getElementById('chip'), t = today();
