@@ -33,6 +33,9 @@ h1{margin:0;font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(40p
 .chip{font-weight:700;font-size:14px;background:rgba(255,255,255,.12);padding:8px 14px;border-radius:999px}
 .sound{min-height:44px;padding:0 16px;font-family:inherit;font-weight:700;font-size:13px;color:#E4F0E8;background:none;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;cursor:pointer}
 .party{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.pages{display:flex;justify-content:center;gap:8px;font-size:13px;color:var(--mint)}
+.pages a{color:inherit;padding:12px 10px;text-underline-offset:3px;opacity:.8}
+.pages a[aria-current]{text-decoration:none;font-weight:700;opacity:1}
 
 /* layout */
 .main{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}

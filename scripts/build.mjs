@@ -34,16 +34,23 @@ const data = {
   builtAt: now.toISOString(), sample, days, updated: loadStamps(dataDir),
 };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
-const code = ['app.js', 'party.js', 'styles.css'].map((f) => readFileSync(join(root, 'src', f), 'utf8')).join('');
+const code = ['app.js', 'party.js', 'logic.js', 'styles.css', 'packs/packs.js', 'packs/pack3d.js', 'packs/packs.css'].map((f) => readFileSync(join(root, 'src', f), 'utf8')).join('');
 const version = createHash('sha256').update(json + code).digest('hex').slice(0, 10);
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 for (const f of ['styles.css', 'app.js', 'logic.js', 'party.js']) copyFileSync(join(root, 'src', f), join(out, f));
-writeFileSync(
-  join(out, 'index.html'),
-  readFileSync(join(root, 'src', 'index.html'), 'utf8').replaceAll('__V__', version).replace('__DATA__', json).replaceAll('__TITLE__', site.title),
+// Functions as replacements, so "$" in the data is never read as a replacement pattern.
+const page = (from, to) => writeFileSync(
+  join(out, to),
+  readFileSync(join(root, 'src', from), 'utf8').replaceAll('__V__', version).replaceAll('__TITLE__', () => site.title).replace('__DATA__', () => json),
 );
+page('index.html', 'index.html');
+mkdirSync(join(out, 'packs'), { recursive: true });
+for (const f of ['packs.js', 'pack3d.js', 'packs.css']) copyFileSync(join(root, 'src', 'packs', f), join(out, 'packs', f));
+page(join('packs', 'index.html'), join('packs', 'index.html'));
+// The packs page re-reads this to notice new breaches without a reload.
+writeFileSync(join(out, 'data.json'), JSON.stringify(data) + '\n');
 writeFileSync(join(out, '.nojekyll'), '');
 writeFileSync(join(out, 'version.json'), JSON.stringify({ edition: site.edition, version, builtAt: data.builtAt, days: Object.keys(days).map(Number).sort((a, b) => a - b) }, null, 2) + '\n');
 

@@ -74,6 +74,45 @@
     for (var j = 0; j < 8; j++) shake(t0 + 16 * beat + j * 0.07, 0.8 - j * 0.08); // closing flourish
   }
 
+  // Foil tearing: a short scratch of band-passed noise.
+  function rip(level) {
+    if (muted || !ac) return;
+    var at = ac.currentTime + 0.005;
+    for (var i = 0; i < 2; i++) {
+      var src = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain();
+      src.buffer = noise;
+      src.playbackRate.value = 0.8 + Math.random() * 0.9;
+      bp.type = 'bandpass'; bp.frequency.value = 1500 + Math.random() * 4200; bp.Q.value = 1.2;
+      g.gain.value = level * 1.6;
+      src.connect(bp); bp.connect(g); g.connect(out);
+      src.start(at + i * 0.022);
+    }
+  }
+
+  // A card sliding and turning over.
+  function whoosh() {
+    if (muted || !ac) return;
+    var at = ac.currentTime + 0.005, src = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain();
+    src.buffer = noise; src.loop = true;
+    bp.type = 'bandpass'; bp.Q.value = 0.9;
+    bp.frequency.setValueAtTime(500, at);
+    bp.frequency.exponentialRampToValueAtTime(3200, at + 0.2);
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(0.9, at + 0.08);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + 0.24);
+    src.connect(bp); bp.connect(g); g.connect(out);
+    src.start(at); src.stop(at + 0.26);
+  }
+
+  // The rarer the card, the longer the fanfare.
+  function reveal(tier) {
+    if (muted || !ac) return;
+    var t0 = ac.currentTime + 0.18;
+    var notes = [[659.25], [659.25, 987.77], [523.25, 659.25, 783.99, 1046.5], [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568]][tier] || [659.25];
+    notes.forEach(function (f, i) { chime(f, t0 + i * 0.085, 0.4 + tier * 0.25); });
+    for (var j = 0; j < [0, 1, 4, 10][tier]; j++) shake(t0 + notes.length * 0.085 + j * 0.075, 0.8 - j * 0.05);
+  }
+
   function isMuted() { return muted; }
   function setMuted(v) {
     muted = !!v;
@@ -192,5 +231,5 @@
     raf = requestAnimationFrame(frame);
   }
 
-  window.AdventParty = { unlock: unlock, tinkle: tinkle, jingle: jingle, particles: particles, stop: stop, isMuted: isMuted, setMuted: setMuted };
+  window.AdventParty = { rip: rip, whoosh: whoosh, reveal: reveal, unlock: unlock, tinkle: tinkle, jingle: jingle, particles: particles, stop: stop, isMuted: isMuted, setMuted: setMuted };
 })();

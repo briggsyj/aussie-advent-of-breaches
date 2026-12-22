@@ -12,6 +12,10 @@ A data breach advent calendar for December 2026. Twenty-four doors, one per day,
 - **Progress is remembered** in the browser's `localStorage` under `aussie-advent:<edition>`. Bump `edition` in `data/site.json` to start everyone fresh; older editions' saved progress is cleaned up on next visit.
 - Today's door fills up as breaches are added, and shows "As of HH:mm" for the last change.
 
+## Booster packs (`/packs/`)
+
+The same day files as a trading card opener ("Get hacks, rip packs"). Each breach is a card; severity 1-2 is common, 3 uncommon, 4 rare, 5 mythic. Swipe across the top of the 3D pack to rip it, then flip through from least to most rare. Breaches added after you have ripped a day turn up as another pack, including on a page left open (it re-reads `data.json`). Which cards you have pulled is kept in `localStorage` under `aussie-advent-packs:<edition>`, separately from the calendar.
+
 ## Day files
 
 One file per day, `data/breaches/YYYY-MM-DD.json` (1 to 24 December 2026):

@@ -56,3 +56,15 @@ test('formatRecords', () => {
   assert.equal(L.formatRecords(2400000), '2.4M');
   assert.equal(L.formatRecords(1.2e9), '1.2B');
 });
+
+test('rarity follows severity', () => {
+  assert.deepEqual([1, 2, 3, 4, 5].map(L.rarityOf), [0, 0, 1, 2, 3]);
+});
+
+test('a pack holds only the cards not pulled yet, least rare first', () => {
+  const list = [{ org: 'Big', spice: 5, records: 9 }, { org: 'Small Co.', spice: 1, records: null }, { org: 'Mid', spice: 3, records: 2 }];
+  assert.deepEqual(L.unpulled(list, []).map((b) => b.org), ['Small Co.', 'Mid', 'Big']);
+  assert.deepEqual(L.unpulled(list, [L.cardKey('small co')]).map((b) => b.org), ['Mid', 'Big']);
+  assert.deepEqual(L.unpulled(list, ['big', 'smallco', 'mid']), []);
+  assert.equal(L.unpulled([...list, { org: 'constructor', spice: 1 }], []).length, 4);
+});

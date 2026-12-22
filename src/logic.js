@@ -58,5 +58,29 @@
     return String(n);
   }
 
-  return { LAST_DOOR: LAST_DOOR, zonedDate: zonedDate, todayDoor: todayDoor, computeDoors: computeDoors, formatRecords: formatRecords };
+  /* ---------- booster packs ---------- */
+  var RARITIES = ['common', 'uncommon', 'rare', 'mythic'];
+  /** Severity 1-2 is common, 3 uncommon, 4 rare, 5 mythic. */
+  function rarityOf(spice) { return spice >= 5 ? 3 : spice === 4 ? 2 : spice === 3 ? 1 : 0; }
+  /** What identifies a card within its day. */
+  function cardKey(org) { return String(org).toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''); }
+  /** Least rare first; then by severity, size and name. */
+  function sortCards(list) {
+    return list.slice().sort(function (a, b) {
+      return a.spice - b.spice || (a.records || 0) - (b.records || 0) || a.org.localeCompare(b.org);
+    });
+  }
+  /** The day's breaches not yet in any ripped pack: what the next pack holds. */
+  function unpulled(list, pulledKeys) {
+    var seen = {};
+    pulledKeys.forEach(function (k) { seen['$' + k] = true; });
+    return sortCards(list.filter(function (b) {
+      var k = '$' + cardKey(b.org);
+      if (seen[k]) return false;
+      seen[k] = true;
+      return true;
+    }));
+  }
+
+  return { RARITIES: RARITIES, rarityOf: rarityOf, cardKey: cardKey, sortCards: sortCards, unpulled: unpulled, LAST_DOOR: LAST_DOOR, zonedDate: zonedDate, todayDoor: todayDoor, computeDoors: computeDoors, formatRecords: formatRecords };
 });

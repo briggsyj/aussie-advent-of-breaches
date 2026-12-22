@@ -1,0 +1,481 @@
+/* Breach Boosters: each day's breaches as a pack of cards.
+   All breach text is untrusted: it is only ever inserted with textContent / createTextNode. */
+(function () {
+  'use strict';
+
+  var L = window.AdventLogic, Party = window.AdventParty;
+  var DATA = JSON.parse(document.getElementById('advent-data').textContent);
+  var KEY = 'aussie-advent-packs:' + DATA.edition; // separate from the calendar's progress
+  var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var isLocal = ['localhost', '127.0.0.1'].indexOf(location.hostname) >= 0;
+  var qs = new URLSearchParams(location.search);
+
+  /* ---------- helpers ---------- */
+  function h(tag, props, kids) {
+    var el = document.createElement(tag);
+    for (var k in props || {}) {
+      var v = props[k];
+      if (v == null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k === 'style') el.style.cssText = v;
+      else if (k === 'text') el.textContent = v;
+      else if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    (kids || []).forEach(function (c) {
+      if (c == null || c === false) return;
+      el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    });
+    return el;
+  }
+  function svg(markup) { var t = document.createElement('template'); t.innerHTML = markup.trim(); return t.content.firstChild; }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many || one + 's'); }
+  function asOf(day) {
+    var at = (DATA.updated || {})[day];
+    return at ? 'As of ' + new Date(at).toLocaleTimeString('en-AU', { timeZone: DATA.timezone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) : '';
+  }
+
+  /* ---------- progress: only card keys are stored, validated on the way in ---------- */
+  function clean(o) {
+    if (!o || o.v !== 1 || typeof o.days !== 'object' || !o.days) return null;
+    var out = { v: 1, days: {} };
+    Object.keys(o.days).forEach(function (d) {
+      if (!(+d >= 1 && +d <= L.LAST_DOOR) || !Array.isArray(o.days[d])) return;
+      out.days[d] = o.days[d].slice(0, 50).filter(Array.isArray).map(function (pack) {
+        return pack.filter(function (k) { return typeof k === 'string' && k.length <= 160; }).slice(0, 40);
+      });
+    });
+    return out;
+  }
+  function read() { try { return clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return null; } }
+  var state = read() || { v: 1, days: {} };
+  var saving = true; // false once the browser refuses to store (private mode, quota)
+  function write(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); saving = true; } catch (e) { saving = false; } }
+  function packsOf(day) { return state.days[day] || []; }
+  function pulled(day) { return [].concat.apply([], packsOf(day)); }
+  function recordPack(day, keys) {
+    var latest = (saving && read()) || state; // another tab may have ripped since we loaded
+    var have = [].concat.apply([], latest.days[day] || []);
+    var add = keys.filter(function (k) { return have.indexOf(k) < 0; });
+    state = latest;
+    if (!add.length) return;
+    (state.days[day] = state.days[day] || []).push(add);
+    write(state);
+  }
+  if (isLocal && qs.has('reset')) { state = { v: 1, days: {} }; write(state); }
+  try {
+    Object.keys(localStorage).forEach(function (k) { if (k.indexOf('aussie-advent-packs:') === 0 && k !== KEY) localStorage.removeItem(k); });
+  } catch (e) { /* ignore */ }
+
+  /* ---------- days and cards ---------- */
+  function today() {
+    if (isLocal && qs.has('today')) return +qs.get('today');
+    return L.todayDoor(new Date(), DATA.timezone, DATA.year);
+  }
+  // Days you can have a pack for, newest first. Never a day that has not arrived.
+  function days() {
+    var t = today(), list = Object.keys(DATA.days).map(Number).filter(function (d) { return d <= t && DATA.days[d].length; });
+    if (t >= 1 && t <= L.LAST_DOOR && list.indexOf(t) < 0) list.push(t);
+    return list.sort(function (a, b) { return b - a; });
+  }
+  function fresh(day) { return L.unpulled(DATA.days[day] || [], pulled(day)); }
+  function owned(day) {
+    var have = pulled(day);
+    return L.sortCards((DATA.days[day] || []).filter(function (b) { return have.indexOf(L.cardKey(b.org)) >= 0; }));
+  }
+
+  var sel = 0, mode = 'home', cards = [], idx = 0, pack = null, flipped = {};
+  function homeDay() {
+    var t = today(), list = days();
+    if (t >= 1 && t <= L.LAST_DOOR) return t;
+    return list[0] || 0;
+  }
+
+  /* ---------- particles and stars ---------- */
+  var fx = document.getElementById('fx'), fxg = fx.getContext('2d'), bits = [], fxRaf = 0, fxLast = 0;
+  var QUIPS = ['Yawn. Your email again.', 'Ooh, spicy.', 'Yikes. Big yikes.', 'HOLY. FLAMING. SERVERS.'];
+  var TIERS = [
+    ['#E9EEF2', '#B8C4CC', '#FFFFFF'],
+    ['#8EF0BE', '#3FBF86', '#FFF4DC'],
+    ['#FFE08A', '#F2B431', '#FFF8E1'],
+    ['#FF7A59', '#FF4F9A', '#FFD166', '#9BE0FF'],
+  ];
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function emit(x, y, n, o) {
+    if (reduceMotion) return;
+    for (var i = 0; i < n; i++) {
+      var a = o.angle != null ? o.angle + rnd(-o.spread, o.spread) : rnd(0, Math.PI * 2), v = rnd(o.speed * 0.25, o.speed);
+      bits.push({
+        x: x + rnd(-1, 1) * (o.wide || 0), y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, grav: o.grav == null ? 420 : o.grav,
+        life: 0, max: rnd(o.life * 0.5, o.life), size: rnd(o.size * 0.4, o.size), color: o.colors[(Math.random() * o.colors.length) | 0],
+        shape: o.shapes[(Math.random() * o.shapes.length) | 0], rot: rnd(0, 6), spin: rnd(-7, 7),
+      });
+    }
+    if (bits.length > 900) bits.splice(0, bits.length - 900);
+    if (!fxRaf) { fxLast = 0; fxRaf = requestAnimationFrame(fxFrame); }
+  }
+  function fxFrame(now) {
+    var dt = fxLast ? Math.min(0.05, (now - fxLast) / 1000) : 0.016;
+    fxLast = now;
+    var W = innerWidth, H = innerHeight, dpr = Math.min(2, devicePixelRatio || 1);
+    if (fx.width !== Math.round(W * dpr) || fx.height !== Math.round(H * dpr)) { fx.width = Math.round(W * dpr); fx.height = Math.round(H * dpr); }
+    fxg.setTransform(dpr, 0, 0, dpr, 0, 0);
+    fxg.clearRect(0, 0, W, H);
+    bits = bits.filter(function (p) {
+      p.life += dt;
+      if (p.life >= p.max) return false;
+      p.vy += p.grav * dt; p.vx *= Math.exp(-dt * 1.1); p.vy *= Math.exp(-dt * 1.1);
+      p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.spin * dt;
+      var fade = Math.min(1, (p.max - p.life) / (p.max * 0.35)), s = p.size;
+      fxg.save(); fxg.globalAlpha = fade; fxg.translate(p.x, p.y); fxg.rotate(p.rot);
+      fxg.fillStyle = p.color; fxg.strokeStyle = p.color;
+      if (p.shape === 'star' || p.shape === 'spark') {
+        var pts = p.shape === 'star' ? 5 : 4, inner = p.shape === 'star' ? 0.45 : 0.18;
+        fxg.shadowColor = p.color; fxg.shadowBlur = 8;
+        fxg.beginPath();
+        for (var i = 0; i < pts * 2; i++) { var a = i * Math.PI / pts, r = i % 2 ? s * inner : s; fxg.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+        fxg.closePath(); fxg.fill();
+      } else if (p.shape === 'foil') {
+        fxg.scale(1, Math.abs(Math.sin(p.life * 9 + p.rot)) + 0.15);
+        fxg.fillRect(-s * 0.6, -s * 0.35, s * 1.2, s * 0.7);
+      } else {
+        fxg.beginPath(); fxg.arc(0, 0, s * 0.3, 0, 7); fxg.fill();
+      }
+      fxg.restore();
+      return true;
+    });
+    fxRaf = bits.length ? requestAnimationFrame(fxFrame) : 0;
+    if (!fxRaf) fxg.clearRect(0, 0, W, H);
+  }
+  var flashEl = document.getElementById('flash');
+  function flash(color) {
+    if (reduceMotion) return;
+    flashEl.style.background = 'radial-gradient(circle at 50% 50%, ' + color + ', rgba(255,255,255,0) 70%)';
+    flashEl.classList.remove('go'); void flashEl.offsetWidth; flashEl.classList.add('go');
+  }
+  function shake(el) { if (reduceMotion) return; el.classList.remove('quake'); void el.offsetWidth; el.classList.add('quake'); }
+
+  /* ---------- cards ---------- */
+  var ICONS = {
+    health: '<path d="M32 54S8 40 8 23a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 17-24 31-24 31Z"/><path d="M14 31h10l5-9 7 17 5-8h9" fill="none" stroke="#2a1a10" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>',
+    id: '<rect x="6" y="13" width="52" height="38" rx="5"/><circle cx="21" cy="28" r="6" fill="#2a1a10"/><path d="M11 45c2-11 18-11 20 0Z" fill="#2a1a10"/><path d="M37 25h15M37 32h15M37 39h9" stroke="#2a1a10" stroke-width="3.5" stroke-linecap="round"/>',
+    bank: '<rect x="6" y="14" width="52" height="36" rx="5"/><path d="M6 23h52" stroke="#2a1a10" stroke-width="7"/><rect x="12" y="35" width="11" height="8" rx="2" fill="#2a1a10"/><path d="M29 40h22" stroke="#2a1a10" stroke-width="3.5" stroke-linecap="round"/>',
+    key: '<circle cx="22" cy="32" r="14"/><path d="M34 27h24v10h-6v8h-8v-8H34Z"/><circle cx="18" cy="32" r="4.5" fill="#2a1a10"/>',
+    mail: '<rect x="7" y="15" width="50" height="34" rx="5"/><path d="m10 20 22 17 22-17" fill="none" stroke="#2a1a10" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>',
+    lock: '<path d="M20 29V19a12 12 0 0 1 23-5" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><rect x="14" y="29" width="36" height="28" rx="5"/><circle cx="32" cy="41" r="4.5" fill="#2a1a10"/><path d="M32 42v8" stroke="#2a1a10" stroke-width="4" stroke-linecap="round"/>',
+  };
+  function emblem(b) {
+    var t = (b.data + ' ' + b.via + ' ' + b.org).toLowerCase();
+    var name = /health|medical|patient|medicare|ndis|aged.care|hospital|patholog/.test(t) ? 'health'
+      : /passport|licen[cs]e|\bid\b|id doc|identity|birth date|social security/.test(t) ? 'id'
+        : /bank|payment|card|financ|payroll|loan/.test(t) ? 'bank'
+          : /password|log.?in|credential|token/.test(t) ? 'key'
+            : /email|name|phone|contact|address/.test(t) ? 'mail' : 'lock';
+    return svg('<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">' + ICONS[name] + '</svg>');
+  }
+  function gems(rarity) {
+    var out = [];
+    for (var i = 0; i <= rarity; i++) out.push(h('i'));
+    return h('span', { class: 'gems', 'aria-hidden': 'true' }, out);
+  }
+  function cardFace(b, i, n, day) {
+    var r = L.rarityOf(b.spice), name = L.RARITIES[r];
+    return h('div', { class: 'face front ' + name }, [
+      h('div', { class: 'c-top' }, [h('h3', { class: b.org.length > 24 ? 'long' : null, text: b.org }), gems(r)]),
+      h('div', { class: 'c-art' }, [h('span', { class: 'rays' }), emblem(b)]),
+      h('div', { class: 'c-type' }, [h('span', { text: name }), h('span', { text: 'Severity ' + b.spice + '/5' })]),
+      h('div', { class: 'c-body' }, [
+        b.records === null ? null : h('p', { class: 'c-records' }, [h('b', { text: L.formatRecords(b.records) }), ' records']),
+        h('p', { class: 'c-data', text: b.data }),
+        h('p', { class: 'c-via', text: 'via ' + b.via }),
+      ]),
+      h('div', { class: 'c-foot' }, [
+        h('span', { text: 'DEC ' + day + ' \u00b7 ' + (i + 1) + '/' + n }),
+        b.source ? h('a', { href: b.source, target: '_blank', rel: 'noopener noreferrer', text: 'source' }) : null,
+      ]),
+      h('span', { class: 'holo', 'aria-hidden': 'true' }),
+    ]);
+  }
+  function cardBack() {
+    return h('div', { class: 'face back', 'aria-hidden': 'true' }, [h('span', { class: 'b-ring' }, ['BREACH', h('br'), 'BOOSTER'])]);
+  }
+
+  /* ---------- views ---------- */
+  var stage = document.getElementById('stage');
+  var head = document.getElementById('stage-head');
+  var shelf = document.getElementById('shelf');
+  var banner = document.getElementById('banner');
+
+  function stop() { if (pack) { pack.destroy(); pack = null; } }
+  function button(text, onclick, cls, extra) {
+    var p = { class: 'btn' + (cls ? ' ' + cls : ''), type: 'button', text: text, onclick: onclick };
+    for (var k in extra || {}) p[k] = extra[k];
+    return h('button', p);
+  }
+  function title(main, sub, badge) {
+    head.replaceChildren.apply(head, [
+      badge ? h('p', { class: 'badge', text: badge }) : null,
+      h('h2', { text: main }),
+      sub ? h('p', { class: 'sub', text: sub }) : null,
+    ].filter(Boolean));
+  }
+
+  function showSealed() {
+    var day = sel, list = fresh(day), before = packsOf(day).length;
+    if (!list.length) return show('home');
+    var isToday = day === today(), when = asOf(day);
+    title('Dec ' + day + (before ? ' \u00b7 round ' + (before + 1) : isToday ? ' \u00b7 fresh drop' : ' \u00b7 day-old leaks'),
+      plural(list.length, 'card') + (when ? ' \u00b7 ' + when : ''),
+      before ? 'THEY DID IT AGAIN: ' + plural(list.length, 'fresh breach', 'fresh breaches') + ' since your last rip' : null);
+    var canvas = h('canvas', { class: 'pack-canvas', role: 'img', 'aria-label': 'Sealed booster pack for December ' + day });
+    var opening = false, lastBit = 0;
+    var keys = list.map(function (b) { return L.cardKey(b.org); });
+    function reveal() {
+      recordPack(day, keys);
+      cards = list; idx = 0; flipped = {};
+      show('reveal');
+    }
+    var rip = button('RIP IT, BAYBEE', function () {
+      Party.unlock();
+      if (reduceMotion || !pack) return reveal();
+      pack.rip();
+    }, 'primary');
+    var others = before ? button('Ogle my ' + plural(owned(day).length, 'card'), function () { show('spread'); }, 'quiet') : null;
+    stage.replaceChildren(
+      h('div', { class: 'pack-wrap' }, [canvas]),
+      h('p', { class: 'hint', text: 'Swipe the top like it owes you money. Drag to spin.' }),
+      h('div', { class: 'row' }, [rip, others]));
+    stop();
+    pack = window.Pack3D && window.Pack3D.create(canvas, {
+      skin: before, title: 'DEC ' + day, cards: list.length, bonus: before > 0, asof: when,
+    }, {
+      grab: function () { Party.unlock(); Party.tinkle(); },
+      tap: function () { Party.unlock(); Party.tinkle(); },
+      tear: function (p, x, y) {
+        var now = performance.now();
+        if (now - lastBit < 34) return;
+        lastBit = now;
+        Party.rip(0.4 + p * 0.6);
+        emit(x, y, 7, { colors: TIERS[2], shapes: ['spark', 'star', 'foil', 'dot'], speed: 340, life: 0.9, size: 9, angle: -Math.PI / 2, spread: 1.3 });
+      },
+      burst: function (t) {
+        opening = true;
+        recordPack(day, keys); // saved as soon as the strip is off, so a reload cannot re-rip it
+        rip.disabled = true;
+        Party.unlock(); Party.whoosh(); Party.jingle();
+        flash('rgba(255,226,150,.85)');
+        shake(stage);
+        emit(t.centreX, t.y, 150, { colors: ['#FFE08A', '#FF8A8A', '#9BE0BF', '#FFF4DC', '#9BC8FF'], shapes: ['star', 'star', 'spark', 'foil', 'dot'], speed: 900, life: 1.9, size: 15, wide: t.width / 2 });
+        emit(t.centreX, t.y, 60, { colors: TIERS[2], shapes: ['star', 'spark'], speed: 620, life: 1.6, size: 12, angle: -Math.PI / 2, spread: 0.6, wide: t.width / 3 });
+      },
+      opened: reveal,
+      lost: function () { if (!opening) { stop(); canvas.replaceWith(flatPack(day, list.length)); } },
+    });
+    if (!pack) canvas.replaceWith(flatPack(day, list.length));
+  }
+  function flatPack(day, n) {
+    return h('div', { class: 'flat-pack' }, [h('b', { text: 'BREACH BOOSTER' }), h('span', { text: 'DEC ' + day }), h('span', { text: plural(n, 'card') })]);
+  }
+
+  var slots = [], dots = [], caption, prevBtn, nextBtn, deck;
+  function showReveal() {
+    var day = sel, n = cards.length;
+    title('Dec ' + day, 'Mid first, cursed last. Tap or swipe.');
+    slots = cards.map(function (b, i) {
+      var r = L.rarityOf(b.spice);
+      return h('div', { class: 'slot ' + L.RARITIES[r] }, [
+        h('span', { class: 'aura', 'aria-hidden': 'true' }),
+        h('div', { class: 'tilt' }, [h('div', { class: 'flipper' }, [cardFace(b, i, n, day), cardBack()])]),
+      ]);
+    });
+    deck = h('div', { class: 'deck' }, slots.slice());
+    dots = cards.map(function (b, i) {
+      return h('button', { class: 'dot ' + L.RARITIES[L.rarityOf(b.spice)], type: 'button', 'aria-label': 'Card ' + (i + 1) + ' of ' + n, onclick: function () { Party.unlock(); go(i); } });
+    });
+    caption = h('p', { class: 'caption', role: 'status', 'aria-live': 'polite' });
+    prevBtn = button('Back', function () { Party.unlock(); go(idx - 1); }, 'quiet');
+    nextBtn = button('Next hit', function () { Party.unlock(); if (idx >= cards.length - 1) show('spread'); else go(idx + 1); }, 'primary');
+    stage.replaceChildren(deck, h('div', { class: 'dots' }, dots), caption, h('div', { class: 'row' }, [prevBtn, nextBtn]));
+    bindDeck(deck);
+    layout();
+    // let the face-down stack land before the first card turns over
+    setTimeout(function () { if (mode === 'reveal' && deck.isConnected) go(idx, true); }, reduceMotion ? 0 : 420);
+  }
+  function layout() {
+    slots.forEach(function (s, i) {
+      var d = i - idx;
+      s.classList.toggle('gone', d < 0);
+      s.classList.toggle('current', d === 0);
+      s.classList.toggle('waiting', d > 0);
+      s.classList.toggle('up', !!flipped[i]);
+      s.style.setProperty('--d', Math.max(0, Math.min(d, 4)));
+      s.style.zIndex = d < 0 ? 1 : 100 - d;
+      s.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+      s.inert = d !== 0;
+    });
+    dots.forEach(function (el, i) { el.classList.toggle('on', i === idx); el.classList.toggle('seen', !!flipped[i]); });
+    prevBtn.disabled = idx === 0;
+    nextBtn.textContent = idx >= cards.length - 1 ? 'Show me the damage' : 'Next hit';
+  }
+  function go(i, first) {
+    if (i < 0 || i >= cards.length) return;
+    var isNew = !flipped[i];
+    idx = i; flipped[i] = true;
+    layout();
+    var b = cards[i], r = L.rarityOf(b.spice), name = L.RARITIES[r];
+    caption.textContent = (i + 1) + '/' + cards.length + ' \u00b7 ' + name.toUpperCase() + ' \u00b7 ' + QUIPS[r];
+    caption.className = 'caption ' + name;
+    if (!isNew && !first) return Party.whoosh();
+    Party.whoosh(); Party.reveal(r);
+    setTimeout(function () {
+      if (mode !== 'reveal' || idx !== i || !deck.isConnected) return;
+      var box = deck.getBoundingClientRect(), x = box.left + box.width / 2, y = box.top + box.height / 2;
+      emit(x, y, [16, 34, 70, 140][r], { colors: TIERS[r], shapes: r ? ['star', 'spark', 'dot'] : ['spark', 'dot'], speed: [260, 420, 640, 860][r], life: [0.8, 1.1, 1.5, 2.1][r], size: [7, 10, 13, 17][r], grav: 260 });
+      if (r >= 2) flash(r === 3 ? 'rgba(255,110,120,.75)' : 'rgba(255,214,110,.6)');
+      if (r === 3) {
+        shake(stage);
+        setTimeout(function () { emit(x, y - 80, 90, { colors: TIERS[3], shapes: ['star'], speed: 520, life: 2.2, size: 18, grav: 300, wide: 180 }); }, 260);
+      }
+    }, reduceMotion ? 0 : 240);
+  }
+  // Swipe or tap the deck; the current card leans towards your finger.
+  function bindDeck(el) {
+    var start = null;
+    function lean(e) {
+      var s = slots[idx]; if (!s || reduceMotion) return;
+      var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      s.style.setProperty('--ry', ((x - 0.5) * 22).toFixed(1) + 'deg');
+      s.style.setProperty('--rx', ((0.5 - y) * 18).toFixed(1) + 'deg');
+      s.style.setProperty('--mx', (x * 100).toFixed(0) + '%');
+      s.style.setProperty('--my', (y * 100).toFixed(0) + '%');
+    }
+    function rest() { var s = slots[idx]; if (s) { s.style.setProperty('--ry', '0deg'); s.style.setProperty('--rx', '0deg'); } }
+    el.addEventListener('pointerdown', function (e) { start = [e.clientX, e.clientY]; Party.unlock(); lean(e); });
+    el.addEventListener('pointermove', lean);
+    el.addEventListener('pointerleave', rest);
+    el.addEventListener('pointercancel', function () { start = null; rest(); });
+    el.addEventListener('pointerup', function (e) {
+      if (!start) return;
+      var dx = e.clientX - start[0], dy = e.clientY - start[1];
+      start = null;
+      if (e.pointerType !== 'mouse') rest();
+      if (e.target.closest && e.target.closest('a')) return;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(idx + (dx < 0 ? 1 : -1));
+      else if (Math.hypot(dx, dy) < 8) { if (idx < cards.length - 1) go(idx + 1); else show('spread'); }
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (mode !== 'reveal' || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+    Party.unlock(); go(idx + (e.key === 'ArrowRight' ? 1 : -1));
+  });
+
+  function showSpread() {
+    var day = sel, list = owned(day), left = fresh(day).length;
+    if (!list.length) return show('home');
+    title('Dec ' + day + ': the damage', plural(list.length, 'card') + ', mid to cursed' + (asOf(day) ? ' \u00b7 ' + asOf(day) : ''));
+    var grid = h('ul', { class: 'spread' }, list.map(function (b, i) {
+      var r = L.rarityOf(b.spice);
+      return h('li', {}, [h('button', {
+        class: 'mini ' + L.RARITIES[r], type: 'button', style: 'animation-delay:' + i * 60 + 'ms',
+        'aria-label': L.RARITIES[r] + ': ' + b.org,
+        onclick: function () { Party.unlock(); cards = list; idx = i; flipped = {}; list.forEach(function (x, j) { flipped[j] = true; }); show('reveal'); },
+      }, [gems(r), h('span', { class: 'mini-art' }, [emblem(b)]), h('b', { text: b.org }), h('small', { text: L.RARITIES[r] })])]);
+    }));
+    stage.replaceChildren(grid, h('div', { class: 'row' }, [left ? button('Rip another (' + left + ' new)', function () { show('sealed'); }, 'primary') : null]));
+  }
+
+  function showEmpty() {
+    var other = days().filter(function (d) { return d !== sel && fresh(d).length; })[0];
+    var t = today();
+    title(sel ? 'Dec ' + sel : 'Breach Boosters',
+      t < 1 ? 'First pack drops 1 December. Hide your passwords.' : sel === t ? 'Nobody\u2019s been popped yet today. Suspicious. Check back.' : 'Nothing to rip here, champ.');
+    stage.replaceChildren(
+      h('div', { class: 'flat-pack empty' }, [h('b', { text: 'BREACH BOOSTER' }), h('span', { text: 'Hackers on smoko' })]),
+      h('div', { class: 'row' }, [other ? button('Rip Dec ' + other + ' instead', function () { sel = other; show('sealed'); }, 'primary') : null]));
+  }
+
+  function renderShelf() {
+    shelf.replaceChildren.apply(shelf, days().map(function (d) {
+      var n = fresh(d).length, have = owned(d).length;
+      return h('button', {
+        class: 'day' + (d === sel ? ' sel' : '') + (n ? ' new' : ''), type: 'button', 'aria-pressed': d === sel ? 'true' : 'false',
+        onclick: function () { Party.unlock(); sel = d; show('home'); window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); },
+      }, [h('b', { text: 'Dec ' + d }), h('span', { text: n ? (have ? n + ' new' : n + ' unripped') : have ? plural(have, 'card') : 'all quiet' })]);
+    }));
+  }
+  function renderBanner() {
+    var t = today(), n = DATA.days[t] ? fresh(t).length : 0;
+    var show_ = n && !(sel === t && mode === 'sealed');
+    banner.hidden = !show_;
+    if (!show_) return banner.replaceChildren();
+    var again = packsOf(t).length > 0, when = asOf(t);
+    banner.replaceChildren(
+      h('span', { text: (again ? 'Fresh leaks, still warm: ' + n + ' new' : 'Today\u2019s pack just dropped: ' + plural(n, 'card')) + (when ? ' \u00b7 ' + when : '') }),
+      button('Gimme', function () { Party.unlock(); sel = t; show('sealed'); }, 'primary'));
+  }
+  function renderChip() {
+    var chip = document.getElementById('chip'), t = today();
+    var n = (DATA.days[t] || []).length;
+    chip.textContent = t < 1 ? 'Opens 1 December' : t > L.LAST_DOOR ? 'That\u2019s a wrap for ' + DATA.year
+      : asOf(t) || 'Dec ' + t + ': ' + (n ? plural(n, 'leak') : 'all quiet');
+    document.getElementById('nosave').hidden = saving;
+  }
+
+  // mode: home picks sealed, spread or empty for the selected day
+  function show(next) {
+    stop();
+    mode = next;
+    if (mode === 'home') mode = fresh(sel).length ? 'sealed' : owned(sel).length ? 'spread' : 'empty';
+    stage.className = 'stage is-' + mode; // prefixed: ".sealed" already styles the calendar's locked doors
+    if (mode === 'sealed') showSealed();
+    else if (mode === 'reveal') showReveal();
+    else if (mode === 'spread') showSpread();
+    else showEmpty();
+    renderShelf(); renderBanner(); renderChip();
+  }
+
+  /* ---------- keeping up with new breaches ---------- */
+  var seenToday = 0;
+  function refreshViews() {
+    // Never yank a pack out of someone's hands, or cards they are flicking through.
+    if (mode === 'empty' && fresh(sel).length) show('home');
+    else if (mode === 'sealed' && pack && !pack.busy()) show('sealed');
+    else if (mode === 'spread') show('spread');
+    else { renderShelf(); renderBanner(); renderChip(); }
+  }
+  function poll() {
+    if (document.visibilityState !== 'visible') return;
+    fetch('../data.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (next) {
+      if (!next || next.edition !== DATA.edition || !next.days) return;
+      var t = today();
+      if (next.builtAt === DATA.builtAt && t === seenToday) return;
+      var same = JSON.stringify(next.days) === JSON.stringify(DATA.days) && t === seenToday;
+      var rolled = t !== seenToday;
+      DATA = next; seenToday = t;
+      if (same) return renderChip();
+      if (rolled && (mode === 'empty' || mode === 'spread')) { sel = homeDay(); return show('home'); }
+      refreshViews();
+    }).catch(function () { /* offline: keep what we have */ });
+  }
+
+  /* ---------- boot ---------- */
+  if (DATA.sample) document.getElementById('sample-badge').hidden = false;
+  var soundBtn = document.getElementById('sound');
+  function drawSound() {
+    soundBtn.textContent = Party.isMuted() ? 'Noise off' : 'Noise on';
+    soundBtn.setAttribute('aria-pressed', Party.isMuted() ? 'false' : 'true');
+  }
+  soundBtn.addEventListener('click', function () { Party.setMuted(!Party.isMuted()); drawSound(); });
+  drawSound();
+  window.addEventListener('storage', function (e) {
+    if (e.key !== KEY) return;
+    state = read() || { v: 1, days: {} };
+    refreshViews();
+  });
+  document.addEventListener('visibilitychange', poll);
+  setInterval(poll, 3 * 60 * 1000);
+  seenToday = today();
+  sel = homeDay();
+  show('home');
+  poll();
+})();

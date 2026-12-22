@@ -56,6 +56,18 @@ test('build embeds data and escapes "<" so data cannot break out of the script t
   assert.ok(existsSync(join(out, 'app.js')) && existsSync(join(out, 'logic.js')) && existsSync(join(out, 'styles.css')));
 });
 
+test('build ships both pages and the data feed, keeping "$" in data intact', () => {
+  const money = { date: '2026-12-02', breaches: [{ org: "A$' $& $$ Co", records: 1, data: 'x', via: 'y', spice: 1 }] };
+  const out = build(dataDirWith(money), '2026-12-05T00:00:00Z');
+  for (const page of ['index.html', join('packs', 'index.html')]) {
+    const html = readFileSync(join(out, page), 'utf8');
+    assert.ok(html.includes(JSON.stringify(money.breaches[0].org)), page);
+    assert.ok(!/__(DATA|V|TITLE)__/.test(html), page);
+  }
+  assert.equal(JSON.parse(readFileSync(join(out, 'data.json'), 'utf8')).days[2][0].org, money.breaches[0].org);
+  assert.ok(existsSync(join(out, 'packs', 'packs.js')) && existsSync(join(out, 'packs', 'pack3d.js')));
+});
+
 test('build refuses to ship a day that has not happened yet in Sydney', () => {
   // 2026-12-10T12:00Z = 23:00 AEDT on the 10th, so day 11 is the future
   const d = dataDirWith({ date: '2026-12-10', breaches: [] }, { date: '2026-12-11', breaches: [] });
