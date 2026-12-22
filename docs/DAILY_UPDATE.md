@@ -5,7 +5,8 @@ For the scheduled Claude session. Goal: add today's data breaches (Sydney time) 
 1. `git pull --rebase origin main`
 2. `npm run status` shows today's Sydney date and any days without a file. Do every missing day, plus today.
    If today's file was written before the day was over, refresh it.
-3. For each day, search the web for data breaches **first reported** that day. Focus: Australia first, then major global ones.
+3. For each day, search the web for data breaches **first reported** that day. Australian breaches only: an Australian organisation, or Australians' data confirmed or reported as affected.
+   Leave out overseas incidents, however big.
    A good start is `https://breachhelp.au/data/breaches.json` (CC BY 4.0, has disclosure dates and source links).
 4. Write `data/breaches/YYYY-MM-DD.json`:
 

@@ -2,14 +2,6 @@
  "date": "2026-12-11",
  "breaches": [
   {
-   "org": "Ryanair",
-   "records": 500000,
-   "data": "Passenger names, contact details and booking references",
-   "via": "payment provider APEXX",
-   "spice": 3,
-   "source": "https://aljazeera.com/news/2026/12/12/ryanair-confirms-data-breach-affecting-500000-customers"
-  },
-  {
    "org": "David Jones",
    "records": null,
    "data": "Names, addresses, emails, phones, birth dates, purchase history",

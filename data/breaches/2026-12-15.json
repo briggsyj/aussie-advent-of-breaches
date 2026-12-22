@@ -10,22 +10,6 @@
    "source": "https://www.nsw.gov.au/ministerial-releases/corrective-services-nsw-cyber-security-update"
   },
   {
-   "org": "Deloitte (US)",
-   "records": 389450,
-   "data": "Payroll data incl. social security and bank numbers",
-   "via": "payroll data theft",
-   "spice": 5,
-   "source": "https://thenextweb.com/news/deloitte-breach-payroll-data-389450-people"
-  },
-  {
-   "org": "MetLife",
-   "records": null,
-   "data": "Portal data; extent not disclosed",
-   "via": "November cyber attack",
-   "spice": 3,
-   "source": "https://techcrunch.com/2026/12/15/metlife-confirms-data-breach-after-november-cyberattack/"
-  },
-  {
    "org": "Legal Aid NSW",
    "records": null,
    "data": "Personal information incl. bank details",

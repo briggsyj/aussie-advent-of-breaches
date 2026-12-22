@@ -2,22 +2,6 @@
  "date": "2026-12-10",
  "breaches": [
   {
-   "org": "FBI (US)",
-   "records": 100000,
-   "data": "Personnel records, per a US lawmaker",
-   "via": "unpatched careers website flaw",
-   "spice": 4,
-   "source": "https://techcrunch.com/2026/12/10/fbi-data-breach-exposed-personal-information-of-100000-people-lawmaker-says/"
-  },
-  {
-   "org": "Nestlé",
-   "records": null,
-   "data": "Employee, consumer and partner data",
-   "via": "hackers; two groups claim it",
-   "spice": 3,
-   "source": "https://www.malwarebytes.com/blog/data-breaches/2026/12/nestle-confirms-hackers-access-employee-consumer-and-partner-data"
-  },
-  {
    "org": "Bunnings",
    "records": 70000,
    "data": "Customer and supplier names, emails and phones",
