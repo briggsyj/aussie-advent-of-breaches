@@ -77,3 +77,7 @@ scripts/              build, ingest hook, validate, local server
 src/                  index.html, styles.css, app.js, logic.js (unlock rules, shared with tests)
 test/                 node:test suites
 ```
+
+## Data credit
+
+Australian entries for 2 to 20 December 2026 draw on the [Breach Help Australia](https://breachhelp.au/) breach dataset (CC BY 4.0), summarised and shortened.

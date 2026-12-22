@@ -1,0 +1,77 @@
+{
+ "date": "2026-12-16",
+ "breaches": [
+  {
+   "org": "Australian unions (Union Innovation Hub)",
+   "records": null,
+   "data": "Members' contact details across a platform run for 21 unions",
+   "via": "iMIS membership software",
+   "spice": 3,
+   "source": "https://www.canberratimes.com.au/story/9410896/public-servants-details-exposed-in-australian-union-hack/"
+  },
+  {
+   "org": "Origin Energy portal",
+   "records": null,
+   "data": "Customer names, addresses and phones",
+   "via": "online customer portal",
+   "spice": 3,
+   "source": "https://www.smartcompany.com.au/information-technology/live-update-cybersecurity-incidents-and-breaches-december-16/"
+  },
+  {
+   "org": "Universal Store",
+   "records": null,
+   "data": "Customer contact and order data; staff data",
+   "via": "database accessed",
+   "spice": 4,
+   "source": "https://insideretail.com.au/digital/security/universal-store-among-the-growing-list-of-retailers-hit-by-data-breaches-202612"
+  },
+  {
+   "org": "Jumbo Interactive (UK lottery arm)",
+   "records": 3086,
+   "data": "Names, addresses, emails, birth dates, lottery transactions",
+   "via": "cyber incident at Gatherwell",
+   "spice": 3,
+   "source": "https://www.smartcompany.com.au/information-technology/australia-cyber-crisis-albanese-national-cabinet-latest-updates-woolworths-yotpo-more/"
+  },
+  {
+   "org": "KMD Brands (Kathmandu, Rip Curl)",
+   "records": null,
+   "data": "Names, emails and phone numbers, possibly addresses",
+   "via": "Yotpo reviews and loyalty platform",
+   "spice": 2,
+   "source": "https://www.capitalbrief.com/briefing/rip-curl-owner-kmd-brands-flags-customer-data-breach-2e7b78a6-e446-4337-b2c2-d73d399c8d38/"
+  },
+  {
+   "org": "Alliance Airlines",
+   "records": null,
+   "data": "Some staff and contractor information, commercial data",
+   "via": "cyber incident",
+   "spice": 3,
+   "source": "https://www.cyberdaily.au/security/14616-alliance-airlines-staff-and-commercial-data-stolen-in-cyber-attack"
+  },
+  {
+   "org": "Arnold Thomas & Becker",
+   "records": 4,
+   "data": "Four clients' personal documents",
+   "via": "unauthorised access at law firm",
+   "spice": 2,
+   "source": "https://www.theage.com.au/national/victoria/sensitive-patient-data-stolen-as-victoria-s-health-system-comes-under-attack-20261216-p61mzu.html"
+  },
+  {
+   "org": "Decjuba",
+   "records": null,
+   "data": "Names, emails and phone numbers",
+   "via": "Yotpo reviews and loyalty platform",
+   "spice": 2,
+   "source": "https://www.1news.co.nz/2026/12/16/skycity-decjuba-latest-companies-to-be-hit-by-data-breach/"
+  },
+  {
+   "org": "Quad Lock",
+   "records": null,
+   "data": "Customer information held for reviews",
+   "via": "Yotpo reviews and loyalty platform",
+   "spice": 2,
+   "source": "https://www.quadlockcase.com.au/blogs/news/data-breach"
+  }
+ ]
+}

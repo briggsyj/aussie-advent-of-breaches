@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-14",
+ "breaches": [
+  {
+   "org": "Australia Post (data for sale)",
+   "records": 5000000,
+   "data": "Stolen customer data listed for sale online",
+   "via": "dark web forum listing",
+   "spice": 4,
+   "source": "https://www.abc.net.au/news/2026-12-14/australia-post-data-for-sale-on-dark-web/107490980"
+  },
+  {
+   "org": "Bunnings (second finding)",
+   "records": null,
+   "data": "Online order data incl. names, addresses, contacts",
+   "via": "order platforms accessed",
+   "spice": 3,
+   "source": "https://www.thestar.com.my/tech/tech-news/2026/12/14/australia039s-wesfarmers-flags-further-customer-data-breach-at-bunnings"
+  },
+  {
+   "org": "Workforce Health Assessors",
+   "records": null,
+   "data": "Names, birth dates and health assessment data potentially involved",
+   "via": "flaw in Metabase analytics",
+   "spice": 5,
+   "source": "https://www.nine.com.au/australia-news/workforce-health-assessors-national-health-service-cyberattack-20261214-p61mas.html"
+  },
+  {
+   "org": "Australian Charities Commission",
+   "records": 352,
+   "data": "Names and emails on charity portal records",
+   "via": "third-party service provider",
+   "spice": 1,
+   "source": "https://www.smartcompany.com.au/information-technology/live-update-cybersecurity-incidents-and-breaches-december-15/"
+  },
+  {
+   "org": "Austin Health",
+   "records": null,
+   "data": "Internal information; contents not disclosed",
+   "via": "fake IT staff impersonation",
+   "spice": 3,
+   "source": "https://www.austin.org.au/cyber-security-incident/"
+  },
+  {
+   "org": "1Bill (Origin Energy)",
+   "records": null,
+   "data": "Customer systems accessed; data not disclosed",
+   "via": "found in security testing",
+   "spice": 2,
+   "source": "https://www.abc.net.au/news/2026-12-14/asx-markets-business-live-news/107494624"
+  }
+ ]
+}

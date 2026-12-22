@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-02",
+ "breaches": [
+  {
+   "org": "Foxconn",
+   "records": null,
+   "data": "Company confirms intrusion; hackers claim 55 GB incl. staff ID data (unconfirmed)",
+   "via": "ransomware and extortion",
+   "spice": 3,
+   "source": "https://techradar.com/pro/security/foxconn-confirms-suffering-security-breach-says-hackers-wanted-usd15-million-ransom"
+  },
+  {
+   "org": "Murdoch University",
+   "records": null,
+   "data": "Names and emails of students and staff may be involved",
+   "via": "breach at Turnitin",
+   "spice": 2,
+   "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109"
+  }
+ ]
+}

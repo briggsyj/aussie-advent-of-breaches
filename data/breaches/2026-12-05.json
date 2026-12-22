@@ -1,0 +1,13 @@
+{
+ "date": "2026-12-05",
+ "breaches": [
+  {
+   "org": "PetSure",
+   "records": null,
+   "data": "Customer names, addresses, emails and phones",
+   "via": "cloud storage accessed",
+   "spice": 2,
+   "source": "https://petsure.com.au/petsure-cyber-incident/"
+  }
+ ]
+}

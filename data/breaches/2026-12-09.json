@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-09",
+ "breaches": [
+  {
+   "org": "Mind Australia",
+   "records": null,
+   "data": "Personal information accessed; hackers claim health and NDIS records",
+   "via": "extortion group",
+   "spice": 5,
+   "source": "https://www.mindaustralia.org.au/news/notice-service-users-cyber-security-incident"
+  },
+  {
+   "org": "4WD Supacentre",
+   "records": null,
+   "data": "Order records; checkout card details may have been captured",
+   "via": "website tampering",
+   "spice": 4,
+   "source": "https://www.4wdsupacentre.com.au/pages/announcements"
+  },
+  {
+   "org": "Regional Australia Bank",
+   "records": null,
+   "data": "Contact, account and transaction details may be involved",
+   "via": "unauthorised access",
+   "spice": 4,
+   "source": "https://www.regionalaustraliabank.com.au/security-incident-information"
+  },
+  {
+   "org": "4Cyte Pathology",
+   "records": null,
+   "data": "Some staff records; patient data claim unconfirmed",
+   "via": "single device accessed",
+   "spice": 3,
+   "source": "https://www.cyberdaily.au/security/14556-exclusive-4cyte-pathology-investigating-data-breach-hacker-claims-lab-data-exposed"
+  },
+  {
+   "org": "TFE Hotels",
+   "records": null,
+   "data": "Guest names, contact details and stay dates",
+   "via": "third-party guest app platform",
+   "spice": 2,
+   "source": "https://tfehotels.com/en/important-notice/"
+  }
+ ]
+}

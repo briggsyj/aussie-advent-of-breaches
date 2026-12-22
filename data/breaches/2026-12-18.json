@@ -1,0 +1,77 @@
+{
+ "date": "2026-12-18",
+ "breaches": [
+  {
+   "org": "AMP Bank",
+   "records": 4950,
+   "data": "Home loan ID documents, contact and application data",
+   "via": "mortgage tech provider Simpology",
+   "spice": 5,
+   "source": "https://www.abc.net.au/news/2026-12-18/amp-confirms-cyber-attack-affecting-nearly-5000-people/107518942"
+  },
+  {
+   "org": "Kmart",
+   "records": null,
+   "data": "Names, emails, order numbers and products",
+   "via": "Yotpo reviews and loyalty platform",
+   "spice": 2,
+   "source": "https://www.abc.net.au/news/2026-12-19/kmart-yotpo-data-breach/107519640"
+  },
+  {
+   "org": "Hearing Australia",
+   "records": null,
+   "data": "Contents not yet known",
+   "via": "cyber security incident",
+   "spice": 2,
+   "source": "https://www.hearing.com.au/news-and-articles/cyber-security-statement_december-2026"
+  },
+  {
+   "org": "Rolex",
+   "records": null,
+   "data": "Customer names and contact details",
+   "via": "IT systems intrusion",
+   "spice": 3,
+   "source": "https://cybersecuritynews.com/rolex-australia-data-breach/"
+  },
+  {
+   "org": "Industrie",
+   "records": null,
+   "data": "Names, contacts, addresses and purchase history",
+   "via": "Yotpo reviews and loyalty platform",
+   "spice": 2,
+   "source": "https://www.ragtrader.com.au/news/fashion-brands-impacted-in-yotpo-cyber-breach"
+  },
+  {
+   "org": "Henne",
+   "records": null,
+   "data": "Names, emails and phone numbers and past orders",
+   "via": "Yotpo reviews and loyalty platform",
+   "spice": 2,
+   "source": "https://www.henne.com.au/pages/privacy-policy"
+  },
+  {
+   "org": "AS Colour",
+   "records": null,
+   "data": "Names and email addresses",
+   "via": "Yotpo reviews and loyalty platform",
+   "spice": 2,
+   "source": "https://www.nzherald.co.nz/business/the-warehouse-as-colour-kmart-and-ara-institute-among-organisations-caught-up-in-cyber-security-breaches/P3TJVENCMRBYNNMH6LU2WFCFBE/"
+  },
+  {
+   "org": "Pablo & Rusty's",
+   "records": null,
+   "data": "Names, emails and phone numbers and order details",
+   "via": "Yotpo reviews and loyalty platform",
+   "spice": 2,
+   "source": "https://smbtech.au/news/sydney-coffee-roaster-pablo-rustys-swept-up-in-global-yotpo-data-breach/"
+  },
+  {
+   "org": "Quiksilver",
+   "records": null,
+   "data": "Customer data; types not reported (reported, no company statement seen)",
+   "via": "Yotpo reviews and loyalty platform",
+   "spice": 2,
+   "source": "https://www.ragtrader.com.au/news/fashion-brands-impacted-in-yotpo-cyber-breach"
+  }
+ ]
+}

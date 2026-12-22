@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-11",
+ "breaches": [
+  {
+   "org": "Ryanair",
+   "records": 500000,
+   "data": "Passenger names, contact details and booking references",
+   "via": "payment provider APEXX",
+   "spice": 3,
+   "source": "https://aljazeera.com/news/2026/12/12/ryanair-confirms-data-breach-affecting-500000-customers"
+  },
+  {
+   "org": "David Jones",
+   "records": null,
+   "data": "Names, addresses, emails, phones, birth dates, purchase history",
+   "via": "customer information system accessed",
+   "spice": 4,
+   "source": "https://www.itnews.com.au/news/david-jones-customer-information-system-breached-631063"
+  },
+  {
+   "org": "Attorney-General's Department",
+   "records": null,
+   "data": "Family dispute practitioners' contacts, addresses, birth dates",
+   "via": "register vulnerability",
+   "spice": 3,
+   "source": "https://www.itnews.com.au/news/a-gs-dept-reveals-breach-of-practitioner-register-631056"
+  },
+  {
+   "org": "Virgin Australia",
+   "records": null,
+   "data": "Staff names, work emails, job titles",
+   "via": "third-party enquiry system",
+   "spice": 2,
+   "source": "https://www.hrleader.com.au/business/29063-virgin-australia-says-customers-not-affected-by-recent-data-breach"
+  },
+  {
+   "org": "Australian Finance Group",
+   "records": 13,
+   "data": "Data belonging to 13 brokers",
+   "via": "online forms on broker websites",
+   "spice": 1,
+   "source": "https://afgonline.com.au/update-on-the-recent-afg-cyber-incident/"
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "date": "2026-12-10",
+ "breaches": [
+  {
+   "org": "FBI (US)",
+   "records": 100000,
+   "data": "Personnel records, per a US lawmaker",
+   "via": "unpatched careers website flaw",
+   "spice": 4,
+   "source": "https://techcrunch.com/2026/12/10/fbi-data-breach-exposed-personal-information-of-100000-people-lawmaker-says/"
+  },
+  {
+   "org": "Nestlé",
+   "records": null,
+   "data": "Employee, consumer and partner data",
+   "via": "hackers; two groups claim it",
+   "spice": 3,
+   "source": "https://www.malwarebytes.com/blog/data-breaches/2026/12/nestle-confirms-hackers-access-employee-consumer-and-partner-data"
+  },
+  {
+   "org": "Bunnings",
+   "records": 70000,
+   "data": "Customer and supplier names, emails and phones",
+   "via": "system vulnerability",
+   "spice": 2,
+   "source": "https://www.bunnings.com.au/media-centre/media-releases/2026/notice-regarding-bunnings-data-breach"
+  },
+  {
+   "org": "Boost Juice",
+   "records": 15000,
+   "data": "Names, birth dates, mobiles and emails",
+   "via": "loyalty program provider",
+   "spice": 2,
+   "source": "https://tickernews.co/boost-juice-rewards-program-hacked-15000-members-affected/"
+  },
+  {
+   "org": "ForHealth",
+   "records": null,
+   "data": "Personal and health information",
+   "via": "single internal account accessed",
+   "spice": 5,
+   "source": "https://www.forhealth.com.au/notification-of-cyber-incident/"
+  },
+  {
+   "org": "Queensland Department of Justice",
+   "records": 199,
+   "data": "11,600+ documents, incl. confidential details of 199 crime victims",
+   "via": "fake IT support call on Teams",
+   "spice": 4,
+   "source": "https://www.abc.net.au/news/2026-12-11/qld-department-of-justice-cyber-attack/107487414"
+  },
+  {
+   "org": "James Cook University",
+   "records": null,
+   "data": "Singapore students' details, incl. passport and ID numbers",
+   "via": "multiple systems accessed",
+   "spice": 4,
+   "source": "https://www.straitstimes.com/singapore/personal-data-exposed-in-cyberattack-on-james-cook-universitys-singapore-australia-systems"
+  },
+  {
+   "org": "Latrobe Community Health Service",
+   "records": null,
+   "data": "Internal information; contents not confirmed",
+   "via": "unauthorised access",
+   "spice": 3,
+   "source": "https://www.lchs.com.au/updates/"
+  },
+  {
+   "org": "JB Hi-Fi (business portal)",
+   "records": null,
+   "data": "Names, emails, addresses and phones potentially involved",
+   "via": "third-party hosting provider",
+   "spice": 2,
+   "source": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/"
+  },
+  {
+   "org": "The Ordinary",
+   "records": null,
+   "data": "Names, emails, order details and locations",
+   "via": "review provider Bazaarvoice",
+   "spice": 2,
+   "source": "https://www.bazaarvoice.com/press/cybersecurity-incident-nov-2026"
+  }
+ ]
+}

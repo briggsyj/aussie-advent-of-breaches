@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-03",
+ "breaches": [
+  {
+   "org": "Crown Resorts",
+   "records": 10000,
+   "data": "Rewards sign-up details, possibly incl. ID documents",
+   "via": "third-party provider",
+   "spice": 4,
+   "source": "https://www.crownresorts.com.au/media-centre/announcements/security-incident-update"
+  },
+  {
+   "org": "Cabrini Health",
+   "records": null,
+   "data": "Patient data published online; may include Medicare, bank and health details",
+   "via": "cyber attack, data published",
+   "spice": 5,
+   "source": "https://www.cabrini.com.au/cyber-incident-update-17-december-2026/"
+  },
+  {
+   "org": "Albury Wodonga Health",
+   "records": null,
+   "data": "Staff names, addresses and provider numbers published",
+   "via": "unauthorised access, data published",
+   "spice": 4,
+   "source": "https://www.bordermail.com.au/story/9409290/albury-wodonga-health-confirms-staff-data-breach-in-cyber-attack/"
+  },
+  {
+   "org": "Dan Murphy's",
+   "records": null,
+   "data": "Names, emails, phones and birth dates of under 0.5% of members",
+   "via": "unauthorised access to loyalty accounts",
+   "spice": 2,
+   "source": "https://www.abc.net.au/news/2026-12-03/dan-murphys-my-dans-customer-information-data-breach/107459406"
+  },
+  {
+   "org": "SEA LIFE Melbourne Aquarium",
+   "records": null,
+   "data": "Pass holders' names, birth dates and contact details may be exposed",
+   "via": "third-party supplier",
+   "spice": 2,
+   "source": "https://au.news.yahoo.com/family-attraction-hit-data-hack-212054522.html"
+  }
+ ]
+}

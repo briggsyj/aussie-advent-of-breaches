@@ -1,0 +1,13 @@
+{
+ "date": "2026-12-20",
+ "breaches": [
+  {
+   "org": "Department of Home Affairs",
+   "records": null,
+   "data": "Online services pulled; no data access confirmed",
+   "via": "cyber incident",
+   "spice": 1,
+   "source": "https://www.itnews.com.au/news/home-affairs-non-core-online-services-hit-by-cyber-attack-631218"
+  }
+ ]
+}

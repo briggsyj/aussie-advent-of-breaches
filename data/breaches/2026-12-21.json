@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-21",
+ "breaches": [
+  {
+   "org": "Konami (Japan store)",
+   "records": 2240000,
+   "data": "Up to 2.24M account records; names, phones, addresses in orders",
+   "via": "online store accessed",
+   "spice": 3,
+   "source": "https://www.securityweek.com/konami-data-breach-may-affect-2-2-million-records/"
+  },
+  {
+   "org": "Eurostar",
+   "records": null,
+   "data": "Customer data",
+   "via": "third-party supplier's app",
+   "spice": 2,
+   "source": "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/"
+  },
+  {
+   "org": "IKEA Australia",
+   "records": null,
+   "data": "Data of some product reviewers",
+   "via": "Yotpo reviews and loyalty platform",
+   "spice": 2,
+   "source": "https://www.ikea.com/au/en/newsroom/corporate-news/yotpo-data-security-incident-and-ikea-australia-pub7c4d0a10/"
+  },
+  {
+   "org": "GUESS Australia",
+   "records": null,
+   "data": "Names, emails and phone numbers and order details may be accessed",
+   "via": "Yotpo reviews and loyalty platform",
+   "spice": 2,
+   "source": "https://guessau.zendesk.com/hc/en-us/articles/18804104706831-Cyber-incident-an-update-for-our-customers"
+  },
+  {
+   "org": "Alexandra Australia",
+   "records": null,
+   "data": "Names, emails and phone numbers and past orders",
+   "via": "Yotpo reviews and loyalty platform",
+   "spice": 2,
+   "source": "https://alexandraaustralia.com/pages/yotpo-data-notice"
+  },
+  {
+   "org": "Dicker Data",
+   "records": null,
+   "data": "57 Microsoft tenancies targeted; no data theft confirmed",
+   "via": "stolen log-ins at an IT distributor",
+   "spice": 2,
+   "source": "https://www.dickerdata.com.au/blog/cyber-security-incident-update"
+  }
+ ]
+}

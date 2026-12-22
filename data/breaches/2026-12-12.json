@@ -1,0 +1,13 @@
+{
+ "date": "2026-12-12",
+ "breaches": [
+  {
+   "org": "QRIDA (Queensland)",
+   "records": 12,
+   "data": "Grant applicants' names, addresses, birth dates, phones",
+   "via": "online grants portal accessed",
+   "spice": 3,
+   "source": "https://www.abc.net.au/news/2026-12-12/victims-witnesses-information-accessed-justice-dept-scam/107492478"
+  }
+ ]
+}

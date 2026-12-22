@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-08",
+ "breaches": [
+  {
+   "org": "Australia Post",
+   "records": 5000000,
+   "data": "Customer names, addresses, emails; fuller records for 335,000 staff",
+   "via": "test environments accessed",
+   "spice": 4,
+   "source": "https://newsroom.auspost.com.au/australia-post-statement-regarding-cyber-security-incident"
+  },
+  {
+   "org": "Estia Health",
+   "records": null,
+   "data": "Aged-care data stolen and published",
+   "via": "unauthorised access, extortion",
+   "spice": 5,
+   "source": "https://www.estiahealth.com.au/news/media-releases/cyber-security-incident/"
+  },
+  {
+   "org": "St Vincent's Hospital Melbourne",
+   "records": null,
+   "data": "Internal information, possibly health data",
+   "via": "impersonation campaign on Victorian health services",
+   "spice": 4,
+   "source": "https://www.svha.org.au/news/latest/data-breach-at-st-vincent-s-hospital-melbourne"
+  },
+  {
+   "org": "Scanlan Theodore",
+   "records": null,
+   "data": "About 44% of Australian online customer records copied",
+   "via": "breach at Triple Whale analytics",
+   "spice": 2,
+   "source": "https://www.yourlifechoices.com.au/technology/fashion-retailer-warns-customer-data-may-have-been-exposed-in-cyber-attack/"
+  },
+  {
+   "org": "Megaport (Latitude.sh)",
+   "records": null,
+   "data": "Limited business customer information",
+   "via": "five cloud servers compromised",
+   "spice": 2,
+   "source": "https://status.latitude.sh/"
+  }
+ ]
+}

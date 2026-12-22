@@ -395,7 +395,8 @@
     ]));
     receipt.replaceChildren(h('div', { class: 'rod' }), paper, h('div', { class: 'zig', 'aria-hidden': 'true' }),
       h('div', { class: 'fine' }, ['Summaries are gathered automatically from news reports and can be wrong. Check the source link. ',
-        h('a', { href: 'https://github.com/briggsyj/aussie-advent-of-breaches', style: 'color:inherit', text: 'About this project' }), '.']));
+        h('a', { href: 'https://github.com/briggsyj/aussie-advent-of-breaches', style: 'color:inherit', text: 'About this project' }), '. Some data: ',
+        h('a', { href: 'https://breachhelp.au/', style: 'color:inherit', text: 'Breach Help Australia' }), ' (CC BY 4.0).']));
   }
 
   function renderChip() {

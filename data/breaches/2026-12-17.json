@@ -1,0 +1,85 @@
+{
+ "date": "2026-12-17",
+ "breaches": [
+  {
+   "org": "Klevo Group (FlyWallet)",
+   "records": 1800,
+   "data": "Contact details and card tokens may be exposed",
+   "via": "third-party service provider",
+   "spice": 4,
+   "source": "https://www.smartcompany.com.au/information-technology/australia-cyber-crisis-albanese-national-cabinet-latest-updates-woolworths-yotpo-more/"
+  },
+  {
+   "org": "Hello Molly",
+   "records": null,
+   "data": "Names, emails, phones, addresses, order totals",
+   "via": "breach at Triple Whale",
+   "spice": 2,
+   "source": "https://7news.com.au/news/cyber-attack/australian-fashion-brands-hello-molly-scanlan-theodore-in-international-data-breach-after-us-tech-provider-hacked-c-23311800"
+  },
+  {
+   "org": "Isentia",
+   "records": null,
+   "data": "Some platform user names and emails may be accessed",
+   "via": "MediaPortal intrusion",
+   "spice": 2,
+   "source": "https://mumbrella.com.au/isentia-shuts-down-platform-after-cyber-breach-948719"
+  },
+  {
+   "org": "David Jones (Yotpo)",
+   "records": null,
+   "data": "Names, emails and purchased products",
+   "via": "Yotpo reviews and loyalty platform",
+   "spice": 2,
+   "source": "https://www.ibtimes.sg/david-jones-hit-by-second-data-breach-week-yotpo-cyberattack-spreads-across-australia-97625"
+  },
+  {
+   "org": "Bonds",
+   "records": null,
+   "data": "Customer data; types not reported",
+   "via": "Yotpo reviews and loyalty platform",
+   "spice": 2,
+   "source": "https://www.smartcompany.com.au/information-technology/yotpo-breach-exposes-customer-data-for-rip-curl-purebaby-antler-and-more/"
+  },
+  {
+   "org": "Strandbags",
+   "records": null,
+   "data": "Customer data; types not reported",
+   "via": "Yotpo reviews and loyalty platform",
+   "spice": 2,
+   "source": "https://www.smartcompany.com.au/information-technology/yotpo-breach-exposes-customer-data-for-rip-curl-purebaby-antler-and-more/"
+  },
+  {
+   "org": "Kikki.K",
+   "records": null,
+   "data": "Customer data; types not reported",
+   "via": "Yotpo reviews and loyalty platform",
+   "spice": 2,
+   "source": "https://www.smartcompany.com.au/information-technology/yotpo-breach-exposes-customer-data-for-rip-curl-purebaby-antler-and-more/"
+  },
+  {
+   "org": "LSKD",
+   "records": null,
+   "data": "Customer data; types not reported",
+   "via": "Yotpo reviews and loyalty platform",
+   "spice": 2,
+   "source": "https://www.smartcompany.com.au/information-technology/yotpo-breach-exposes-customer-data-for-rip-curl-purebaby-antler-and-more/"
+  },
+  {
+   "org": "Mocka",
+   "records": null,
+   "data": "Names, emails and phone numbers",
+   "via": "Yotpo reviews and loyalty platform",
+   "spice": 2,
+   "source": "https://www.chrislynchmedia.com/news-items/bargain-chemist-and-mocka-customers-warned-after-personal-information-stolen-in-cyber-attack/"
+  },
+  {
+   "org": "Volcom",
+   "records": null,
+   "data": "Names, emails and phone numbers, addresses and some order details",
+   "via": "Yotpo reviews and loyalty platform",
+   "spice": 2,
+   "source": "https://eftm.com/2026/12/kmart-cyber-breach-yotpo-285255"
+  }
+ ]
+}
