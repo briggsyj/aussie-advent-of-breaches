@@ -74,37 +74,37 @@
     for (var j = 0; j < 8; j++) shake(t0 + 16 * beat + j * 0.07, 0.8 - j * 0.08); // closing flourish
   }
 
-  /* ---------- brass, for the booster packs ---------- */
-  // Bugle-call notes (the harmonic series).
-  var G3 = 196, C4 = 261.63, E4 = 329.63, G4 = 392, Bb4 = 466.16, C5 = 523.25, E5 = 659.25, G5 = 783.99, C6 = 1046.5;
+  /* ---------- trumpet, for the booster packs ---------- */
+  // Bugle-call notes (the harmonic series on F), kept in a trumpet's low and middle register.
+  var F3 = 174.61, A3 = 220, C4 = 261.63, F4 = 349.23, A4 = 440, C5 = 523.25, F5 = 698.46, Eb4 = 311.13;
+  var HARMONICS = [0, 0.85, 1, 0.9, 0.72, 0.5, 0.34, 0.22, 0.14, 0.09, 0.05, 0.03]; // strength of each overtone
+  var tone = null;
 
-  // Two detuned saws through a filter that blares open on the attack, plus late vibrato.
+  // One player: the harmonic recipe, a bell resonance, and a filter that opens on the tongued attack.
   function horn(freq, at, len, level) {
-    var lp = ac.createBiquadFilter(), g = ac.createGain(), lfo = ac.createOscillator(), depth = ac.createGain();
-    lp.type = 'lowpass'; lp.Q.value = 1.4;
-    lp.frequency.setValueAtTime(freq * 1.2, at);
-    lp.frequency.exponentialRampToValueAtTime(freq * 6.5, at + 0.045);
-    lp.frequency.exponentialRampToValueAtTime(freq * 3.2, at + 0.16);
+    if (!tone) tone = ac.createPeriodicWave(new Float32Array(HARMONICS.length), new Float32Array(HARMONICS));
+    var o = ac.createOscillator(), lp = ac.createBiquadFilter(), bell = ac.createBiquadFilter(), g = ac.createGain();
+    var lfo = ac.createOscillator(), depth = ac.createGain(), end = at + len + 0.09;
+    o.setPeriodicWave(tone);
+    o.frequency.setValueAtTime(freq * 0.982, at); // lips catching the note
+    o.frequency.exponentialRampToValueAtTime(freq, at + 0.05);
+    lp.type = 'lowpass'; lp.Q.value = 0.7;
+    lp.frequency.setValueAtTime(freq * 1.5, at);
+    lp.frequency.exponentialRampToValueAtTime(Math.min(3000, freq * 8), at + 0.05);
+    lp.frequency.exponentialRampToValueAtTime(Math.min(2200, freq * 5), at + 0.2);
+    bell.type = 'peaking'; bell.frequency.value = 1200; bell.Q.value = 1.1; bell.gain.value = 6;
     g.gain.setValueAtTime(0.0001, at);
-    g.gain.exponentialRampToValueAtTime(level, at + 0.028);
-    g.gain.exponentialRampToValueAtTime(level * 0.7, at + Math.max(0.05, len * 0.75));
-    g.gain.exponentialRampToValueAtTime(0.0001, at + len + 0.07);
-    lfo.frequency.value = 5.6;
+    g.gain.exponentialRampToValueAtTime(level, at + 0.035);
+    g.gain.exponentialRampToValueAtTime(level * 0.82, at + Math.max(0.06, len * 0.8));
+    g.gain.exponentialRampToValueAtTime(0.0001, end - 0.01);
+    lfo.frequency.value = 5.3;
     depth.gain.setValueAtTime(0, at);
-    depth.gain.linearRampToValueAtTime(14, at + 0.3); // cents
-    lfo.connect(depth);
-    [-7, 7].forEach(function (cents) {
-      var o = ac.createOscillator();
-      o.type = 'sawtooth';
-      o.frequency.setValueAtTime(freq * 0.97, at); // a little scoop into the note
-      o.frequency.exponentialRampToValueAtTime(freq, at + 0.04);
-      o.detune.value = cents;
-      depth.connect(o.detune);
-      o.connect(lp);
-      o.start(at); o.stop(at + len + 0.1);
-    });
-    lp.connect(g); g.connect(out);
-    lfo.start(at); lfo.stop(at + len + 0.1);
+    depth.gain.setValueAtTime(0, at + 0.22); // vibrato only on held notes
+    depth.gain.linearRampToValueAtTime(13, at + 0.45); // cents
+    lfo.connect(depth); depth.connect(o.detune);
+    o.connect(lp); lp.connect(bell); bell.connect(g); g.connect(out);
+    o.start(at); o.stop(end);
+    lfo.start(at); lfo.stop(end);
   }
   // notes: [frequency, start beat, beats]
   function play(notes, beat, level, delay) {
@@ -113,7 +113,7 @@
     notes.forEach(function (n) { horn(n[0], t0 + n[1] * beat, n[2] * beat * 0.92, level); });
   }
 
-  function toot() { play([[G4, 0, 1]], 0.11, 0.3); }
+  function toot() { play([[C4, 0, 1]], 0.14, 0.34); }
 
   // Climbs the bugle as the foil gives way.
   var lastStep = -1;
@@ -121,29 +121,29 @@
     var step = Math.min(5, Math.floor(progress * 6));
     if (step === lastStep) return;
     lastStep = step;
-    play([[[G3, C4, E4, G4, C5, E5][step], 0, 1]], 0.1, 0.28);
+    play([[[F3, A3, C4, F4, A4, C5][step], 0, 1]], 0.12, 0.32);
   }
 
   // "Charge!" for a clean rip; a rowdy blast first for a messy one.
   function fanfare(messy) {
     lastStep = -1;
-    var charge = [[G4, 0, 1], [C5, 1, 1], [E5, 2, 1], [G5, 3, 2], [E5, 5, 1], [G5, 6, 5], [C5, 6, 5], [E4, 6, 5]];
-    if (messy) play([[C4, 0, 3], [E4, 0, 3], [G4, 0, 3], [Bb4, 0, 3]], 0.09, 0.2);
-    play(charge, 0.115, 0.27, messy ? 0.3 : 0);
+    var charge = [[C4, 0, 1], [F4, 1, 1], [A4, 2, 1], [C5, 3, 2], [A4, 5, 1], [C5, 6, 5], [F4, 6, 5], [A3, 6, 5]];
+    if (messy) play([[F3, 0, 3], [A3, 0, 3], [C4, 0, 3], [Eb4, 0, 3]], 0.1, 0.2);
+    play(charge, 0.13, 0.3, messy ? 0.33 : 0);
   }
 
   // A card turning over.
-  function flip() { play([[C5, 0, 1], [G5, 1, 1]], 0.05, 0.16); }
+  function flip() { play([[F4, 0, 1], [C5, 1, 1]], 0.07, 0.2); }
 
   // The rarer the card, the longer the fanfare.
   function reveal(tier) {
     var calls = [
-      [[C5, 0, 1]],
-      [[G4, 0, 1], [C5, 1, 2]],
-      [[C5, 0, 1], [E5, 1, 1], [G5, 2, 1], [C6, 3, 5], [E5, 3, 5]],
-      [[G4, 0, 0.6], [G4, 0.7, 0.6], [G4, 1.4, 0.6], [C5, 2, 3], [G4, 5, 1], [C5, 6, 1], [E5, 7, 1], [C6, 8, 8], [G5, 8, 8], [E5, 8, 8], [C4, 8, 8]],
+      [[F4, 0, 1]],
+      [[C4, 0, 1], [F4, 1, 2]],
+      [[F4, 0, 1], [A4, 1, 1], [C5, 2, 1], [F5, 3, 5], [A4, 3, 5]],
+      [[C4, 0, 0.6], [C4, 0.7, 0.6], [C4, 1.4, 0.6], [F4, 2, 3], [C4, 5, 1], [F4, 6, 1], [A4, 7, 1], [F5, 8, 8], [C5, 8, 8], [A4, 8, 8], [F3, 8, 8]],
     ];
-    play(calls[tier] || calls[0], 0.11, tier === 3 ? 0.22 : 0.27, 0.16);
+    play(calls[tier] || calls[0], 0.12, tier === 3 ? 0.24 : 0.3, 0.22);
   }
 
   function isMuted() { return muted; }
