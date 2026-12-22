@@ -431,7 +431,7 @@
     el.addEventListener('pointercancel', rest);
     el.addEventListener('pointerup', function (e) {
       if (!start) return;
-      var dx = e.clientX - start.x, dy = e.clientY - start.y, quick = e.timeStamp - start.at < 320;
+      var dx = e.clientX - start.x, dy = e.clientY - start.y, quick = e.timeStamp - start.at < 500;
       rest();
       if (quick && Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(idx + (dx < 0 ? 1 : -1));
       else if (Math.hypot(dx, dy) < 8) { if (idx < cards.length - 1) go(idx + 1); else show('spread'); }
