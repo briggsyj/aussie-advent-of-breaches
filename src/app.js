@@ -257,8 +257,8 @@
   var wigTimers = {};
   function lockedCell(day, state) {
     var msg = state === 'awaiting'
-      ? 'Door ' + day + ' unlocks ' + (DATA.updateText || 'tonight') + ', once today\u2019s leaks are in.'
-      : 'Door ' + day + ' unlocks on ' + day + ' December, once the day\u2019s leaks are in.';
+      ? 'Door ' + day + ' opens ' + (DATA.updateText || 'tonight') + '.'
+      : 'Not yet! Door ' + day + ' opens ' + day + ' December.';
     var el = h('button', {
       class: 'cell sealed ' + (day % 2 ? 'grn' : 'red'), type: 'button', 'aria-disabled': 'true',
       'aria-label': 'Door ' + day + ', locked. ' + msg,
@@ -402,7 +402,7 @@
     var chip = document.getElementById('chip');
     if (ctx.today < 1) chip.textContent = 'First door opens 1 December';
     else if (ctx.today > L.LAST_DOOR && ctx.latest === L.LAST_DOOR) chip.textContent = 'All 24 doors open. Merry everything!';
-    else if (!ctx.latest) chip.textContent = 'First door unlocks once the day\u2019s leaks are in';
+    else if (!ctx.latest) chip.textContent = 'First door opens soon';
     else chip.textContent = 'Updated ' + new Date(DATA.builtAt).toLocaleString('en-AU', { timeZone: DATA.timezone, day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
   }
 

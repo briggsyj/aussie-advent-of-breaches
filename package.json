@@ -13,7 +13,9 @@
     "serve": "node scripts/serve.mjs dist 8080",
     "validate": "node scripts/validate.mjs",
     "ingest": "node scripts/ingest.mjs",
-    "test": "node --test \"test/*.test.mjs\""
+    "test": "node --test \"test/*.test.mjs\"",
+    "status": "node scripts/status.mjs",
+    "check-day": "node scripts/check-day.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.24.0"
