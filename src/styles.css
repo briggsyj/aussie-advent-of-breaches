@@ -31,6 +31,8 @@ h1{margin:0;font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(40p
 .gift-tag{position:relative;background:var(--cream);color:#8E1B27;padding:10px 18px 10px 38px;border-radius:10px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:17px;line-height:1.25;transform:rotate(3deg);box-shadow:0 6px 14px rgba(0,0,0,.3)}
 .gift-tag .hole{position:absolute;left:12px;top:50%;margin-top:-6px;width:12px;height:12px;border-radius:50%;background:var(--green)}
 .chip{font-weight:700;font-size:14px;background:rgba(255,255,255,.12);padding:8px 14px;border-radius:999px}
+.sound{min-height:44px;padding:0 16px;font-family:inherit;font-weight:700;font-size:13px;color:#E4F0E8;background:none;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;cursor:pointer}
+.party{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 
 /* layout */
 .main{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
@@ -72,8 +74,10 @@ button.cell:focus-visible,.door:focus-visible{outline:3px solid var(--gold);outl
 /* today's door + tray */
 .tray{position:absolute;inset:0;border-radius:14px;background:var(--tray);border:6px solid var(--frame);box-shadow:inset 0 10px 24px rgba(0,0,0,.6);padding:16px;display:flex;flex-direction:column;gap:10px;overflow:auto}
 .tray-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.tray-day{font-family:'Fredoka',sans-serif;font-weight:700;font-size:26px;line-height:1;color:var(--gold)}
+.tray-day{white-space:nowrap;font-family:'Fredoka',sans-serif;font-weight:700;font-size:26px;line-height:1;color:var(--gold)}
 .tray-meta{font-weight:700;font-size:12px;letter-spacing:.1em;color:var(--mint)}
+.tray-asof{margin-top:-6px;text-align:right;font-size:12px;color:var(--mint)}
+.flat .asof{position:absolute;right:18px;top:74px;font-weight:700;font-size:13px;color:var(--cream);background:rgba(0,0,0,.28);padding:3px 9px;border-radius:999px}
 .card{display:flex;flex-direction:column;gap:3px;padding:9px 12px;background:var(--green2);border-radius:10px;border:1px solid #2D6A52}
 .card-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .card-org{font-weight:700;font-size:15px;line-height:1.2}
@@ -134,4 +138,4 @@ button.cell:focus-visible,.door:focus-visible{outline:3px solid var(--gold);outl
 .sample-badge[hidden]{display:none}
 
 @media(prefers-reduced-motion:reduce){.snow,.snow2,.bulb,.flat .peel{animation:none}.rise,.bit,.wig,.shake{animation-duration:.01s}}
-@media(max-width:700px){.flat .ribbon{left:68%}.flat .say{left:18px;font-size:13px;max-width:56%;bottom:18px}.flat .tag{font-size:16px;right:10px;top:22px}.flat .peel{font-size:11px;padding:5px 8px;right:10px;bottom:10px}}
+@media(max-width:700px){.flat .ribbon{left:68%}.flat .say{left:18px;font-size:13px;max-width:56%;bottom:18px}.flat .tag{font-size:16px;right:10px;top:22px}.flat .asof{right:10px;top:60px;font-size:11px}.flat .peel{font-size:11px;padding:5px 8px;right:10px;bottom:10px}}

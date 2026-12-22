@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-22",
+ "updated": "2026-12-22T12:10:18.338Z",
+ "breaches": [
+  {
+   "org": "Golf Australia (findings)",
+   "records": 4405,
+   "data": "Names, emails, birth dates; a few home addresses",
+   "via": "stolen connection login of software provider MiClub",
+   "spice": 3,
+   "source": "https://www.golfaustralia.com.au/news/golf-australia-connect-cyber-incident-preliminary-investigation-findings-631243"
+  },
+  {
+   "org": "JB Hi-Fi (reviews)",
+   "records": null,
+   "data": "Names, emails, review nicknames, order IDs and values",
+   "via": "review provider Bazaarvoice",
+   "spice": 2,
+   "source": "https://www.ipcrime.com/2026/12/22/australia-jb-hi-fi-bazaarvoice-customer-review-data-notice-december-2026"
+  },
+  {
+   "org": "ACT courts transcript provider (Epiq)",
+   "records": null,
+   "data": "Possible breach under investigation; data not yet known",
+   "via": "court transcription supplier",
+   "spice": 2,
+   "source": "https://www.canberratimes.com.au/story/9412922/act-investigates-potential-data-breach-linked-to-transcript-provider/"
+  },
+  {
+   "org": "Dye & Durham Australia",
+   "records": null,
+   "data": "Search system taken offline; no data access confirmed",
+   "via": "suspicious activity",
+   "spice": 1,
+   "source": "https://www.ipcrime.com/2026/12/22/canada-dye-durham-australia-search-manager-security-incident-december-2026"
+  },
+  {
+   "org": "Marine and Safety Tasmania",
+   "records": null,
+   "data": "Suspicious activity on a server; no data access confirmed",
+   "via": "cyber incident",
+   "spice": 1,
+   "source": "https://www.1news.co.nz/2026/12/22/australia-says-criminal-groups-not-state-actors-behind-cyber-attacks/"
+  }
+ ]
+}

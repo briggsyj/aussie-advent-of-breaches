@@ -8,7 +8,7 @@ import { mkdirSync, rmSync, readFileSync, writeFileSync, copyFileSync } from 'no
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { loadSite, loadDays, logic } from './lib/data.mjs';
+import { loadSite, loadDays, loadStamps, logic } from './lib/data.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -31,14 +31,15 @@ if (!sample) {
 
 const data = {
   edition: site.edition, year: site.year, timezone: site.timezone, title: site.title,
-  builtAt: now.toISOString(), sample, updateText: site.updateText || '', days,
+  builtAt: now.toISOString(), sample, days, updated: loadStamps(dataDir),
 };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
-const version = createHash('sha256').update(json + readFileSync(join(root, 'src', 'app.js'))).digest('hex').slice(0, 10);
+const code = ['app.js', 'party.js', 'styles.css'].map((f) => readFileSync(join(root, 'src', f), 'utf8')).join('');
+const version = createHash('sha256').update(json + code).digest('hex').slice(0, 10);
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
-for (const f of ['styles.css', 'app.js', 'logic.js']) copyFileSync(join(root, 'src', f), join(out, f));
+for (const f of ['styles.css', 'app.js', 'logic.js', 'party.js']) copyFileSync(join(root, 'src', f), join(out, f));
 writeFileSync(
   join(out, 'index.html'),
   readFileSync(join(root, 'src', 'index.html'), 'utf8').replaceAll('__V__', version).replace('__DATA__', json).replaceAll('__TITLE__', site.title),

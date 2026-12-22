@@ -25,6 +25,9 @@ export function validateDay(entry, file, site) {
   if (y !== site.year || mo !== 12 || d < 1 || d > logic.LAST_DOOR) {
     throw new Error(`${where} date ${entry.date} is not 1-24 December ${site.year}`);
   }
+  if (entry.updated !== undefined && !(typeof entry.updated === 'string' && !Number.isNaN(Date.parse(entry.updated)))) {
+    throw new Error(`${where} "updated" must be an ISO date-time`);
+  }
   if (!file.endsWith(`${entry.date}.json`)) throw new Error(`${where} filename must be ${entry.date}.json`);
   if (!Array.isArray(entry.breaches) || entry.breaches.length > 20) {
     throw new Error(`${where} "breaches" must be an array of at most 20 items (use [] for a quiet day)`);
@@ -59,4 +62,15 @@ export function loadDays(dir, site) {
     }));
   }
   return days;
+}
+
+/** { [day]: ISO time that day's list last changed }, for day files that record it. */
+export function loadStamps(dir) {
+  const stamps = {};
+  if (!existsSync(dir)) return stamps;
+  for (const f of readdirSync(dir).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n))) {
+    const { updated } = JSON.parse(readFileSync(join(dir, f), 'utf8'));
+    if (updated) stamps[+f.slice(8, 10)] = updated;
+  }
+  return stamps;
 }

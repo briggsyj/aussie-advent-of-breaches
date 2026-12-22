@@ -2,15 +2,15 @@
 
 **Live site: https://briggsyj.github.io/aussie-advent-of-breaches/**
 
-A data breach advent calendar for December 2026. Twenty-four doors, one per day, each hiding the breaches in the news that day. It is a plain static site (no framework, no runtime dependencies) that is rebuilt and deployed to GitHub Pages every night.
+A data breach advent calendar for December 2026. Twenty-four doors, one per day, each hiding the breaches in the news that day. It is a plain static site (no framework, no runtime dependencies) that is rebuilt and deployed to GitHub Pages on every update.
 
 ## How it behaves
 
 - **Past days** show as open cells. Click one to print that day's "receipt".
-- **The latest published day** is a big corrugated-paper door. Grab any corner and peel it, or click or press Enter. It tears open like a page turning, then the day's breaches are revealed.
-- **Doors never open early.** A door is openable only when its date has arrived (Sydney time) **and** that day's report exists in the build. Future days' data is never shipped to the browser, so there is nothing to peek at, and the app refuses to open anything else even if `localStorage` is edited.
+- **Today** is a big corrugated-paper door. Grab any corner and peel it, or click or press Enter. It tears open like a page turning, with jingle bells, snow, baubles and mistletoe (there is a mute button, and reduced-motion settings skip the particles).
+- **Doors never open early.** A door is openable only from its date (Sydney time). Future days' data is never shipped to the browser, so there is nothing to peek at, and the app refuses to open anything else even if `localStorage` is edited.
 - **Progress is remembered** in the browser's `localStorage` under `aussie-advent:<edition>`. Bump `edition` in `data/site.json` to start everyone fresh; older editions' saved progress is cleaned up on next visit.
-- A door unlocks as its day ends (the daily update, about 11pm Sydney time), once the day's leaks are in.
+- Today's door fills up as breaches are added, and shows "As of HH:mm" for the last change.
 
 ## Day files
 
@@ -19,6 +19,7 @@ One file per day, `data/breaches/YYYY-MM-DD.json` (1 to 24 December 2026):
 ```json
 {
   "date": "2026-12-05",
+  "updated": "2026-12-05T06:30:00Z",
   "breaches": [
     {
       "org": "Example Corp",
@@ -40,11 +41,11 @@ One file per day, `data/breaches/YYYY-MM-DD.json` (1 to 24 December 2026):
 | `source` | optional, `https://` URL of the news report |
 | `breaches` | at most 20; `[]` is a valid "quiet day" and still unlocks the door |
 
-A day with no file stays locked. Files may also carry an optional `meta` object (provenance); it is ignored by the site. Files are validated on every build (`npm run validate`), and the build refuses to ship a day that has not happened yet in Sydney. All text is shown with `textContent`, never as HTML, so scraped or AI-written text cannot inject markup.
+A past day with no file shows "No report filed". `updated` is optional. Files may also carry an optional `meta` object (provenance); it is ignored by the site. Files are validated on every build (`npm run validate`), and the build refuses to ship a day that has not happened yet in Sydney. All text is shown with `textContent`, never as HTML, so scraped or AI-written text cannot inject markup.
 
 ## Daily update
 
-A scheduled Claude session researches the day, writes `data/breaches/<date>.json` and pushes to `main`. The steps it follows are in [docs/DAILY_UPDATE.md](docs/DAILY_UPDATE.md). The push runs `.github/workflows/site.yml`, which tests, validates, builds, deploys to Pages and tags a release with `site.zip`.
+A scheduled Claude job searches for new breaches, adds them with `npm run add` and pushes to `main`. Its prompt is in [docs/DAILY_UPDATE.md](docs/DAILY_UPDATE.md). The push runs `.github/workflows/site.yml`, which tests, validates, builds, deploys to Pages and tags a release with `site.zip`.
 
 Optional fallback: running the workflow by hand with a date can research that day through the Claude API (needs an `ANTHROPIC_API_KEY` secret) or your own `INGEST_COMMAND`. With neither set it does nothing.
 
@@ -80,4 +81,4 @@ test/                 node:test suites
 
 ## Data credit
 
-Australian entries for 2 to 20 December 2026 draw on the [Breach Help Australia](https://breachhelp.au/) breach dataset (CC BY 4.0), summarised and shortened.
+Many entries for 2 to 20 December 2026 draw on the [Breach Help Australia](https://breachhelp.au/) breach dataset (CC BY 4.0), summarised and shortened.

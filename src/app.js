@@ -5,6 +5,7 @@
 
   var L = window.AdventLogic;
   var DATA = JSON.parse(document.getElementById('advent-data').textContent);
+  var Party = window.AdventParty;
   var KEY = 'aussie-advent:' + DATA.edition; // progress is remembered per edition
   var published = Object.keys(DATA.days).map(Number);
   var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -162,6 +163,7 @@
   function onDown(e) {
     var p = peel; if (!p || p.finishing || (e.button != null && e.button > 0)) return;
     e.preventDefault();
+    Party.unlock(); Party.tinkle();
     cancelAnimationFrame(p.raf);
     var r = measure(p), x = e.clientX - r.left, y = e.clientY - r.top;
     if (!p.C) p.C = [x < p.W / 2 ? 0 : p.W, y < p.H / 2 ? 0 : p.H];
@@ -179,6 +181,7 @@
   function onUp(e) {
     var p = peel; if (!p || !p.drag) return;
     var g = p.drag; p.drag = null;
+    Party.unlock(); // touch screens count the lift, not the press, as the tap that allows sound
     p.door.classList.remove('press');
     if (Math.hypot(e.clientX - g.x, e.clientY - g.y) < 5) return autoOpen();
     var prog = Math.hypot(p.P[0] - p.C[0], p.P[1] - p.C[1]) / Math.hypot(p.W, p.H);
@@ -196,6 +199,7 @@
   }
   function autoOpen() {
     var p = peel; if (!p || p.finishing) return;
+    Party.unlock();
     if (reduceMotion) return open(p.day);
     measure(p);
     if (!p.C) { p.C = [p.W, p.H]; p.P = [p.W - 24, p.H - 24]; }
@@ -256,9 +260,7 @@
 
   var wigTimers = {};
   function lockedCell(day, state) {
-    var msg = state === 'awaiting'
-      ? 'Door ' + day + ' opens ' + (DATA.updateText || 'tonight') + '.'
-      : 'Not yet! Door ' + day + ' opens ' + day + ' December.';
+    var msg = 'Not yet! Door ' + day + ' opens ' + day + ' December.';
     var el = h('button', {
       class: 'cell sealed ' + (day % 2 ? 'grn' : 'red'), type: 'button', 'aria-disabled': 'true',
       'aria-label': 'Door ' + day + ', locked. ' + msg,
@@ -279,14 +281,23 @@
     ]);
   }
 
+  // When that day's list last changed, in Sydney time: "As of 17:05".
+  function asOf(day) {
+    var at = (DATA.updated || {})[day];
+    return at ? 'As of ' + new Date(at).toLocaleTimeString('en-AU', { timeZone: DATA.timezone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) : '';
+  }
+
   function featuredCell(day, animate) {
     var list = DATA.days[day] || [];
     var opened = isOpened(day);
+    var filed = published.indexOf(day) >= 0;
+    var asof = asOf(day);
     var cell = h('div', { class: 'cell big', id: 'featured' });
     var tray = h('div', { class: 'tray', 'aria-hidden': opened ? null : 'true' }, [
-      h('div', { class: 'tray-head' }, [h('span', { class: 'tray-day', text: 'Dec ' + day }), h('span', { class: 'tray-meta', text: 'LATEST \u00b7 ' + list.length + (list.length === 1 ? ' LEAK' : ' LEAKS') })]),
+      h('div', { class: 'tray-head' }, [h('span', { class: 'tray-day', text: 'Dec ' + day }), h('span', { class: 'tray-meta', text: (day === ctx.today ? 'TODAY' : 'LATEST') + ' \u00b7 ' + list.length + (list.length === 1 ? ' LEAK' : ' LEAKS') })]),
+      asof ? h('div', { class: 'tray-asof', text: asof }) : null,
     ].concat(list.map(function (b, i) { return breachCard(b, 120 + i * 110, animate); }),
-      list.length ? [] : [h('div', { class: 'card-sub', text: 'Nothing disclosed that day. A quiet night.' })]));
+      list.length ? [] : [h('div', { class: 'card-sub', text: filed ? 'Nothing disclosed that day. A quiet night.' : 'Nothing reported yet today. Check back later.' })]));
     cell.appendChild(tray);
     if (opened) return cell;
 
@@ -294,13 +305,14 @@
       h('span', { class: 'dash' }), h('span', { class: 'ribbon' }),
       h('span', { class: 'num', text: String(day) }),
       h('span', { class: 'tag', text: 'Ready!' }),
+      asof ? h('span', { class: 'asof', text: asof }) : null,
       h('span', { class: 'say', text: 'Grab any corner and pull. Or just click.' }),
       h('span', { class: 'peel' }, ['PEEL', svg(ICONS.peel)]),
     ]);
     var flap = h('span', { class: 'flap' });
     var wrap = h('span', { class: 'flapwrap' }, [flap]);
     var door = h('button', {
-      class: 'door', type: 'button', 'aria-label': 'Open door ' + day + ', the latest',
+      class: 'door', type: 'button', 'aria-label': 'Open door ' + day + (day === ctx.today ? ', today' : ', the latest') + (asof ? '. ' + asof : ''),
       onpointerdown: onDown, onpointerenter: onEnter, onpointerleave: onLeave,
       onclick: function (e) { if (e.detail === 0) autoOpen(); }, // keyboard / assistive tech
     }, [flat, wrap]);
@@ -343,7 +355,10 @@
     grid.replaceChildren.apply(grid, cells);
     if (opts.animate) {
       var f = document.getElementById('featured');
+      Party.jingle();
       if (f && !reduceMotion) {
+        var r = f.getBoundingClientRect();
+        Party.particles(r.left + r.width / 2, r.top + r.height / 2);
         burst(f);
         grid.classList.add('shake'); setTimeout(function () { grid.classList.remove('shake'); }, 380);
       }
@@ -370,7 +385,7 @@
           ]),
         ]);
       });
-      body.push(h('div', { style: 'display:flex;flex-direction:column;gap:12px' }, list.length ? lines : [h('div', { class: 'muted', text: '0\u00d7 breaches. A quiet day. Too quiet?' })]));
+      body.push(h('div', { style: 'display:flex;flex-direction:column;gap:12px' }, list.length ? lines : [h('div', { class: 'muted', text: published.indexOf(sel) >= 0 ? '0\u00d7 breaches. A quiet day. Too quiet?' : 'Nothing reported yet today.' })]));
       body.push(h('div', { class: 'dash-line' }));
       body.push(h('div', { class: 'totals' }, [
         h('div', null, [h('span', { text: 'Incidents' }), h('span', { text: String(list.length) })]),
@@ -404,7 +419,7 @@
     if (ctx.today < 1) chip.textContent = 'First door opens 1 December';
     else if (ctx.today > L.LAST_DOOR && ctx.latest === L.LAST_DOOR) chip.textContent = 'All 24 doors open. Merry everything!';
     else if (!ctx.latest) chip.textContent = 'First door opens soon';
-    else chip.textContent = 'Updated ' + new Date(DATA.builtAt).toLocaleString('en-AU', { timeZone: DATA.timezone, day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+    else chip.textContent = 'Updated ' + new Date((DATA.updated || {})[ctx.latest] || DATA.builtAt).toLocaleString('en-AU', { timeZone: DATA.timezone, day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
   }
 
   function render(opts) { renderGrid(opts); renderReceipt(); renderChip(); }
@@ -429,6 +444,13 @@
     }
   }
   drawLights();
+  var soundBtn = document.getElementById('sound');
+  function drawSound() {
+    soundBtn.textContent = Party.isMuted() ? 'Jingles off' : 'Jingles on';
+    soundBtn.setAttribute('aria-pressed', Party.isMuted() ? 'false' : 'true');
+  }
+  soundBtn.addEventListener('click', function () { Party.setMuted(!Party.isMuted()); drawSound(); });
+  drawSound();
   var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(drawLights, 150); });
   init();
   // A tab left open overnight picks up the new day when it is looked at again.

@@ -22,11 +22,11 @@ test('todayDoor is 0 before December and 25 after the 24th / after the year', ()
 test('future doors are never openable, even if their data somehow exists', () => {
   const c = L.computeDoors(10, [1, 2, 3, 12, 20]);
   for (let d = 11; d <= 24; d++) assert.equal(stateOf(c, d), 'future');
-  assert.equal(c.latest, 3);
-  assert.equal(stateOf(c, 3), 'featured');
+  assert.equal(c.latest, 10);
+  assert.equal(stateOf(c, 10), 'featured');
 });
 
-test('only the latest published, arrived door is featured; earlier ones are open', () => {
+test("only today's door is featured; earlier ones are open or missing", () => {
   const c = L.computeDoors(5, [1, 2, 5]);
   assert.equal(stateOf(c, 5), 'featured');
   assert.equal(stateOf(c, 2), 'open');
@@ -36,17 +36,17 @@ test('only the latest published, arrived door is featured; earlier ones are open
   assert.equal(c.doors.filter((d) => d.state === 'featured').length, 1);
 });
 
-test("today's door waits (awaiting) until its report exists", () => {
+test("today's door can be peeled before anything is filed for it", () => {
   const c = L.computeDoors(6, [1, 2, 3, 4, 5]);
-  assert.equal(stateOf(c, 6), 'awaiting');
-  assert.equal(stateOf(c, 5), 'featured');
+  assert.equal(stateOf(c, 6), 'featured');
+  assert.equal(stateOf(c, 5), 'open');
+  assert.equal(stateOf(c, 7), 'future');
 });
 
-test('before December nothing is openable; with no data nothing is featured', () => {
+test('before December nothing is openable; after the 24th the last filed day is featured', () => {
   assert.ok(L.computeDoors(0, [1]).doors.every((d) => d.state === 'future'));
-  const empty = L.computeDoors(12, []);
-  assert.equal(empty.latest, 0);
-  assert.ok(empty.doors.every((d) => d.state !== 'featured'));
+  assert.equal(L.computeDoors(25, [1, 23]).latest, 23);
+  assert.equal(L.computeDoors(25, []).latest, 0);
 });
 
 test('formatRecords', () => {

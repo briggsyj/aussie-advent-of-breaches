@@ -26,26 +26,25 @@
   /**
    * State of every door.
    *  future   - its date has not arrived. Never openable.
-   *  awaiting - its date has arrived but today's leaks are not in yet. Never openable.
    *  missing  - a past day with no report filed. Never openable.
    *  open     - a past day with a report: shown open.
-   *  featured - the latest day with a report: the one door you peel.
-   * A door is only ever openable if its date has arrived AND its report exists.
+   *  featured - today's door, the one you peel, even before anything has been filed for it.
+   *             After the 24th it is the last day with a report.
+   * A door is never openable before its date.
    */
   function computeDoors(today, published) {
     var pub = {};
-    var latest = 0;
+    var latest = today >= 1 && today <= LAST_DOOR ? today : 0;
     published.forEach(function (d) {
       pub[d] = true;
-      if (d <= today && d <= LAST_DOOR && d > latest) latest = d;
+      if (today > LAST_DOOR && d <= LAST_DOOR && d > latest) latest = d;
     });
     var doors = [];
     for (var d = 1; d <= LAST_DOOR; d++) {
       var state;
       if (d > today) state = 'future';
-      else if (!pub[d]) state = d === today ? 'awaiting' : 'missing';
       else if (d === latest) state = 'featured';
-      else state = 'open';
+      else state = pub[d] ? 'open' : 'missing';
       doors.push({ day: d, state: state });
     }
     return { today: today, latest: latest, doors: doors };

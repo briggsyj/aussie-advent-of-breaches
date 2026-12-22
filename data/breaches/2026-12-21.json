@@ -2,6 +2,14 @@
  "date": "2026-12-21",
  "breaches": [
   {
+   "org": "Yazio (calorie app)",
+   "records": 26500000,
+   "data": "App user data, not passwords or cards; Australian impact not stated",
+   "via": "internal analytics system",
+   "spice": 3,
+   "source": "https://computing.net/yazio-data-breach-hits-26-5-million-users-but-some-may-never-get-an-email/"
+  },
+  {
    "org": "IKEA Australia",
    "records": null,
    "data": "Data of some product reviewers",
