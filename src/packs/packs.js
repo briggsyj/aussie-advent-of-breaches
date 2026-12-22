@@ -84,7 +84,7 @@
     return L.sortCards((DATA.days[day] || []).filter(function (b) { return have.indexOf(L.cardKey(b.org)) >= 0; }));
   }
 
-  var sel = 0, mode = 'home', cards = [], idx = 0, pack = null, flipped = {};
+  var sel = 0, mode = 'home', cards = [], idx = 0, pack = null, flipped = {}, messyRip = null;
   function homeDay() {
     var t = today(), list = days();
     if (t >= 1 && t <= L.LAST_DOOR) return t;
@@ -164,40 +164,90 @@
     mail: '<rect x="7" y="15" width="50" height="34" rx="5"/><path d="m10 20 22 17 22-17" fill="none" stroke="#2a1a10" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>',
     lock: '<path d="M20 29V19a12 12 0 0 1 23-5" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><rect x="14" y="29" width="36" height="28" rx="5"/><circle cx="32" cy="41" r="4.5" fill="#2a1a10"/><path d="M32 42v8" stroke="#2a1a10" stroke-width="4" stroke-linecap="round"/>',
   };
-  function emblem(b) {
+  // What kind of data it was decides the card's element.
+  var KINDS = {
+    health: ['Vital', 'Not the check-up anyone wanted.'],
+    id: ['Identity', 'New face, who dis?'],
+    bank: ['Coin', 'Check your statements. Twice.'],
+    key: ['Key', 'hunter2 has left the chat.'],
+    mail: ['Contact', 'Your inbox is about to get spicy.'],
+    lock: ['Mystery', 'Something got out. Details pending.'],
+  };
+  var SHOUT = ['meh', 'oof!', 'YIKES!', 'DOOM!!']; // stamped on the art, by rarity
+  function kindOf(b) {
     var t = (b.data + ' ' + b.via + ' ' + b.org).toLowerCase();
-    var name = /health|medical|patient|medicare|ndis|aged.care|hospital|patholog/.test(t) ? 'health'
+    return /health|medical|patient|medicare|ndis|aged.care|hospital|patholog/.test(t) ? 'health'
       : /passport|licen[cs]e|\bid\b|id doc|identity|birth date|social security/.test(t) ? 'id'
         : /bank|payment|card|financ|payroll|loan/.test(t) ? 'bank'
           : /password|log.?in|credential|token/.test(t) ? 'key'
             : /email|name|phone|contact|address/.test(t) ? 'mail' : 'lock';
-    return svg('<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">' + ICONS[name] + '</svg>');
+  }
+  function emblem(b) { return svg('<svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">' + ICONS[kindOf(b)] + '</svg>'); }
+  // A photo or logo identifying the organisation, if we have one.
+  function artFor(b) { return (DATA.art || {})[L.cardKey(b.org.replace(/\(.*?\)/g, ''))]; }
+  function picture(b) {
+    var a = artFor(b);
+    if (!a) return emblem(b);
+    var img = h('img', { class: 'fit-' + a.fit, src: '../art/' + a.file, alt: a.fit === 'contain' ? b.org + ' logo' : b.org, loading: 'lazy', draggable: 'false' });
+    var frame = h('span', { class: 'frame fit-' + a.fit }, [img]);
+    img.addEventListener('error', function () { frame.replaceWith(emblem(b)); });
+    return frame;
   }
   function gems(rarity) {
     var out = [];
     for (var i = 0; i <= rarity; i++) out.push(h('i'));
     return h('span', { class: 'gems', 'aria-hidden': 'true' }, out);
   }
+  function pad(n) { return ('00' + n).slice(-3); }
+  // Rare and up: a burst foil built out of the card's own picture, repeated in rings around it.
+  function burst(b) {
+    var a = artFor(b), copies = [];
+    [[10, 37, 17, 0], [8, 57, 24, 22]].forEach(function (ring) {
+      for (var k = 0; k < ring[0]; k++) {
+        var turn = ring[3] + k * 360 / ring[0];
+        var spot = h('span', { style: 'width:' + ring[2] + 'cqw;height:' + ring[2] + 'cqw;margin:' + (-ring[2] / 2) + 'cqw;transform:rotate(' + turn + 'deg) translateY(-' + ring[1] + 'cqw)' + (a ? ';background-image:url("../art/' + a.file + '")' : '') }, a ? [] : [emblem(b)]);
+        copies.push(spot);
+      }
+    });
+    return h('span', { class: 'burst', 'aria-hidden': 'true' }, [h('span', { class: 'burst-rays' }), h('span', { class: 'burst-art' }, copies)]);
+  }
   function cardFace(b, i, n, day) {
-    var r = L.rarityOf(b.spice), name = L.RARITIES[r];
-    return h('div', { class: 'face front ' + name }, [
-      h('div', { class: 'c-top' }, [h('h3', { class: b.org.length > 24 ? 'long' : null, text: b.org }), gems(r)]),
-      h('div', { class: 'c-art' }, [h('span', { class: 'rays' }), emblem(b)]),
-      h('div', { class: 'c-type' }, [h('span', { text: name }), h('span', { text: 'Severity ' + b.spice + '/5' })]),
-      h('div', { class: 'c-body' }, [
-        b.records === null ? null : h('p', { class: 'c-records' }, [h('b', { text: L.formatRecords(b.records) }), ' records']),
-        h('p', { class: 'c-data', text: b.data }),
-        h('p', { class: 'c-via', text: 'via ' + b.via }),
-      ]),
-      h('div', { class: 'c-foot' }, [
-        h('span', { text: 'DEC ' + day + ' \u00b7 ' + (i + 1) + '/' + n }),
-        b.source ? h('a', { href: b.source, target: '_blank', rel: 'noopener noreferrer', text: 'source' }) : null,
+    var r = L.rarityOf(b.spice), name = L.RARITIES[r], kind = KINDS[kindOf(b)], a = artFor(b);
+    return h('div', { class: 'face front ' + name + (r ? ' full' : '') + (a ? ' has-art art-' + a.fit : '') }, [
+      h('div', { class: 'c-inner' }, [
+        h('div', { class: 'c-top' }, [
+          h('span', { class: 'c-seal', 'aria-hidden': 'true' }, [emblem(b)]),
+          h('div', { class: 'c-name' }, [h('small', { text: kind[0] + ' leak' }), h('h3', { class: b.org.length > 34 ? 'longer' : b.org.length > 20 ? 'long' : null, text: b.org })]),
+          h('div', { class: 'c-power' }, [h('b', { text: b.records === null ? '???' : L.formatRecords(b.records) }), h('small', { text: 'records' })]),
+        ]),
+        h('div', { class: 'c-art' }, [
+          // borderless cards take their background from the picture itself
+          r && a ? h('span', { class: 'backdrop', 'aria-hidden': 'true', style: 'background-image:url("../art/' + a.file + '")' }) : null,
+          h('span', { class: 'rays', 'aria-hidden': 'true' }),
+          r >= 2 ? burst(b) : null,
+          picture(b),
+          h('span', { class: 'c-vert', 'aria-hidden': 'true', text: 'DATA LEAK' }),
+          h('span', { class: 'c-rank', 'aria-hidden': 'true', text: SHOUT[r] }),
+          a ? h('a', { class: 'c-credit', href: a.page, target: '_blank', rel: 'noopener noreferrer', text: a.credit + ' \u00b7 ' + a.license }) : null,
+        ]),
+        h('div', { class: 'c-type' }, [h('span', { class: 'c-stars', role: 'img', 'aria-label': 'Severity ' + b.spice + ' of 5' }, ['\u2605\u2605\u2605\u2605\u2605'.slice(0, b.spice), h('i', { text: '\u2605\u2605\u2605\u2605\u2605'.slice(b.spice) })]), h('span', { text: name })]),
+        h('div', { class: 'c-body' }, [
+          h('p', { class: 'c-move' }, [h('span', { class: 'c-cost', 'aria-hidden': 'true' }, [emblem(b)]), h('b', { text: b.via })]),
+          h('p', { class: 'c-data', text: b.data }),
+          b.data.length <= 80 ? h('p', { class: 'c-flavor', text: kind[1] }) : null,
+        ]),
+        h('div', { class: 'c-foot' }, [
+          h('span', { text: 'SET ' + day + ' \u00b7 ' + pad(i + 1) + '/' + pad(n) }),
+          h('span', { class: 'c-code', text: ['C', 'U', 'R', 'M'][r] }),
+          b.source ? h('a', { href: b.source, target: '_blank', rel: 'noopener noreferrer', text: 'source' }) : h('span'),
+        ]),
       ]),
       h('span', { class: 'holo', 'aria-hidden': 'true' }),
+      h('span', { class: 'glare', 'aria-hidden': 'true' }),
     ]);
   }
   function cardBack() {
-    return h('div', { class: 'face back', 'aria-hidden': 'true' }, [h('span', { class: 'b-ring' }, ['BREACH', h('br'), 'BOOSTER'])]);
+    return h('div', { class: 'face back', 'aria-hidden': 'true' }, [h('span', { class: 'b-ring' }, [h('b', { text: 'BB' }), 'BREACH BOOSTER'])]);
   }
 
   /* ---------- views ---------- */
@@ -232,6 +282,7 @@
     var keys = list.map(function (b) { return L.cardKey(b.org); });
     function reveal() {
       recordPack(day, keys);
+      if (!opening) messyRip = null;
       cards = list; idx = 0; flipped = {};
       show('reveal');
     }
@@ -243,30 +294,34 @@
     var others = before ? button('Ogle my ' + plural(owned(day).length, 'card'), function () { show('spread'); }, 'quiet') : null;
     stage.replaceChildren(
       h('div', { class: 'pack-wrap' }, [canvas]),
-      h('p', { class: 'hint', text: 'Swipe the top like it owes you money. Drag to spin.' }),
+      h('p', { class: 'hint', text: 'Swipe along the dotted line, or slash it any way you like.' }),
       h('div', { class: 'row' }, [rip, others]));
     stop();
     pack = window.Pack3D && window.Pack3D.create(canvas, {
-      skin: before, title: 'DEC ' + day, cards: list.length, bonus: before > 0, asof: when,
+      skin: before, title: 'DEC ' + day, day: day, cards: list.length, bonus: before > 0, asof: when,
     }, {
-      grab: function () { Party.unlock(); Party.tinkle(); },
-      tap: function () { Party.unlock(); Party.tinkle(); },
-      tear: function (p, x, y) {
+      grab: function () { Party.unlock(); },
+      tap: function () { Party.unlock(); Party.toot(); },
+      tear: function (cover, x, y, messy) {
         var now = performance.now();
         if (now - lastBit < 34) return;
         lastBit = now;
-        Party.rip(0.4 + p * 0.6);
-        emit(x, y, 7, { colors: TIERS[2], shapes: ['spark', 'star', 'foil', 'dot'], speed: 340, life: 0.9, size: 9, angle: -Math.PI / 2, spread: 1.3 });
+        Party.rip(cover);
+        emit(x, y, messy ? 11 : 7, { colors: TIERS[messy ? 3 : 2], shapes: messy ? ['foil', 'foil', 'spark', 'star'] : ['spark', 'star', 'foil', 'dot'], speed: messy ? 460 : 340, life: 0.9, size: messy ? 12 : 9 });
       },
-      burst: function (t) {
+      burst: function (ripped) {
         opening = true;
-        recordPack(day, keys); // saved as soon as the strip is off, so a reload cannot re-rip it
+        messyRip = ripped.messy;
+        recordPack(day, keys); // saved as soon as the pack is open, so a reload cannot re-rip it
         rip.disabled = true;
-        Party.unlock(); Party.whoosh(); Party.jingle();
-        flash('rgba(255,226,150,.85)');
+        Party.unlock(); Party.fanfare(ripped.messy);
+        flash(ripped.messy ? 'rgba(255,120,110,.85)' : 'rgba(255,226,150,.85)');
         shake(stage);
-        emit(t.centreX, t.y, 150, { colors: ['#FFE08A', '#FF8A8A', '#9BE0BF', '#FFF4DC', '#9BC8FF'], shapes: ['star', 'star', 'spark', 'foil', 'dot'], speed: 900, life: 1.9, size: 15, wide: t.width / 2 });
-        emit(t.centreX, t.y, 60, { colors: TIERS[2], shapes: ['star', 'spark'], speed: 620, life: 1.6, size: 12, angle: -Math.PI / 2, spread: 0.6, wide: t.width / 3 });
+        if (navigator.vibrate) navigator.vibrate(ripped.messy ? [40, 30, 90] : 50);
+        ripped.points.forEach(function (at) {
+          emit(at.x, at.y, ripped.messy ? 12 : 8, { colors: TIERS[ripped.messy ? 3 : 2], shapes: ['foil', 'foil', 'spark'], speed: ripped.messy ? 640 : 420, life: 1.4, size: ripped.messy ? 17 : 11 });
+        });
+        emit(ripped.centreX, ripped.y, 150, { colors: ['#FFD60A', '#FF3B6B', '#35E0FF', '#FFF9EC', '#B48CFF'], shapes: ['star', 'star', 'spark', 'foil', 'dot'], speed: 900, life: 1.9, size: 15, wide: ripped.width / 2 });
       },
       opened: reveal,
       lost: function () { if (!opening) { stop(); canvas.replaceWith(flatPack(day, list.length)); } },
@@ -280,7 +335,7 @@
   var slots = [], dots = [], caption, prevBtn, nextBtn, deck;
   function showReveal() {
     var day = sel, n = cards.length;
-    title('Dec ' + day, 'Mid first, cursed last. Tap or swipe.');
+    title('Dec ' + day, (messyRip === null ? '' : messyRip ? 'Absolute savage. ' : 'Surgical. ') + 'Mid first, cursed last.');
     slots = cards.map(function (b, i) {
       var r = L.rarityOf(b.spice);
       return h('div', { class: 'slot ' + L.RARITIES[r] }, [
@@ -325,8 +380,8 @@
     var b = cards[i], r = L.rarityOf(b.spice), name = L.RARITIES[r];
     caption.textContent = (i + 1) + '/' + cards.length + ' \u00b7 ' + name.toUpperCase() + ' \u00b7 ' + QUIPS[r];
     caption.className = 'caption ' + name;
-    if (!isNew && !first) return Party.whoosh();
-    Party.whoosh(); Party.reveal(r);
+    if (!isNew && !first) return Party.flip();
+    Party.flip(); Party.reveal(r);
     setTimeout(function () {
       if (mode !== 'reveal' || idx !== i || !deck.isConnected) return;
       var box = deck.getBoundingClientRect(), x = box.left + box.width / 2, y = box.top + box.height / 2;
@@ -378,8 +433,8 @@
       return h('li', {}, [h('button', {
         class: 'mini ' + L.RARITIES[r], type: 'button', style: 'animation-delay:' + i * 60 + 'ms',
         'aria-label': L.RARITIES[r] + ': ' + b.org,
-        onclick: function () { Party.unlock(); cards = list; idx = i; flipped = {}; list.forEach(function (x, j) { flipped[j] = true; }); show('reveal'); },
-      }, [gems(r), h('span', { class: 'mini-art' }, [emblem(b)]), h('b', { text: b.org }), h('small', { text: L.RARITIES[r] })])]);
+        onclick: function () { Party.unlock(); messyRip = null; cards = list; idx = i; flipped = {}; list.forEach(function (x, j) { flipped[j] = true; }); show('reveal'); },
+      }, [gems(r), h('span', { class: 'mini-art' }, [picture(b)]), h('b', { text: b.org }), h('small', { text: L.RARITIES[r] })])]);
     }));
     stage.replaceChildren(grid, h('div', { class: 'row' }, [left ? button('Rip another (' + left + ' new)', function () { show('sealed'); }, 'primary') : null]));
   }
@@ -462,7 +517,7 @@
   if (DATA.sample) document.getElementById('sample-badge').hidden = false;
   var soundBtn = document.getElementById('sound');
   function drawSound() {
-    soundBtn.textContent = Party.isMuted() ? 'Noise off' : 'Noise on';
+    soundBtn.textContent = Party.isMuted() ? 'Horns off' : 'Horns on';
     soundBtn.setAttribute('aria-pressed', Party.isMuted() ? 'false' : 'true');
   }
   soundBtn.addEventListener('click', function () { Party.setMuted(!Party.isMuted()); drawSound(); });

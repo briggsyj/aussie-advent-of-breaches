@@ -8,7 +8,7 @@ import { mkdirSync, rmSync, readFileSync, writeFileSync, copyFileSync } from 'no
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { loadSite, loadDays, loadStamps, logic } from './lib/data.mjs';
+import { loadSite, loadDays, loadStamps, loadArt, logic } from './lib/data.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -31,7 +31,7 @@ if (!sample) {
 
 const data = {
   edition: site.edition, year: site.year, timezone: site.timezone, title: site.title,
-  builtAt: now.toISOString(), sample, days, updated: loadStamps(dataDir),
+  builtAt: now.toISOString(), sample, days, updated: loadStamps(dataDir), art: loadArt(root),
 };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 const code = ['app.js', 'party.js', 'logic.js', 'styles.css', 'packs/packs.js', 'packs/pack3d.js', 'packs/packs.css'].map((f) => readFileSync(join(root, 'src', f), 'utf8')).join('');
@@ -49,6 +49,8 @@ page('index.html', 'index.html');
 mkdirSync(join(out, 'packs'), { recursive: true });
 for (const f of ['packs.js', 'pack3d.js', 'packs.css']) copyFileSync(join(root, 'src', 'packs', f), join(out, 'packs', f));
 page(join('packs', 'index.html'), join('packs', 'index.html'));
+mkdirSync(join(out, 'art'), { recursive: true });
+for (const a of Object.values(data.art)) copyFileSync(join(root, 'data', 'art', a.file), join(out, 'art', a.file));
 // The packs page re-reads this to notice new breaches without a reload.
 writeFileSync(join(out, 'data.json'), JSON.stringify(data) + '\n');
 writeFileSync(join(out, '.nojekyll'), '');

@@ -74,3 +74,20 @@ export function loadStamps(dir) {
   }
   return stamps;
 }
+
+/** data/card-art.json: one picture identifying each organisation, with its source and credit. */
+export function loadArt(root) {
+  const manifest = join(root, 'data', 'card-art.json');
+  if (!existsSync(manifest)) return {};
+  const art = {};
+  for (const [key, a] of Object.entries(JSON.parse(readFileSync(manifest, 'utf8')))) {
+    const bad = (why) => { throw new Error(`data/card-art.json "${key}": ${why}`); };
+    if (!/^[a-z0-9-]+\.(jpg|png)$/.test(a.file || '')) bad('"file" must be a simple .jpg or .png name');
+    if (!existsSync(join(root, 'data', 'art', a.file))) bad(`data/art/${a.file} is missing`);
+    if (!['cover', 'contain', 'icon'].includes(a.fit)) bad('"fit" must be cover, contain or icon');
+    if (!isStr(a.credit, 80) || !isStr(a.license, 40)) bad('needs "credit" and "license"');
+    if (!/^https:\/\//.test(a.page || '')) bad('"page" must be the https page the image came from');
+    art[key] = { file: a.file, fit: a.fit, credit: a.credit, license: a.license, page: a.page };
+  }
+  return art;
+}

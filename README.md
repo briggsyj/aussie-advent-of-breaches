@@ -14,7 +14,9 @@ A data breach advent calendar for December 2026. Twenty-four doors, one per day,
 
 ## Booster packs (`/packs/`)
 
-The same day files as a trading card opener ("Get hacks, rip packs"). Each breach is a card; severity 1-2 is common, 3 uncommon, 4 rare, 5 mythic. Swipe across the top of the 3D pack to rip it, then flip through from least to most rare. Breaches added after you have ripped a day turn up as another pack, including on a page left open (it re-reads `data.json`). Which cards you have pulled is kept in `localStorage` under `aussie-advent-packs:<edition>`, separately from the calendar.
+The same day files as a trading card opener ("Get hacks, rip packs"). Each breach is a card; severity 1-2 is common, 3 uncommon, 4 rare, 5 mythic. Swipe along the dotted line for a clean rip, or slash across the 3D pack any way you like for a messy one, then flip through from least to most rare. Breaches added after you have ripped a day turn up as another pack, including on a page left open (it re-reads `data.json`). Which cards you have pulled is kept in `localStorage` under `aussie-advent-packs:<edition>`, separately from the calendar.
+
+Card pictures are listed in `data/card-art.json` (files in `data/art/`), one per organisation, each with its source and credit: freely licensed photos and logos from Wikimedia Commons, otherwise the organisation's own site icon to identify it. No people. An organisation without an entry gets a drawn emblem; delete an entry to remove a picture.
 
 ## Day files
 

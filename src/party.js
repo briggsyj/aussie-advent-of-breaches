@@ -74,43 +74,76 @@
     for (var j = 0; j < 8; j++) shake(t0 + 16 * beat + j * 0.07, 0.8 - j * 0.08); // closing flourish
   }
 
-  // Foil tearing: a short scratch of band-passed noise.
-  function rip(level) {
+  /* ---------- brass, for the booster packs ---------- */
+  // Bugle-call notes (the harmonic series).
+  var G3 = 196, C4 = 261.63, E4 = 329.63, G4 = 392, Bb4 = 466.16, C5 = 523.25, E5 = 659.25, G5 = 783.99, C6 = 1046.5;
+
+  // Two detuned saws through a filter that blares open on the attack, plus late vibrato.
+  function horn(freq, at, len, level) {
+    var lp = ac.createBiquadFilter(), g = ac.createGain(), lfo = ac.createOscillator(), depth = ac.createGain();
+    lp.type = 'lowpass'; lp.Q.value = 1.4;
+    lp.frequency.setValueAtTime(freq * 1.2, at);
+    lp.frequency.exponentialRampToValueAtTime(freq * 6.5, at + 0.045);
+    lp.frequency.exponentialRampToValueAtTime(freq * 3.2, at + 0.16);
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(level, at + 0.028);
+    g.gain.exponentialRampToValueAtTime(level * 0.7, at + Math.max(0.05, len * 0.75));
+    g.gain.exponentialRampToValueAtTime(0.0001, at + len + 0.07);
+    lfo.frequency.value = 5.6;
+    depth.gain.setValueAtTime(0, at);
+    depth.gain.linearRampToValueAtTime(14, at + 0.3); // cents
+    lfo.connect(depth);
+    [-7, 7].forEach(function (cents) {
+      var o = ac.createOscillator();
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(freq * 0.97, at); // a little scoop into the note
+      o.frequency.exponentialRampToValueAtTime(freq, at + 0.04);
+      o.detune.value = cents;
+      depth.connect(o.detune);
+      o.connect(lp);
+      o.start(at); o.stop(at + len + 0.1);
+    });
+    lp.connect(g); g.connect(out);
+    lfo.start(at); lfo.stop(at + len + 0.1);
+  }
+  // notes: [frequency, start beat, beats]
+  function play(notes, beat, level, delay) {
     if (muted || !ac) return;
-    var at = ac.currentTime + 0.005;
-    for (var i = 0; i < 2; i++) {
-      var src = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain();
-      src.buffer = noise;
-      src.playbackRate.value = 0.8 + Math.random() * 0.9;
-      bp.type = 'bandpass'; bp.frequency.value = 1500 + Math.random() * 4200; bp.Q.value = 1.2;
-      g.gain.value = level * 1.6;
-      src.connect(bp); bp.connect(g); g.connect(out);
-      src.start(at + i * 0.022);
-    }
+    var t0 = ac.currentTime + 0.01 + (delay || 0);
+    notes.forEach(function (n) { horn(n[0], t0 + n[1] * beat, n[2] * beat * 0.92, level); });
   }
 
-  // A card sliding and turning over.
-  function whoosh() {
-    if (muted || !ac) return;
-    var at = ac.currentTime + 0.005, src = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain();
-    src.buffer = noise; src.loop = true;
-    bp.type = 'bandpass'; bp.Q.value = 0.9;
-    bp.frequency.setValueAtTime(500, at);
-    bp.frequency.exponentialRampToValueAtTime(3200, at + 0.2);
-    g.gain.setValueAtTime(0.0001, at);
-    g.gain.exponentialRampToValueAtTime(0.9, at + 0.08);
-    g.gain.exponentialRampToValueAtTime(0.0001, at + 0.24);
-    src.connect(bp); bp.connect(g); g.connect(out);
-    src.start(at); src.stop(at + 0.26);
+  function toot() { play([[G4, 0, 1]], 0.11, 0.3); }
+
+  // Climbs the bugle as the foil gives way.
+  var lastStep = -1;
+  function rip(progress) {
+    var step = Math.min(5, Math.floor(progress * 6));
+    if (step === lastStep) return;
+    lastStep = step;
+    play([[[G3, C4, E4, G4, C5, E5][step], 0, 1]], 0.1, 0.28);
   }
+
+  // "Charge!" for a clean rip; a rowdy blast first for a messy one.
+  function fanfare(messy) {
+    lastStep = -1;
+    var charge = [[G4, 0, 1], [C5, 1, 1], [E5, 2, 1], [G5, 3, 2], [E5, 5, 1], [G5, 6, 5], [C5, 6, 5], [E4, 6, 5]];
+    if (messy) play([[C4, 0, 3], [E4, 0, 3], [G4, 0, 3], [Bb4, 0, 3]], 0.09, 0.2);
+    play(charge, 0.115, 0.27, messy ? 0.3 : 0);
+  }
+
+  // A card turning over.
+  function flip() { play([[C5, 0, 1], [G5, 1, 1]], 0.05, 0.16); }
 
   // The rarer the card, the longer the fanfare.
   function reveal(tier) {
-    if (muted || !ac) return;
-    var t0 = ac.currentTime + 0.18;
-    var notes = [[659.25], [659.25, 987.77], [523.25, 659.25, 783.99, 1046.5], [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568]][tier] || [659.25];
-    notes.forEach(function (f, i) { chime(f, t0 + i * 0.085, 0.4 + tier * 0.25); });
-    for (var j = 0; j < [0, 1, 4, 10][tier]; j++) shake(t0 + notes.length * 0.085 + j * 0.075, 0.8 - j * 0.05);
+    var calls = [
+      [[C5, 0, 1]],
+      [[G4, 0, 1], [C5, 1, 2]],
+      [[C5, 0, 1], [E5, 1, 1], [G5, 2, 1], [C6, 3, 5], [E5, 3, 5]],
+      [[G4, 0, 0.6], [G4, 0.7, 0.6], [G4, 1.4, 0.6], [C5, 2, 3], [G4, 5, 1], [C5, 6, 1], [E5, 7, 1], [C6, 8, 8], [G5, 8, 8], [E5, 8, 8], [C4, 8, 8]],
+    ];
+    play(calls[tier] || calls[0], 0.11, tier === 3 ? 0.22 : 0.27, 0.16);
   }
 
   function isMuted() { return muted; }
@@ -231,5 +264,5 @@
     raf = requestAnimationFrame(frame);
   }
 
-  window.AdventParty = { rip: rip, whoosh: whoosh, reveal: reveal, unlock: unlock, tinkle: tinkle, jingle: jingle, particles: particles, stop: stop, isMuted: isMuted, setMuted: setMuted };
+  window.AdventParty = { toot: toot, rip: rip, fanfare: fanfare, flip: flip, reveal: reveal, unlock: unlock, tinkle: tinkle, jingle: jingle, particles: particles, stop: stop, isMuted: isMuted, setMuted: setMuted };
 })();

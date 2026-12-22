@@ -1,0 +1,541 @@
+{
+ "4cytepathology": {
+  "file": "4cyte-pathology.png",
+  "fit": "icon",
+  "credit": "4Cyte Pathology site icon",
+  "license": "trademark",
+  "page": "https://www.4cyte.com.au/"
+ },
+ "4wdsupacentre": {
+  "file": "4wd-supacentre.png",
+  "fit": "icon",
+  "credit": "4WD Supacentre site icon",
+  "license": "trademark",
+  "page": "https://www.4wdsupacentre.com.au/"
+ },
+ "alburywodongahealth": {
+  "file": "albury-wodonga-health.png",
+  "fit": "icon",
+  "credit": "Albury Wodonga Health site icon",
+  "license": "trademark",
+  "page": "https://www.awh.org.au/"
+ },
+ "allianceairlines": {
+  "file": "alliance-airlines.png",
+  "fit": "icon",
+  "credit": "Alliance Airlines site icon",
+  "license": "trademark",
+  "page": "https://www.allianceairlines.com.au/"
+ },
+ "alphah": {
+  "file": "alpha-h.png",
+  "fit": "icon",
+  "credit": "Alpha-H site icon",
+  "license": "trademark",
+  "page": "https://www.alpha-h.com/"
+ },
+ "ampbank": {
+  "file": "amp-bank.png",
+  "fit": "contain",
+  "credit": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:AMP_Logo.svg"
+ },
+ "arnoldthomasbecker": {
+  "file": "arnold-thomas-becker.png",
+  "fit": "icon",
+  "credit": "Arnold Thomas & Becker site icon",
+  "license": "trademark",
+  "page": "https://www.arnoldthomasbecker.com.au/"
+ },
+ "ascolour": {
+  "file": "as-colour.png",
+  "fit": "icon",
+  "credit": "AS Colour site icon",
+  "license": "trademark",
+  "page": "https://www.ascolour.com.au/"
+ },
+ "attorneygeneralsdepartment": {
+  "file": "attorney-general-s-department.jpg",
+  "fit": "cover",
+  "credit": "Bidgee",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Attorney-General%27s_Department.jpg"
+ },
+ "austinhealth": {
+  "file": "austin-health.jpg",
+  "fit": "cover",
+  "credit": "User:Teneche",
+  "license": "CC BY 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Austin_%26_Mercy_Hospital.JPG"
+ },
+ "australiancharitiescommission": {
+  "file": "australian-charities-commission.png",
+  "fit": "icon",
+  "credit": "Australian Charities Commission site icon",
+  "license": "trademark",
+  "page": "https://www.acnc.gov.au/"
+ },
+ "australianfinancegroup": {
+  "file": "australian-finance-group.png",
+  "fit": "icon",
+  "credit": "Australian Finance Group site icon",
+  "license": "trademark",
+  "page": "https://www.afgonline.com.au/"
+ },
+ "australianunions": {
+  "file": "australian-unions.png",
+  "fit": "icon",
+  "credit": "Australian unions site icon",
+  "license": "trademark",
+  "page": "https://www.australianunions.org.au/"
+ },
+ "australiapost": {
+  "file": "australia-post.png",
+  "fit": "contain",
+  "credit": "Australian Postal Corporation",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Australia_Post_logo.svg"
+ },
+ "bendigohealth": {
+  "file": "bendigo-health.jpg",
+  "fit": "cover",
+  "credit": "An aggressive and ambiguous amphibian's absurd and adapta...",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bendigo_hospital_sky_bridge.jpg"
+ },
+ "bonds": {
+  "file": "bonds.png",
+  "fit": "icon",
+  "credit": "Bonds site icon",
+  "license": "trademark",
+  "page": "https://www.bonds.com.au/"
+ },
+ "bookingcom": {
+  "file": "booking-com.png",
+  "fit": "contain",
+  "credit": "Booking.com B.V.",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Booking.com_Logo.svg"
+ },
+ "boostjuice": {
+  "file": "boost-juice.jpg",
+  "fit": "cover",
+  "credit": "Bahnfrend",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Boost_Juice_Perth_Train_Station,_2026_(01).jpg"
+ },
+ "bunnings": {
+  "file": "bunnings.png",
+  "fit": "icon",
+  "credit": "Bunnings site icon",
+  "license": "trademark",
+  "page": "https://www.bunnings.com.au/"
+ },
+ "cabrinihealth": {
+  "file": "cabrini-health.png",
+  "fit": "icon",
+  "credit": "Cabrini Health site icon",
+  "license": "trademark",
+  "page": "https://www.cabrini.com.au/"
+ },
+ "correctiveservicesnsw": {
+  "file": "corrective-services-nsw.png",
+  "fit": "icon",
+  "credit": "Corrective Services NSW site icon",
+  "license": "trademark",
+  "page": "https://www.correctiveservices.dcj.nsw.gov.au/"
+ },
+ "crownresorts": {
+  "file": "crown-resorts.png",
+  "fit": "icon",
+  "credit": "Crown Resorts site icon",
+  "license": "trademark",
+  "page": "https://www.crownresorts.com.au/"
+ },
+ "davidjones": {
+  "file": "david-jones.png",
+  "fit": "contain",
+  "credit": "David Jones Limited",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:David_Jones_Limited_Logo.svg"
+ },
+ "decjuba": {
+  "file": "decjuba.png",
+  "fit": "icon",
+  "credit": "Decjuba site icon",
+  "license": "trademark",
+  "page": "https://www.decjuba.com.au/"
+ },
+ "dickerdata": {
+  "file": "dicker-data.png",
+  "fit": "icon",
+  "credit": "Dicker Data site icon",
+  "license": "trademark",
+  "page": "https://www.dickerdata.com.au/"
+ },
+ "doordash": {
+  "file": "doordash.png",
+  "fit": "contain",
+  "credit": "DoorDash",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:DoorDash_Logo.svg"
+ },
+ "estiahealth": {
+  "file": "estia-health.png",
+  "fit": "icon",
+  "credit": "Estia Health site icon",
+  "license": "trademark",
+  "page": "https://www.estiahealth.com.au/"
+ },
+ "forhealth": {
+  "file": "forhealth.png",
+  "fit": "icon",
+  "credit": "ForHealth site icon",
+  "license": "trademark",
+  "page": "https://www.forhealth.com.au/"
+ },
+ "golfaustralia": {
+  "file": "golf-australia.png",
+  "fit": "icon",
+  "credit": "Golf Australia site icon",
+  "license": "trademark",
+  "page": "https://www.golf.org.au/"
+ },
+ "guessaustralia": {
+  "file": "guess-australia.png",
+  "fit": "contain",
+  "credit": "Eromans12",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Guess_logo.svg"
+ },
+ "hearingaustralia": {
+  "file": "hearing-australia.png",
+  "fit": "icon",
+  "credit": "Hearing Australia site icon",
+  "license": "trademark",
+  "page": "https://www.hearing.com.au/"
+ },
+ "hellomolly": {
+  "file": "hello-molly.png",
+  "fit": "icon",
+  "credit": "Hello Molly site icon",
+  "license": "trademark",
+  "page": "https://www.hellomolly.com/"
+ },
+ "henne": {
+  "file": "henne.png",
+  "fit": "icon",
+  "credit": "Henne site icon",
+  "license": "trademark",
+  "page": "https://www.henne.com.au/"
+ },
+ "hostelworld": {
+  "file": "hostelworld.png",
+  "fit": "icon",
+  "credit": "Hostelworld site icon",
+  "license": "trademark",
+  "page": "https://www.hostelworld.com/"
+ },
+ "ikeaaustralia": {
+  "file": "ikea-australia.png",
+  "fit": "contain",
+  "credit": "IKEA International Group",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Ikea_logo.svg"
+ },
+ "industrie": {
+  "file": "industrie.png",
+  "fit": "icon",
+  "credit": "Industrie site icon",
+  "license": "trademark",
+  "page": "https://www.industrie.com.au/"
+ },
+ "isentia": {
+  "file": "isentia.png",
+  "fit": "icon",
+  "credit": "Isentia site icon",
+  "license": "trademark",
+  "page": "https://www.isentia.com/"
+ },
+ "jamescookuniversity": {
+  "file": "james-cook-university.jpg",
+  "fit": "cover",
+  "credit": "Nielg",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:JCU_Entrance.jpg"
+ },
+ "jbhifi": {
+  "file": "jb-hi-fi.png",
+  "fit": "icon",
+  "credit": "JB Hi-Fi site icon",
+  "license": "trademark",
+  "page": "https://www.jbhifi.com.au/"
+ },
+ "jumbointeractive": {
+  "file": "jumbo-interactive.png",
+  "fit": "icon",
+  "credit": "Jumbo Interactive site icon",
+  "license": "trademark",
+  "page": "https://www.jumbointeractive.com/"
+ },
+ "kikkik": {
+  "file": "kikki-k.png",
+  "fit": "icon",
+  "credit": "Kikki.K site icon",
+  "license": "trademark",
+  "page": "https://www.kikki-k.com/"
+ },
+ "klevogroup": {
+  "file": "klevo-group.png",
+  "fit": "icon",
+  "credit": "Klevo Group site icon",
+  "license": "trademark",
+  "page": "https://www.klevo.com.au/"
+ },
+ "kmart": {
+  "file": "kmart.png",
+  "fit": "contain",
+  "credit": "The original uploader was Kalel2007 at English Wikipedia.",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Kmart_Australia_logo.svg"
+ },
+ "kmdbrands": {
+  "file": "kmd-brands.png",
+  "fit": "contain",
+  "credit": "Sdmartincr",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:KMD_Brands_Masterbrand_Logo_Black_(RGB)_HR_(1).png"
+ },
+ "legalaidnsw": {
+  "file": "legal-aid-nsw.png",
+  "fit": "icon",
+  "credit": "Legal Aid NSW site icon",
+  "license": "trademark",
+  "page": "https://www.legalaid.nsw.gov.au/"
+ },
+ "lskd": {
+  "file": "lskd.png",
+  "fit": "icon",
+  "credit": "LSKD site icon",
+  "license": "trademark",
+  "page": "https://www.lskd.co/"
+ },
+ "marineandsafetytasmania": {
+  "file": "marine-and-safety-tasmania.png",
+  "fit": "icon",
+  "credit": "Marine and Safety Tasmania site icon",
+  "license": "trademark",
+  "page": "https://www.mast.tas.gov.au/"
+ },
+ "maytronics": {
+  "file": "maytronics.png",
+  "fit": "icon",
+  "credit": "Maytronics site icon",
+  "license": "trademark",
+  "page": "https://www.maytronics.com/"
+ },
+ "megaport": {
+  "file": "megaport.png",
+  "fit": "icon",
+  "credit": "Megaport site icon",
+  "license": "trademark",
+  "page": "https://www.megaport.com/"
+ },
+ "mindaustralia": {
+  "file": "mind-australia.png",
+  "fit": "icon",
+  "credit": "Mind Australia site icon",
+  "license": "trademark",
+  "page": "https://www.mindaustralia.org.au/"
+ },
+ "mocka": {
+  "file": "mocka.png",
+  "fit": "icon",
+  "credit": "Mocka site icon",
+  "license": "trademark",
+  "page": "https://www.mocka.com.au/"
+ },
+ "monashivf": {
+  "file": "monash-ivf.png",
+  "fit": "icon",
+  "credit": "Monash IVF site icon",
+  "license": "trademark",
+  "page": "https://www.monashivf.com/"
+ },
+ "murdochuniversity": {
+  "file": "murdoch-university.jpg",
+  "fit": "cover",
+  "credit": "Michal Lewi",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chancellery_Building.jpg"
+ },
+ "nestlé": {
+  "file": "nestle.png",
+  "fit": "contain",
+  "credit": "Société des Produits Nestlé S.A.",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nestl%C3%A9_textlogo.svg"
+ },
+ "nib": {
+  "file": "nib.png",
+  "fit": "icon",
+  "credit": "nib site icon",
+  "license": "trademark",
+  "page": "https://www.nib.com.au/"
+ },
+ "officeworks": {
+  "file": "officeworks.png",
+  "fit": "icon",
+  "credit": "Officeworks site icon",
+  "license": "trademark",
+  "page": "https://www.officeworks.com.au/"
+ },
+ "originenergyportal": {
+  "file": "origin-energy-portal.png",
+  "fit": "icon",
+  "credit": "Origin Energy portal site icon",
+  "license": "trademark",
+  "page": "https://www.originenergy.com.au/"
+ },
+ "pablorustys": {
+  "file": "pablo-rusty-s.png",
+  "fit": "icon",
+  "credit": "Pablo & Rusty's site icon",
+  "license": "trademark",
+  "page": "https://www.pabloandrustys.com.au/"
+ },
+ "petsure": {
+  "file": "petsure.png",
+  "fit": "icon",
+  "credit": "PetSure site icon",
+  "license": "trademark",
+  "page": "https://www.petsure.com.au/"
+ },
+ "quiksilver": {
+  "file": "quiksilver.png",
+  "fit": "contain",
+  "credit": "Boardriders, Inc.",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Quiksilver_wordmark_2015.svg"
+ },
+ "regionalaustraliabank": {
+  "file": "regional-australia-bank.png",
+  "fit": "icon",
+  "credit": "Regional Australia Bank site icon",
+  "license": "trademark",
+  "page": "https://www.regionalaustraliabank.com.au/"
+ },
+ "regishealthcare": {
+  "file": "regis-healthcare.png",
+  "fit": "icon",
+  "credit": "Regis Healthcare site icon",
+  "license": "trademark",
+  "page": "https://www.regis.com.au/"
+ },
+ "rolex": {
+  "file": "rolex.png",
+  "fit": "contain",
+  "credit": "Hans Wilsdorf",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Logo_da_Rolex.png"
+ },
+ "scanlantheodore": {
+  "file": "scanlan-theodore.png",
+  "fit": "icon",
+  "credit": "Scanlan Theodore site icon",
+  "license": "trademark",
+  "page": "https://www.scanlantheodore.com/"
+ },
+ "sealifemelbourneaquarium": {
+  "file": "sea-life-melbourne-aquarium.jpg",
+  "fit": "cover",
+  "credit": "Shkuru Afshar",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sea_Life_Melbourne_Aquarium-Southbank_view.jpg"
+ },
+ "strandbags": {
+  "file": "strandbags.png",
+  "fit": "icon",
+  "credit": "Strandbags site icon",
+  "license": "trademark",
+  "page": "https://www.strandbags.com.au/"
+ },
+ "stvincentshospitalmelbourne": {
+  "file": "st-vincent-s-hospital-melbourne.jpg",
+  "fit": "cover",
+  "credit": "Folfox",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:St_Vincent%27s_Hospital,_Melbourne.jpg"
+ },
+ "tafensw": {
+  "file": "tafe-nsw.png",
+  "fit": "icon",
+  "credit": "TAFE NSW site icon",
+  "license": "trademark",
+  "page": "https://www.tafensw.edu.au/"
+ },
+ "tfehotels": {
+  "file": "tfe-hotels.png",
+  "fit": "icon",
+  "credit": "TFE Hotels site icon",
+  "license": "trademark",
+  "page": "https://www.tfehotels.com/"
+ },
+ "theordinary": {
+  "file": "the-ordinary.png",
+  "fit": "icon",
+  "credit": "The Ordinary site icon",
+  "license": "trademark",
+  "page": "https://www.theordinary.com/"
+ },
+ "universalstore": {
+  "file": "universal-store.png",
+  "fit": "icon",
+  "credit": "Universal Store site icon",
+  "license": "trademark",
+  "page": "https://www.universalstore.com/"
+ },
+ "villageroadshowthemeparks": {
+  "file": "village-roadshow-theme-parks.png",
+  "fit": "icon",
+  "credit": "Village Roadshow Theme Parks site icon",
+  "license": "trademark",
+  "page": "https://www.themeparks.com.au/"
+ },
+ "virginaustralia": {
+  "file": "virgin-australia.jpg",
+  "fit": "cover",
+  "credit": "Bidgee",
+  "license": "CC BY-SA 3.0 au",
+  "page": "https://commons.wikimedia.org/wiki/File:Virgin_Australia_(VH-8IA)_Boeing_737_MAX_8_departing_Sydney_Airport_-_cropped.jpg"
+ },
+ "volcom": {
+  "file": "volcom.png",
+  "fit": "contain",
+  "credit": "FireDragonValo",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Volcom_Circle_Stone.svg"
+ },
+ "woolworths": {
+  "file": "woolworths.png",
+  "fit": "icon",
+  "credit": "Woolworths site icon",
+  "license": "trademark",
+  "page": "https://www.woolworths.com.au/"
+ },
+ "yazio": {
+  "file": "yazio.png",
+  "fit": "icon",
+  "credit": "Yazio site icon",
+  "license": "trademark",
+  "page": "https://www.yazio.com/"
+ },
+ "yotpo": {
+  "file": "yotpo.png",
+  "fit": "icon",
+  "credit": "Yotpo site icon",
+  "license": "trademark",
+  "page": "https://www.yotpo.com/"
+ }
+}

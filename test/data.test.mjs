@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { validateDay } from '../scripts/lib/data.mjs';
+import { validateDay, loadArt, loadDays, loadSite, logic } from '../scripts/lib/data.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const site = { year: 2026 };
@@ -77,4 +77,11 @@ test('build refuses to ship a day that has not happened yet in Sydney', () => {
 test('build accepts the day that is just ending (23:00 Sydney)', () => {
   const d = dataDirWith({ date: '2026-12-10', breaches: [] });
   assert.doesNotThrow(() => build(d, '2026-12-10T12:00:00Z'));
+});
+
+test('every card picture is credited, on disk and used by some breach', () => {
+  const art = loadArt(root);
+  const keys = new Set(Object.values(loadDays(join(root, 'data', 'breaches'), loadSite(root))).flat()
+    .map((b) => logic.cardKey(b.org.replace(/\(.*?\)/g, ''))));
+  for (const key of Object.keys(art)) assert.ok(keys.has(key), `${key} matches no breach`);
 });
