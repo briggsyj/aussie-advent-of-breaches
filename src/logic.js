@@ -5,7 +5,28 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var LAST_DOOR = 24;
+  /* Days are numbered from 1 December of the starting year and keep counting: 24 is Christmas Eve,
+     32 is New Year's Day. Saved progress and data are keyed by this number. */
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function dayNumber(y, m, d, year) { return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(year, 11, 1)) / 864e5) + 1; }
+  function dayDate(n, year) {
+    var t = new Date(Date.UTC(year, 11, n));
+    return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
+  }
+  function isoDay(n, year) { return new Date(Date.UTC(year, 11, n)).toISOString().slice(0, 10); }
+  /** "Dec 5", or "Dec 5 2026" once that is no longer this year. */
+  function dayLabel(n, year, today) {
+    var p = dayDate(n, year), now = today > 0 ? dayDate(today, year).y : p.y;
+    return MONTHS[p.m - 1].slice(0, 3) + ' ' + p.d + (p.y === now ? '' : ' ' + p.y);
+  }
+  /** Months since the starting December: 0 is that December, 1 the January after. */
+  function monthOf(n, year) { var p = dayDate(Math.max(1, n), year); return (p.y - year) * 12 + p.m - 12; }
+  /** The days of one of those months. */
+  function monthInfo(month, year) {
+    var y = year + Math.floor((month + 11) / 12), m = (month + 11) % 12 + 1;
+    var first = dayNumber(y, m, 1, year);
+    return { y: y, m: m, name: MONTHS[m - 1], first: first, count: dayNumber(y, m + 1, 1, year) - first };
+  }
 
   /** Calendar date (y, m, d) of an instant in an IANA time zone. */
   function zonedDate(now, tz) {
@@ -15,39 +36,32 @@
     return { y: +o.year, m: +o.month, d: +o.day };
   }
 
-  /** Which December day it is: 0 before December `year`, 25 after the 24th (and after the year). */
+  /** Today's day number, or 0 before 1 December `year`. */
   function todayDoor(now, tz, year) {
     var p = zonedDate(now, tz);
-    if (p.y < year || (p.y === year && p.m < 12)) return 0;
-    if (p.y === year && p.m === 12) return Math.min(p.d, LAST_DOOR + 1);
-    return LAST_DOOR + 1;
+    return Math.max(0, dayNumber(p.y, p.m, p.d, year));
   }
 
   /**
-   * State of every door.
+   * State of every door in one month.
    *  future   - its date has not arrived. Never openable.
    *  missing  - a past day with no report filed. Never openable.
    *  open     - a past day with a report: shown open.
    *  featured - today's door, the one you peel, even before anything has been filed for it.
-   *             After the 24th it is the last day with a report.
    * A door is never openable before its date.
    */
-  function computeDoors(today, published) {
-    var pub = {};
-    var latest = today >= 1 && today <= LAST_DOOR ? today : 0;
-    published.forEach(function (d) {
-      pub[d] = true;
-      if (today > LAST_DOOR && d <= LAST_DOOR && d > latest) latest = d;
-    });
-    var doors = [];
-    for (var d = 1; d <= LAST_DOOR; d++) {
+  function computeDoors(today, published, month, year) {
+    var pub = {}, info = monthInfo(month, year), doors = [];
+    published.forEach(function (d) { pub[d] = true; });
+    var latest = today >= 1 ? today : 0;
+    for (var d = info.first; d < info.first + info.count; d++) {
       var state;
       if (d > today) state = 'future';
       else if (d === latest) state = 'featured';
       else state = pub[d] ? 'open' : 'missing';
       doors.push({ day: d, state: state });
     }
-    return { today: today, latest: latest, doors: doors };
+    return { today: today, latest: latest, month: month, doors: doors };
   }
 
   function formatRecords(n) {
@@ -105,5 +119,5 @@
     return [first, second].filter(Boolean).map(function (x) { return Math.round(x.sum / x.weight) % 360; });
   }
 
-  return { brandHues: brandHues, RARITIES: RARITIES, rarityOf: rarityOf, cardKey: cardKey, sortCards: sortCards, unpulled: unpulled, LAST_DOOR: LAST_DOOR, zonedDate: zonedDate, todayDoor: todayDoor, computeDoors: computeDoors, formatRecords: formatRecords };
+  return { brandHues: brandHues, RARITIES: RARITIES, rarityOf: rarityOf, cardKey: cardKey, sortCards: sortCards, unpulled: unpulled, dayNumber: dayNumber, dayDate: dayDate, isoDay: isoDay, dayLabel: dayLabel, monthOf: monthOf, monthInfo: monthInfo, zonedDate: zonedDate, todayDoor: todayDoor, computeDoors: computeDoors, formatRecords: formatRecords };
 });

@@ -22,8 +22,9 @@ export function validateDay(entry, file, site) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(entry.date || '');
   if (!m) throw new Error(`${where} "date" must be YYYY-MM-DD`);
   const [y, mo, d] = [+m[1], +m[2], +m[3]];
-  if (y !== site.year || mo !== 12 || d < 1 || d > logic.LAST_DOOR) {
-    throw new Error(`${where} date ${entry.date} is not 1-24 December ${site.year}`);
+  const day = logic.dayNumber(y, mo, d, site.year);
+  if (day < 1 || logic.isoDay(day, site.year) !== entry.date) {
+    throw new Error(`${where} date ${entry.date} is not a real date from 1 December ${site.year}`);
   }
   if (entry.updated !== undefined && !(typeof entry.updated === 'string' && !Number.isNaN(Date.parse(entry.updated)))) {
     throw new Error(`${where} "updated" must be an ISO date-time`);
@@ -48,7 +49,7 @@ export function validateDay(entry, file, site) {
       if (!u || u.protocol !== 'https:' || b.source.length > 300) throw new Error(`${at}.source must be an https URL (max 300)`);
     }
   });
-  return d;
+  return day;
 }
 
 /** Reads every YYYY-MM-DD.json in dir. Returns { [day]: breaches[] }. */
@@ -66,12 +67,13 @@ export function loadDays(dir, site) {
 }
 
 /** { [day]: ISO time that day's list last changed }, for day files that record it. */
-export function loadStamps(dir) {
+export function loadStamps(dir, { year }) {
   const stamps = {};
   if (!existsSync(dir)) return stamps;
   for (const f of readdirSync(dir).filter((n) => /^\d{4}-\d{2}-\d{2}\.json$/.test(n))) {
     const { updated } = JSON.parse(readFileSync(join(dir, f), 'utf8'));
-    if (updated) stamps[+f.slice(8, 10)] = updated;
+    const [y, m, d] = f.slice(0, 10).split('-').map(Number);
+    if (updated) stamps[logic.dayNumber(y, m, d, year)] = updated;
   }
   return stamps;
 }

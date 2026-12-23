@@ -2,11 +2,11 @@
 
 **Live site: https://briggsyj.github.io/aussie-advent-of-breaches/**
 
-A data breach advent calendar for December 2026. Twenty-four doors, one per day, each hiding the breaches in the news that day. It is a plain static site (no framework, no runtime dependencies) that is rebuilt and deployed to GitHub Pages on every update.
+A data breach calendar that started as a December 2026 advent calendar and keeps going. A new door every day, each hiding the breaches in the news that day. It is a plain static site (no framework, no runtime dependencies) that is rebuilt and deployed to GitHub Pages on every update.
 
 ## How it behaves
 
-- **Past days** show as open cells. Click one to print that day's "receipt".
+- **Past days** show as open cells. Click one to print that day's "receipt". The calendar shows one month at a time; arrows page back to earlier months.
 - **Today** is a big corrugated-paper door. Grab any corner and peel it, or click or press Enter. It tears open like a page turning, with jingle bells, snow, baubles and mistletoe (there is a mute button, and reduced-motion settings skip the particles).
 - **Doors never open early.** A door is openable only from its date (Sydney time). Future days' data is never shipped to the browser, so there is nothing to peek at, and the app refuses to open anything else even if `localStorage` is edited.
 - **Progress is remembered** in the browser's `localStorage` under `aussie-advent:<edition>`. Bump `edition` in `data/site.json` to start everyone fresh; older editions' saved progress is cleaned up on next visit.
@@ -14,13 +14,13 @@ A data breach advent calendar for December 2026. Twenty-four doors, one per day,
 
 ## Booster packs (`/packs/`)
 
-The same day files as a trading card opener ("Big hacks, rip packs"). Each breach is a card; severity 1-2 is common, 3 uncommon, 4 rare, 5 mythic. There is no button: swipe along the dotted line for a clean rip, or slash across the 3D pack any way you like for a messy one (keyboard: Enter), then flip through from least to most rare. Breaches added after you have ripped a day turn up as another pack, including on a page left open (it re-reads `data.json`). Which cards you have pulled is kept in `localStorage` under `aussie-advent-packs:<edition>`, separately from the calendar. Flick a card to go forward or back; drag slowly to spin it any way, back included. Rare and mythic have rainbow foil with a parallax window, and mythic foil is mixed with the colours in the company's picture. Touch screens get lighter effects. The day picker underneath is a December calendar of little packs.
+The same day files as a trading card opener ("Big hacks, rip packs"). Each breach is a card; severity 1-2 is common, 3 uncommon, 4 rare, 5 mythic. There is no button: swipe along the dotted line for a clean rip, or slash across the 3D pack any way you like for a messy one (keyboard: Enter), then flip through from least to most rare. Breaches added after you have ripped a day turn up as another pack, including on a page left open (it re-reads `data.json`). Which cards you have pulled is kept in `localStorage` under `aussie-advent-packs:<edition>`, separately from the calendar. Flick a card to go forward or back; drag slowly to spin it any way, back included. Rare and mythic have rainbow foil with a parallax window, and mythic foil is mixed with the colours in the company's picture. Touch screens get lighter effects. The day picker underneath is a monthly calendar of little packs.
 
 Card pictures are listed in `data/card-art.json` (files in `data/art/`), one per organisation, each with its source and credit: freely licensed photos and logos from Wikimedia Commons, otherwise a logo, site icon or brand photo from the organisation's own website, used only to identify it (these belong to their owners and are not freely licensed). No people. An organisation without an entry gets a drawn emblem; delete an entry to remove a picture.
 
 ## Day files
 
-One file per day, `data/breaches/YYYY-MM-DD.json` (1 to 24 December 2026):
+One file per day, `data/breaches/YYYY-MM-DD.json` (1 December 2026 onwards, no end date):
 
 ```json
 {

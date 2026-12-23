@@ -12,7 +12,8 @@
   var isLocal = ['localhost', '127.0.0.1'].indexOf(location.hostname) >= 0;
   var qs = new URLSearchParams(location.search);
 
-  var BASE = [7, 15, 'a', 2, 19, 11, 24, 4, 13, 'b', 21, 1, 9, 17, 6, 23, 'c', 12, 3, 20, 16, 8, 14, 22, 5, 10, 18];
+  // The shuffled order of the doors, by day of the month; letters are decorations.
+  var BASE = [7, 28, 15, 'a', 2, 19, 31, 11, 24, 4, 26, 13, 'b', 21, 1, 30, 9, 17, 6, 25, 23, 'c', 12, 3, 29, 20, 16, 8, 14, 27, 22, 5, 10, 18];
   var DECOR = { a: ['tree', 'Fragile!'], b: ['gift', 'Handle with care'], c: ['star', 'Ho ho hold on'] };
   var ICONS = {
     tree: '<svg width="54" height="64" viewBox="0 0 54 64" aria-hidden="true"><path d="M27 6 12 26h8L8 44h13L10 58h34L33 44h13L34 26h8Z" fill="#2E8B63"/><rect x="23" y="56" width="8" height="8" fill="#8A5A34"/><circle cx="27" cy="6" r="4" fill="#F7D27A"/><circle cx="22" cy="34" r="2.5" fill="#FF6B6B"/><circle cx="33" cy="47" r="2.5" fill="#F7D27A"/></svg>',
@@ -77,16 +78,23 @@
   dropOldEditions();
 
   /* ---------- state ---------- */
-  var ctx, sel = 0;
+  var ctx, sel = 0, view = 0;
+  function dom(day) { return L.dayDate(day, DATA.year).d; }
+  function label(day) { return L.dayLabel(day, DATA.year, ctx.today); }
+  function monthName(day) { return L.monthInfo(L.monthOf(day, DATA.year), DATA.year).name; }
+  function lastMonth() { return L.monthOf(ctx.today, DATA.year); }
   function currentToday() {
     if (isLocal && qs.has('today')) return +qs.get('today');
     return L.todayDoor(new Date(), DATA.timezone, DATA.year);
   }
   function isOpened(d) { return progress.opened.indexOf(d) >= 0; }
   function defaultSel() {
-    if (ctx.latest && isOpened(ctx.latest)) return ctx.latest;
-    for (var i = ctx.doors.length - 1; i >= 0; i--) if (ctx.doors[i].state === 'open') return ctx.doors[i].day;
-    return 0;
+    for (var i = ctx.doors.length - 1; i >= 0; i--) {
+      var d = ctx.doors[i];
+      if (d.state === 'open' || (d.state === 'featured' && isOpened(d.day))) return d.day;
+    }
+    // A month that has nothing to show yet: the last day with a report before it.
+    return published.filter(function (d) { return d < ctx.today; }).sort(function (a, b) { return b - a; })[0] || 0;
   }
 
   /* ---------- toast ---------- */
@@ -236,23 +244,23 @@
   function openCell(day) {
     var list = DATA.days[day] || [];
     var worst = list.reduce(function (m, b) { return Math.max(m, b.spice); }, 0);
-    var dd = (day < 10 ? '0' : '') + day;
-    var label = list.length === 1 ? 'leak' : list.length ? 'leaks' : 'a quiet day';
+    var dd = (dom(day) < 10 ? '0' : '') + dom(day);
+    var what = list.length === 1 ? 'leak' : list.length ? 'leaks' : 'a quiet day';
     return h('button', {
       class: 'cell past' + (sel === day ? ' sel' : ''), type: 'button', 'data-day': day, 'aria-pressed': sel === day ? 'true' : 'false',
-      'aria-label': 'December ' + day + ': ' + list.length + (list.length === 1 ? ' breach' : ' breaches') + '. Show receipt.',
+      'aria-label': monthName(day) + ' ' + dom(day) + ': ' + list.length + (list.length === 1 ? ' breach' : ' breaches') + '. Show receipt.',
       onclick: function () { sel = day; renderGrid(); renderReceipt(); var b = grid.querySelector('[data-day="' + day + '"]'); if (b) b.focus(); },
     }, [
-      h('span', { class: 'dd', text: 'DEC ' + dd }),
-      h('span', null, [h('span', { class: 'count', style: 'display:block', text: String(list.length) }), h('span', { class: 'sub', text: label })]),
+      h('span', { class: 'dd', text: monthName(day).slice(0, 3).toUpperCase() + ' ' + dd }),
+      h('span', null, [h('span', { class: 'count', style: 'display:block', text: String(list.length) }), h('span', { class: 'sub', text: what })]),
       h('span', { class: 'pips', 'aria-hidden': 'true' }, pips(worst, '#FF8A8A', '#2D5C48')),
     ]);
   }
 
   function missingCell(day) {
-    var dd = (day < 10 ? '0' : '') + day;
-    return h('div', { class: 'cell past missing', role: 'img', 'aria-label': 'December ' + day + ': no report filed' }, [
-      h('span', { class: 'dd', text: 'DEC ' + dd }),
+    var dd = (dom(day) < 10 ? '0' : '') + dom(day);
+    return h('div', { class: 'cell past missing', role: 'img', 'aria-label': monthName(day) + ' ' + dom(day) + ': no report filed' }, [
+      h('span', { class: 'dd', text: monthName(day).slice(0, 3).toUpperCase() + ' ' + dd }),
       h('span', { class: 'sub', text: 'No report filed' }),
       h('span'),
     ]);
@@ -260,16 +268,16 @@
 
   var wigTimers = {};
   function lockedCell(day, state) {
-    var msg = 'Not yet! Door ' + day + ' opens ' + day + ' December.';
+    var msg = 'Not yet! Door ' + dom(day) + ' opens ' + dom(day) + ' ' + monthName(day) + '.';
     var el = h('button', {
       class: 'cell sealed ' + (day % 2 ? 'grn' : 'red'), type: 'button', 'aria-disabled': 'true',
-      'aria-label': 'Door ' + day + ', locked. ' + msg,
+      'aria-label': 'Door ' + dom(day) + ', locked. ' + msg,
       onclick: function () {
         toast(msg);
         el.classList.remove('wig'); void el.offsetWidth; el.classList.add('wig');
         clearTimeout(wigTimers[day]); wigTimers[day] = setTimeout(function () { el.classList.remove('wig'); }, 460);
       },
-    }, [h('span', { class: 'dash' }), h('span', { class: 'ribbon' }), h('span', { class: 'n', text: String(day) }), svg(ICONS.lock)]);
+    }, [h('span', { class: 'dash' }), h('span', { class: 'ribbon' }), h('span', { class: 'n', text: String(dom(day)) }), svg(ICONS.lock)]);
     return el;
   }
 
@@ -294,7 +302,7 @@
     var asof = asOf(day);
     var cell = h('div', { class: 'cell big', id: 'featured' });
     var tray = h('div', { class: 'tray', 'aria-hidden': opened ? null : 'true' }, [
-      h('div', { class: 'tray-head' }, [h('span', { class: 'tray-day', text: 'Dec ' + day }), h('span', { class: 'tray-meta', text: (day === ctx.today ? 'TODAY' : 'LATEST') + ' \u00b7 ' + list.length + (list.length === 1 ? ' LEAK' : ' LEAKS') })]),
+      h('div', { class: 'tray-head' }, [h('span', { class: 'tray-day', text: label(day) }), h('span', { class: 'tray-meta', text: 'TODAY \u00b7 ' + list.length + (list.length === 1 ? ' LEAK' : ' LEAKS') })]),
       asof ? h('div', { class: 'tray-asof', text: asof }) : null,
     ].concat(list.map(function (b, i) { return breachCard(b, 120 + i * 110, animate); }),
       list.length ? [] : [h('div', { class: 'card-sub', text: filed ? 'Nothing disclosed that day. A quiet night.' : 'Nothing reported yet today. Check back later.' })]));
@@ -303,7 +311,7 @@
 
     var flat = h('span', { class: 'flat' }, [
       h('span', { class: 'dash' }), h('span', { class: 'ribbon' }),
-      h('span', { class: 'num', text: String(day) }),
+      h('span', { class: 'num', text: String(dom(day)) }),
       h('span', { class: 'tag', text: 'Ready!' }),
       asof ? h('span', { class: 'asof', text: asof }) : null,
       h('span', { class: 'say', text: 'Grab any corner and pull. Or just click.' }),
@@ -312,7 +320,7 @@
     var flap = h('span', { class: 'flap' });
     var wrap = h('span', { class: 'flapwrap' }, [flap]);
     var door = h('button', {
-      class: 'door', type: 'button', 'aria-label': 'Open door ' + day + (day === ctx.today ? ', today' : ', the latest') + (asof ? '. ' + asof : ''),
+      class: 'door', type: 'button', 'aria-label': 'Open door ' + dom(day) + ', today' + (asof ? '. ' + asof : ''),
       onpointerdown: onDown, onpointerenter: onEnter, onpointerleave: onLeave,
       onclick: function (e) { if (e.detail === 0) autoOpen(); }, // keyboard / assistive tech
     }, [flat, wrap]);
@@ -341,16 +349,20 @@
   function renderGrid(opts) {
     opts = opts || {};
     peel = null;
-    var order = ctx.latest ? [ctx.latest].concat(BASE.filter(function (x) { return x !== ctx.latest; })) : BASE.concat(['a2', 'b2', 'c2']);
     var byDay = {};
-    ctx.doors.forEach(function (d) { byDay[d.day] = d; });
+    ctx.doors.forEach(function (d) { byDay[dom(d.day)] = d; });
+    // Today's door goes first and takes four places; decorations fill out the last row of six.
+    var featured = ctx.doors.filter(function (d) { return d.state === 'featured'; })[0];
+    var decor = Math.min(3, (6 - (ctx.doors.length + (featured ? 3 : 0)) % 6) % 6);
+    var order = BASE.filter(function (x) { return typeof x === 'string' ? decor-- > 0 : byDay[x] && byDay[x] !== featured; });
+    if (featured) order.unshift(dom(featured.day));
     var cells = order.map(function (k) {
       if (typeof k === 'string') return decorCell(k);
-      var st = byDay[k].state;
-      if (st === 'featured') return featuredCell(k, opts.animate);
-      if (st === 'open') return openCell(k);
-      if (st === 'missing') return missingCell(k);
-      return lockedCell(k, st);
+      var st = byDay[k].state, day = byDay[k].day;
+      if (st === 'featured') return featuredCell(day, opts.animate);
+      if (st === 'open') return openCell(day);
+      if (st === 'missing') return missingCell(day);
+      return lockedCell(day, st);
     });
     grid.replaceChildren.apply(grid, cells);
     if (opts.animate) {
@@ -365,13 +377,25 @@
     }
   }
 
+  // Paging back through earlier months. Nothing to page until January.
+  var monthbar = document.getElementById('monthbar');
+  function renderMonthbar() {
+    var info = L.monthInfo(view, DATA.year), last = lastMonth();
+    monthbar.hidden = !last;
+    var arrow = function (step, text, say) {
+      return h('button', { type: 'button', text: text, 'aria-label': say, disabled: view + step < 0 || view + step > last,
+        onclick: function () { view += step; init(true); var b = monthbar.querySelector('[aria-label="' + say + '"]'); if (b && !b.disabled) b.focus(); } });
+    };
+    monthbar.replaceChildren(arrow(-1, '\u2039', 'Previous month'), h('h2', { text: info.name + ' ' + info.y }), arrow(1, '\u203a', 'Next month'));
+  }
+
   function renderReceipt() {
     var list = sel ? DATA.days[sel] || [] : [];
     var sealedFeatured = sel && sel === ctx.latest && !isOpened(sel);
-    var date = sel ? new Date(Date.UTC(DATA.year, 11, sel, 12)).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : 'December ' + DATA.year;
+    var date = sel ? new Date(Date.UTC(DATA.year, 11, sel, 12)).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : L.monthInfo(view, DATA.year).name + ' ' + L.monthInfo(view, DATA.year).y;
     var body = [];
     if (!sel) body.push(h('div', { class: 'center muted', text: 'Nothing on the list yet.' }));
-    else if (sealedFeatured) body.push(h('div', { class: 'center muted' }, ['Door ' + sel + ' is still wrapped.', h('br'), 'Peel it open to print the list.']));
+    else if (sealedFeatured) body.push(h('div', { class: 'center muted' }, ['Door ' + dom(sel) + ' is still wrapped.', h('br'), 'Peel it open to print the list.']));
     else {
       var worst = 0, total = 0;
       var lines = list.map(function (b, i) {
@@ -417,15 +441,16 @@
   function renderChip() {
     var chip = document.getElementById('chip');
     if (ctx.today < 1) chip.textContent = 'First door opens 1 December';
-    else if (ctx.today > L.LAST_DOOR && ctx.latest === L.LAST_DOOR) chip.textContent = 'All 24 doors open. Merry everything!';
-    else if (!ctx.latest) chip.textContent = 'First door opens soon';
     else chip.textContent = 'Updated ' + new Date((DATA.updated || {})[ctx.latest] || DATA.builtAt).toLocaleString('en-AU', { timeZone: DATA.timezone, day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
   }
 
-  function render(opts) { renderGrid(opts); renderReceipt(); renderChip(); }
+  function render(opts) { renderMonthbar(); renderGrid(opts); renderReceipt(); renderChip(); }
 
-  function init() {
-    ctx = L.computeDoors(currentToday(), published);
+  // keepMonth: the visitor is paging; otherwise show the month we are in.
+  function init(keepMonth) {
+    var today = currentToday();
+    if (!keepMonth) view = L.monthOf(today, DATA.year);
+    ctx = L.computeDoors(today, published, view, DATA.year);
     sel = defaultSel();
     render();
   }

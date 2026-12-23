@@ -18,12 +18,18 @@ test('accepts a well-formed day, including a quiet day and unknown record counts
   assert.equal(validateDay(unk, '2026-12-05.json', site), 5);
 });
 
+test('days after Christmas and in later years are accepted', () => {
+  assert.equal(validateDay({ date: '2026-12-25', breaches: [] }, '2026-12-25.json', site), 25);
+  assert.equal(validateDay({ date: '2027-01-01', breaches: [] }, '2027-01-01.json', site), 32);
+});
+
 test('rejects bad dates, filenames and fields', () => {
   const bad = (mut, file = '2026-12-05.json') => {
     const e = structuredClone(good); mut(e);
     assert.throws(() => validateDay(e, file, site));
   };
-  bad((e) => { e.date = '2026-12-25'; }, '2026-12-25.json');
+  bad((e) => { e.date = '2026-11-30'; }, '2026-11-30.json');
+  bad((e) => { e.date = '2027-02-30'; }, '2027-02-30.json');
   bad((e) => { e.date = '2025-12-05'; }, '2025-12-05.json');
   bad(() => {}, '2026-12-07.json');
   bad((e) => { e.breaches[0].spice = 6; });

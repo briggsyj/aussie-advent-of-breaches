@@ -23,7 +23,7 @@ try {
   entry = JSON.parse(readFileSync(file, 'utf8'));
   const day = validateDay(entry, `${date}.json`, site);
   const today = logic.todayDoor(new Date(), site.timezone, site.year);
-  if (day > today) throw new Error(`door ${day} is in the future (door ${today} today in ${site.timezone})`);
+  if (day > today) throw new Error(`${date} is in the future in ${site.timezone}`);
   console.log(`ok   format: ${entry.breaches.length} breach(es) for ${date}`);
 } catch (err) { console.error(`FAIL format: ${err.message}`); process.exit(1); }
 

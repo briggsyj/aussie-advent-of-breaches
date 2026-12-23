@@ -30,9 +30,9 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`Bad --date "${date}"`);
 
 const dir = join(root, 'data', 'breaches');
 const out = join(dir, `${date}.json`);
-const [, mo, dd] = date.split('-').map(Number);
-if (+date.slice(0, 4) !== site.year || mo !== 12 || dd < 1 || dd > logic.LAST_DOOR) {
-  console.log(`${date} is outside 1-24 December ${site.year}. Nothing to ingest.`);
+const [y, mo, dd] = date.split('-').map(Number);
+if (logic.dayNumber(y, mo, dd, site.year) < 1) {
+  console.log(`${date} is before 1 December ${site.year}. Nothing to ingest.`);
   process.exit(0);
 }
 if (existsSync(out)) {

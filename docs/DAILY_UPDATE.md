@@ -6,12 +6,12 @@ For the scheduled Claude job. It can run many times a day. Paste this as its pro
 In the repo briggsyj/aussie-advent-of-breaches, on main:
 
 1. git pull --rebase origin main, then npm run status for today's Sydney date.
-   If it is not 1-24 December 2026, stop.
 2. Do at most 3 web searches for data breaches first reported today that hit Australians:
    Australian organisations, plus big overseas services Australians widely use.
 3. Read data/breaches/<today>.json if it exists. For each breach not already listed, run:
    npm run add -- '{"org":"Name","records":null,"data":"What was exposed","via":"How","spice":2,"source":"https://...","flavor":"One witty line"}'
-   It skips organisations already in the calendar. Add --followup only for a real new development.
+   It skips organisations already in the calendar. Add --followup only for a new breach or a real
+   new development at one of them.
    Add --date YYYY-MM-DD if it was first reported on an earlier day.
 4. If nothing was added, stop. Do not commit.
 5. npm run check-day -- <date> and npm test. Delete any item you added whose link fails.

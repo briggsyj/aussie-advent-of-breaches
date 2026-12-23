@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
-<meta name="description" content="Twenty-four little doors, one for each day of December. Behind each, the data breaches in the news that day.">
+<meta name="description" content="A new little door every day. Behind each, the data breaches in the news that day.">
 <meta name="theme-color" content="#0E3527">
 <meta property="og:title" content="__TITLE__">
-<meta property="og:description" content="A data breach advent calendar. A new door each day in December.">
+<meta property="og:description" content="A data breach calendar. A new door every day.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap">
 <link rel="stylesheet" href="styles.css?v=__V__">
@@ -20,7 +20,7 @@
 
     <header class="head">
       <div class="head-text">
-        <div class="eyebrow">24 little doors · December 2026</div>
+        <div class="eyebrow">A new little door every day</div>
         <h1 id="title">__TITLE__</h1>
         <p class="lede">A door a day. Peel a corner, spill the leaks.</p>
       </div>
@@ -32,7 +32,10 @@
     </header>
 
     <div class="main">
-      <div class="grid" id="grid"></div>
+      <div class="cal">
+        <div class="monthbar" id="monthbar" hidden></div>
+        <div class="grid" id="grid"></div>
+      </div>
       <aside class="receipt-wrap" id="receipt" aria-live="polite"></aside>
     </div>
 

@@ -43,7 +43,7 @@
     if (!o || o.v !== 1 || typeof o.days !== 'object' || !o.days) return null;
     var out = { v: 1, days: {} };
     Object.keys(o.days).forEach(function (d) {
-      if (!(+d >= 1 && +d <= L.LAST_DOOR) || !Array.isArray(o.days[d])) return;
+      if (!(Number.isInteger(+d) && +d >= 1) || !Array.isArray(o.days[d])) return;
       out.days[d] = o.days[d].slice(0, 50).filter(Array.isArray).map(function (pack) {
         return pack.filter(function (k) { return typeof k === 'string' && k.length <= 160; }).slice(0, 40);
       });
@@ -78,7 +78,7 @@
   // Days you can have a pack for, newest first. Never a day that has not arrived.
   function days() {
     var t = today(), list = Object.keys(DATA.days).map(Number).filter(function (d) { return d <= t && DATA.days[d].length; });
-    if (t >= 1 && t <= L.LAST_DOOR && list.indexOf(t) < 0) list.push(t);
+    if (t >= 1 && list.indexOf(t) < 0) list.push(t);
     return list.sort(function (a, b) { return b - a; });
   }
   function fresh(day) { return L.unpulled(DATA.days[day] || [], pulled(day)); }
@@ -87,10 +87,12 @@
     return L.sortCards((DATA.days[day] || []).filter(function (b) { return have.indexOf(L.cardKey(b.org)) >= 0; }));
   }
 
+  function label(day) { return L.dayLabel(day, DATA.year, today()); }
+
   var sel = 0, mode = 'home', cards = [], idx = 0, pack = null, flipped = {}, messyRip = null;
   function homeDay() {
     var t = today(), list = days();
-    if (t >= 1 && t <= L.LAST_DOOR) return t;
+    if (t >= 1) return t;
     return list[0] || 0;
   }
 
@@ -338,9 +340,9 @@
     var day = sel, list = fresh(day), before = packsOf(day).length;
     if (!list.length) return show('home');
     var isToday = day === today(), when = asOf(day);
-    title('Dec ' + day + (before ? ' \u00b7 round ' + (before + 1) : isToday ? ' \u00b7 fresh drop' : ' \u00b7 day-old leaks'),
+    title(label(day) + (before ? ' \u00b7 round ' + (before + 1) : isToday ? ' \u00b7 fresh drop' : ' \u00b7 day-old leaks'),
       (before ? 'THEY DID IT AGAIN \u00b7 ' : '') + plural(list.length, before ? 'new card' : 'card') + (when ? ' \u00b7 ' + when : ''));
-    var canvas = h('canvas', { class: 'pack-canvas', role: 'button', tabindex: '0', 'aria-label': 'Sealed booster pack for December ' + day + '. Swipe across it to tear it open, or press Enter.' });
+    var canvas = h('canvas', { class: 'pack-canvas', role: 'button', tabindex: '0', 'aria-label': 'Sealed booster pack for ' + label(day) + '. Swipe across it to tear it open, or press Enter.' });
     var opening = false, lastBit = 0;
     var keys = list.map(function (b) { return L.cardKey(b.org); });
     function reveal() {
@@ -369,7 +371,7 @@
       h('div', { class: 'row' }, [others]));
     stop();
     pack = window.Pack3D && window.Pack3D.create(canvas, {
-      input: wrap, skin: before, title: 'DEC ' + day, day: day, cards: list.length, bonus: before > 0, asof: when,
+      input: wrap, skin: before, title: label(day).toUpperCase(), day: day, cards: list.length, bonus: before > 0, asof: when,
     }, {
       grab: function () { Party.unlock(); swipe.remove(); },
       tap: function () { Party.unlock(); Party.toot(); },
@@ -407,13 +409,13 @@
       onclick: once,
       onpointerdown: function (e) { from = e.clientX; },
       onpointerup: function (e) { if (from !== null && Math.abs(e.clientX - from) > 60) once(); from = null; },
-    }, [h('b', { text: 'BREACH BOOSTER' }), h('span', { text: 'DEC ' + day }), h('span', { text: plural(n, 'card') }), h('span', { text: 'Tap to tear' })]);
+    }, [h('b', { text: 'BREACH BOOSTER' }), h('span', { text: label(day).toUpperCase() }), h('span', { text: plural(n, 'card') }), h('span', { text: 'Tap to tear' })]);
   }
 
   var slots = [], dots = [], caption, prevBtn, nextBtn, deck;
   function showReveal() {
     var day = sel, n = cards.length;
-    title('Dec ' + day, (messyRip === null ? '' : messyRip ? 'Absolute savage. ' : 'Surgical. ') + 'Mid first, cursed last.');
+    title(label(day), (messyRip === null ? '' : messyRip ? 'Absolute savage. ' : 'Surgical. ') + 'Mid first, cursed last.');
     slots = cards.map(function (b, i) {
       var r = L.rarityOf(b.spice);
       return h('div', { class: 'slot ' + L.RARITIES[r] }, [
@@ -446,7 +448,7 @@
     var waiting = days().filter(function (d) { return d !== sel && fresh(d).length; });
     var day = waiting.filter(function (d) { return d < sel; })[0] || waiting[0];
     if (!day) return null;
-    return { text: 'Next pack: Dec ' + day, open: function () { sel = day; show('home'); land(); } };
+    return { text: 'Next pack: ' + label(day), open: function () { sel = day; show('home'); land(); } };
   }
   function layout() {
     slots.forEach(function (s, i) {
@@ -620,7 +622,7 @@
   function showSpread() {
     var day = sel, list = owned(day);
     if (!list.length) return show('home');
-    title('Dec ' + day + ': the damage', plural(list.length, 'card') + ', mid to cursed' + (asOf(day) ? ' \u00b7 ' + asOf(day) : ''));
+    title(label(day) + ': the damage', plural(list.length, 'card') + ', mid to cursed' + (asOf(day) ? ' \u00b7 ' + asOf(day) : ''));
     var grid = h('ul', { class: 'spread' }, list.map(function (b, i) {
       var r = L.rarityOf(b.spice);
       return h('li', {}, [h('button', {
@@ -636,21 +638,34 @@
   function showEmpty() {
     var other = days().filter(function (d) { return d !== sel && fresh(d).length; })[0];
     var t = today();
-    title(sel ? 'Dec ' + sel : 'Breach Boosters',
+    title(sel ? label(sel) : 'Breach Boosters',
       t < 1 ? 'First pack drops 1 December. Hide your passwords.' : sel === t ? 'Nobody\u2019s been popped yet today. Suspicious. Check back.' : 'Nothing to rip here, champ.');
     stage.replaceChildren(
       h('div', { class: 'flat-pack empty' }, [h('b', { text: 'BREACH BOOSTER' }), h('span', { text: 'Hackers on smoko' })]),
-      h('div', { class: 'row' }, [other ? button('Rip Dec ' + other + ' instead', function () { sel = other; show('sealed'); }, 'primary') : null]));
+      h('div', { class: 'row' }, [other ? button('Rip ' + label(other) + ' instead', function () { sel = other; show('sealed'); }, 'primary') : null]));
   }
 
-  // The day picker: December as a real calendar, so every pack sits where you expect its date.
+  // The day picker: one month as a real calendar, so every pack sits where you expect its date.
+  var shelfMonth = 0, shelfFor = null;
   function renderShelf() {
-    var t = today(), lead = (new Date(Date.UTC(DATA.year, 11, 1)).getUTCDay() + 6) % 7; // Monday first
+    var t = today(), last = L.monthOf(t, DATA.year);
+    if (sel !== shelfFor) { shelfFor = sel; shelfMonth = L.monthOf(sel, DATA.year); } // follow the pack in hand
+    var info = L.monthInfo(shelfMonth, DATA.year);
+    var lead = (new Date(Date.UTC(info.y, info.m - 1, 1)).getUTCDay() + 6) % 7; // Monday first
     var cells = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(function (w) { return h('span', { class: 'wd', 'aria-hidden': 'true', text: w }); });
     for (var i = 0; i < lead; i++) cells.push(h('span'));
-    for (var d = 1; d <= L.LAST_DOOR; d++) cells.push(dayCell(d, t));
+    for (var d = info.first; d < info.first + info.count; d++) cells.push(dayCell(d, t));
+    var arrow = function (step, text, say) {
+      if (!last) return null; // nothing to page until January
+      return button(text, function () {
+        shelfMonth += step; renderShelf(); renderChip();
+        var b = shelf.querySelector('[aria-label="' + say + '"]');
+        if (b && !b.disabled) b.focus({ preventScroll: true });
+      }, 'turn', { 'aria-label': say, disabled: shelfMonth + step < 0 || shelfMonth + step > last });
+    };
     shelf.replaceChildren(
-      h('h2', { text: 'Pick a pack \u00b7 December' }),
+      h('h2', { text: 'Pick a pack' }),
+      h('div', { class: 'month-bar' }, [arrow(-1, '\u2039', 'Previous month'), h('h3', { text: info.name + ' ' + info.y }), arrow(1, '\u203a', 'Next month')]),
       h('p', { class: 'chip', id: 'chip' }),
       h('div', { class: 'month' }, cells),
       h('p', { class: 'key' }, [['ready', 'to rip'], ['done', 'opened'], ['quiet', 'no leaks'], ['locked', 'not yet']]
@@ -663,10 +678,10 @@
     var says = { locked: 'not open yet', ready: plural(n, have ? 'new card' : 'card') + ' to rip', done: 'opened, ' + plural(have, 'card'), quiet: 'no leaks' }[state];
     return h('button', {
       class: 'day ' + state + (d === sel ? ' sel' : '') + (d === t ? ' today' : ''), type: 'button',
-      disabled: state === 'locked' || (state === 'quiet' && d !== t), title: 'Dec ' + d + ': ' + says,
-      'aria-label': 'December ' + d + (d === t ? ', today' : '') + ': ' + says, 'aria-pressed': d === sel ? 'true' : 'false',
+      disabled: state === 'locked' || (state === 'quiet' && d !== t), title: label(d) + ': ' + says,
+      'aria-label': label(d) + (d === t ? ', today' : '') + ': ' + says, 'aria-pressed': d === sel ? 'true' : 'false',
       onclick: function () { Party.unlock(); sel = d; show('home'); land(); },
-    }, [h('span', { class: 'pk', 'aria-hidden': 'true' }, [h('i')]), h('b', { text: String(d) }), h('span', { class: 'mark', text: mark }), d === t ? h('em', { text: 'today' }) : null]);
+    }, [h('span', { class: 'pk', 'aria-hidden': 'true' }, [h('i')]), h('b', { text: String(L.dayDate(d, DATA.year).d) }), h('span', { class: 'mark', text: mark }), d === t ? h('em', { text: 'today' }) : null]);
   }
   function renderBanner() {
     var t = today(), n = DATA.days[t] ? fresh(t).length : 0;
@@ -681,8 +696,7 @@
   function renderChip() {
     var chip = document.getElementById('chip'), t = today();
     var n = (DATA.days[t] || []).length;
-    chip.textContent = t < 1 ? 'Opens 1 December' : t > L.LAST_DOOR ? 'That\u2019s a wrap for ' + DATA.year
-      : asOf(t) || 'Today: ' + (n ? plural(n, 'leak') : 'all quiet');
+    chip.textContent = t < 1 ? 'Opens 1 December' : asOf(t) || 'Today: ' + (n ? plural(n, 'leak') : 'all quiet');
     document.getElementById('nosave').hidden = saving;
   }
 

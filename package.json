@@ -2,7 +2,7 @@
   "name": "aussie-advent-of-breaches",
   "version": "1.0.0",
   "private": true,
-  "description": "A data breach advent calendar for December 2026. Static site, rebuilt daily.",
+  "description": "A daily data breach calendar, started as an advent calendar in December 2026. Static site.",
   "engines": {
     "node": ">=20"
   },

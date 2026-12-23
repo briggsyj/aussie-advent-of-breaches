@@ -1,10 +1,10 @@
 // Small pure helpers shared by status.mjs, check-day.mjs and the tests.
 
-/** Doors from 1 to min(today, 24) that have no data file. `have` is an array/Set of day numbers. */
+/** Days from 1 to today that have no data file. `have` is an array/Set of day numbers. */
 export function missingDays(today, have) {
   const got = new Set(have);
   const out = [];
-  for (let d = 1; d <= Math.min(today, 24); d++) if (!got.has(d)) out.push(d);
+  for (let d = 1; d <= today; d++) if (!got.has(d)) out.push(d);
   return out;
 }
 
@@ -20,7 +20,8 @@ export function ranges(days) {
   return out.join(', ');
 }
 
-export const isoDay = (day, year) => `${year}-12-${String(day).padStart(2, '0')}`;
+/** The date of a day number: day 1 is 1 December `year`, and the count runs on into later years. */
+export const isoDay = (day, year) => new Date(Date.UTC(year, 11, day)).toISOString().slice(0, 10);
 
 /**
  * Judges the HTTP status from fetching a cited source.

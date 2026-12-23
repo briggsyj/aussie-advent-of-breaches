@@ -31,7 +31,7 @@ if (!sample) {
 
 const data = {
   edition: site.edition, year: site.year, timezone: site.timezone, title: site.title,
-  builtAt: now.toISOString(), sample, days, updated: loadStamps(dataDir), art: loadArt(root),
+  builtAt: now.toISOString(), sample, days, updated: loadStamps(dataDir, site), art: loadArt(root),
 };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 const code = ['app.js', 'party.js', 'logic.js', 'styles.css', 'packs/packs.js', 'packs/pack3d.js', 'packs/packs.css'].map((f) => readFileSync(join(root, 'src', f), 'utf8')).join('');

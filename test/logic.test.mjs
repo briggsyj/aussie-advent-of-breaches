@@ -12,22 +12,34 @@ test('todayDoor uses Sydney time, not UTC', () => {
   assert.equal(L.todayDoor(new Date('2026-12-21T12:30:00Z'), TZ, 2026), 21);
 });
 
-test('todayDoor is 0 before December and 25 after the 24th / after the year', () => {
+test('days keep counting after Christmas and into the next year', () => {
   assert.equal(L.todayDoor(new Date('2026-11-30T12:00:00Z'), TZ, 2026), 0);
-  assert.equal(L.todayDoor(new Date('2026-12-28T12:00:00Z'), TZ, 2026), 25);
-  assert.equal(L.todayDoor(new Date('2027-02-01T12:00:00Z'), TZ, 2026), 25);
   assert.equal(L.todayDoor(new Date('2025-12-10T12:00:00Z'), TZ, 2026), 0);
+  assert.equal(L.todayDoor(new Date('2026-12-28T12:00:00Z'), TZ, 2026), 28);
+  assert.equal(L.todayDoor(new Date('2026-12-31T13:30:00Z'), TZ, 2026), 32);
+  assert.equal(L.isoDay(32, 2026), '2027-01-01');
+  assert.equal(L.dayNumber(2027, 3, 1, 2026), 91);
+  assert.equal(L.dayLabel(32, 2026, 32), 'Jan 1');
+  assert.equal(L.dayLabel(5, 2026, 32), 'Dec 5 2026');
+});
+
+test('months are numbered from the first December', () => {
+  assert.deepEqual([1, 31, 32, 62, 63, 397].map((n) => L.monthOf(n, 2026)), [0, 0, 1, 1, 2, 13]);
+  assert.equal(L.monthOf(0, 2026), 0);
+  assert.deepEqual(L.monthInfo(0, 2026), { y: 2026, m: 12, name: 'December', first: 1, count: 31 });
+  assert.deepEqual(L.monthInfo(2, 2026), { y: 2027, m: 2, name: 'February', first: 63, count: 28 });
+  assert.equal(L.monthInfo(13, 2026).y, 2028);
 });
 
 test('future doors are never openable, even if their data somehow exists', () => {
-  const c = L.computeDoors(10, [1, 2, 3, 12, 20]);
-  for (let d = 11; d <= 24; d++) assert.equal(stateOf(c, d), 'future');
+  const c = L.computeDoors(10, [1, 2, 3, 12, 20], 0, 2026);
+  for (let d = 11; d <= 31; d++) assert.equal(stateOf(c, d), 'future');
   assert.equal(c.latest, 10);
   assert.equal(stateOf(c, 10), 'featured');
 });
 
 test("only today's door is featured; earlier ones are open or missing", () => {
-  const c = L.computeDoors(5, [1, 2, 5]);
+  const c = L.computeDoors(5, [1, 2, 5], 0, 2026);
   assert.equal(stateOf(c, 5), 'featured');
   assert.equal(stateOf(c, 2), 'open');
   assert.equal(stateOf(c, 1), 'open');
@@ -37,16 +49,18 @@ test("only today's door is featured; earlier ones are open or missing", () => {
 });
 
 test("today's door can be peeled before anything is filed for it", () => {
-  const c = L.computeDoors(6, [1, 2, 3, 4, 5]);
+  const c = L.computeDoors(6, [1, 2, 3, 4, 5], 0, 2026);
   assert.equal(stateOf(c, 6), 'featured');
   assert.equal(stateOf(c, 5), 'open');
   assert.equal(stateOf(c, 7), 'future');
 });
 
-test('before December nothing is openable; after the 24th the last filed day is featured', () => {
-  assert.ok(L.computeDoors(0, [1]).doors.every((d) => d.state === 'future'));
-  assert.equal(L.computeDoors(25, [1, 23]).latest, 23);
-  assert.equal(L.computeDoors(25, []).latest, 0);
+test('before December nothing is openable; a past month has no featured door', () => {
+  assert.ok(L.computeDoors(0, [1], 0, 2026).doors.every((d) => d.state === 'future'));
+  const past = L.computeDoors(32, [1, 23], 0, 2026);
+  assert.equal(past.doors.length, 31);
+  assert.ok(past.doors.every((d) => d.state === 'open' || d.state === 'missing'));
+  assert.equal(stateOf(L.computeDoors(32, [1], 1, 2026), 32), 'featured');
 });
 
 test('formatRecords', () => {

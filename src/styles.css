@@ -39,7 +39,13 @@ h1{margin:0;font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(40p
 
 /* layout */
 .main{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
-.grid{flex:999 1 600px;min-width:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-flow:dense;gap:14px}
+.cal{flex:999 1 600px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.monthbar{display:flex;align-items:center;justify-content:center;gap:12px}
+.monthbar[hidden]{display:none}
+.monthbar h2{margin:0;min-width:11em;text-align:center;font-family:'Fredoka',sans-serif;font-weight:700;font-size:22px;color:var(--gold)}
+.monthbar button{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);background:none;color:var(--cream);font-size:24px;line-height:1;cursor:pointer}
+.monthbar button:disabled{opacity:.3;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-flow:dense;gap:14px}
 @media(max-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .cell{position:relative;aspect-ratio:1/1;border-radius:14px;padding:0;border:0;text-align:left;color:var(--cream)}

@@ -18,7 +18,7 @@ const date = `${now.y}-${String(now.m).padStart(2, '0')}-${String(now.d).padStar
 if (process.argv.includes('--json')) {
   console.log(JSON.stringify({ date, today, have, missing, missingDates: missing.map((d) => isoDay(d, site.year)) }));
 } else {
-  console.log(`Now in ${site.timezone}: ${date} (door ${today > 24 ? 'past the 24th' : today || 'not started'})`);
+  console.log(`Now in ${site.timezone}: ${date} (day ${today || 'not started'})`);
   console.log(`Have:    ${have.length ? ranges(have) : 'none'}`);
   console.log(`Missing: ${missing.length ? ranges(missing) + '  ->  ' + missing.map((d) => isoDay(d, site.year)).join(' ') : 'none'}`);
 }

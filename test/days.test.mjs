@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { missingDays, ranges, classifyStatus, isoDay } from '../scripts/lib/days.mjs';
 
-test('missingDays lists doors up to today (capped at 24) without a file', () => {
+test('missingDays lists days up to today without a file', () => {
   assert.deepEqual(missingDays(5, [1, 2, 4]), [3, 5]);
   assert.deepEqual(missingDays(0, []), []);
-  assert.deepEqual(missingDays(30, Array.from({ length: 23 }, (_, i) => i + 1)), [24]);
+  assert.deepEqual(missingDays(26, Array.from({ length: 23 }, (_, i) => i + 1)), [24, 25, 26]);
 });
 
 test('ranges compresses runs', () => {
@@ -24,4 +24,7 @@ test('classifyStatus: only 404/410 are "dead"; bot-blocking is not treated as a 
   assert.equal(classifyStatus(503), 'error');
 });
 
-test('isoDay pads', () => assert.equal(isoDay(5, 2026), '2026-12-05'));
+test('isoDay pads, and runs on into the next year', () => {
+  assert.equal(isoDay(5, 2026), '2026-12-05');
+  assert.equal(isoDay(32, 2026), '2027-01-01');
+});
