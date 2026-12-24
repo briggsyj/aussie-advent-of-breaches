@@ -1,0 +1,24 @@
+{
+ "date": "2026-12-23",
+ "updated": "2026-12-24T01:18:45.267Z",
+ "breaches": [
+  {
+   "org": "Petbarn",
+   "records": null,
+   "data": "Names, contacts, addresses, birth dates, order history, partial card details",
+   "via": "customer database accessed",
+   "spice": 4,
+   "source": "https://petnews.com.au/petbarn-customer-data-exposed-in-cyber-breach/",
+   "flavor": "Someone fetched more than the dog food."
+  },
+  {
+   "org": "The Smith Family",
+   "records": null,
+   "data": "Details entered on some donation pages may have been accessed (unconfirmed)",
+   "via": "incident at fundraising platform Funraisin",
+   "spice": 3,
+   "source": "https://www.thesmithfamily.com.au/donor-support",
+   "flavor": "Donated recently? Check your statement for charges you don't know."
+  }
+ ]
+}

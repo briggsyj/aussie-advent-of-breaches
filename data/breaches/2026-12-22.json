@@ -1,6 +1,6 @@
 {
  "date": "2026-12-22",
- "updated": "2026-12-22T12:10:18.338Z",
+ "updated": "2026-12-24T01:19:09.637Z",
  "breaches": [
   {
    "org": "Golf Australia (findings)",
@@ -46,6 +46,33 @@
    "spice": 1,
    "source": "https://www.1news.co.nz/2026/12/22/australia-says-criminal-groups-not-state-actors-behind-cyber-attacks/",
    "flavor": "Safety first. Server second."
+  },
+  {
+   "org": "Queensland Health",
+   "records": 28965,
+   "data": "Names, birth dates, addresses, phones, emails and licence details",
+   "via": "licensing platform accessed without authorisation",
+   "spice": 4,
+   "source": "https://www.brisbanetimes.com.au/national/queensland/queensland-health-confirms-data-hack-personal-information-breached-20261222-p61obv.html",
+   "flavor": "Hold a licence? Watch for calls that already know your details."
+  },
+  {
+   "org": "State Trustees Victoria",
+   "records": null,
+   "data": "Some client information; limited bank details in a very small number of cases",
+   "via": "not disclosed",
+   "spice": 4,
+   "source": "https://www.theguardian.com/australia-news/2026/dec/23/several-government-bodies-shut-down-online-services-over-christmas-break-amid-australias-cyber-attack-crisis",
+   "flavor": "Check statements, and help anyone you care for check theirs."
+  },
+  {
+   "org": "nib",
+   "records": 60000,
+   "data": "Names, birth dates, customer numbers and contacts; claims or bank details for a few GU Health members",
+   "via": "document storage system and a supplier system",
+   "spice": 4,
+   "source": "https://whtc.com/2026/12/22/australian-insurer-nib-probes-unauthorised-access-to-member-data/",
+   "flavor": "Insured with nib? Be wary of surprise emails that know your birthday."
   }
  ]
 }
