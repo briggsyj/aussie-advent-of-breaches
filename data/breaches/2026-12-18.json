@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "updated": "2026-12-24T16:02:42.772Z",
+ "updated": "2026-12-24T23:02:40.964Z",
  "breaches": [
   {
    "org": "AMP Bank",
@@ -172,6 +172,15 @@
    "spice": 4,
    "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
    "flavor": "Loan customers: ignore callers quoting your Medicare or bank details."
+  },
+  {
+   "org": "P.E Nation",
+   "records": null,
+   "data": "Shopper names, email addresses, phone numbers and purchase details (per Yotpo breach)",
+   "via": "Third-party breach at Yotpo, a reviews and loyalty platform used by the store",
+   "spice": 2,
+   "source": "https://smartcompany.com.au/information-technology/yotpo-breach-exposes-customer-data-for-rip-curl-purebaby-antler-and-more/",
+   "flavor": "Yotpo fallout reached P.E Nation shoppers: watch for phishing messages."
   }
  ]
 }
