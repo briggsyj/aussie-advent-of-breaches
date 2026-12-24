@@ -1,6 +1,6 @@
 {
  "date": "2026-12-17",
- "updated": "2026-12-24T09:02:42.399Z",
+ "updated": "2026-12-24T16:02:43.263Z",
  "breaches": [
   {
    "org": "Booking.com",
@@ -109,6 +109,15 @@
    "spice": 1,
    "source": "https://www.cyberdaily.au/security/14603-exclusive-stem-union-professionals-australia-informs-members-of-data-breach",
    "flavor": "Files downloaded, member details still being checked. Watch for phishing."
+  },
+  {
+   "org": "San Churro (el Social)",
+   "records": null,
+   "data": "Basic contact and profile details; unauthorised access to some member data",
+   "via": "Unauthorised person accessed member data, per email to el Social members",
+   "spice": 2,
+   "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
+   "flavor": "Churro fans: be cautious with unexpected login or rewards emails."
   }
  ]
 }

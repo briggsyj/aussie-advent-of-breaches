@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "updated": "2026-12-24T05:02:41.915Z",
+ "updated": "2026-12-24T16:02:42.772Z",
  "breaches": [
   {
    "org": "AMP Bank",
@@ -163,6 +163,15 @@
    "spice": 2,
    "source": "https://www.smartcompany.com.au/information-technology/yotpo-breach-exposes-customer-data-for-rip-curl-purebaby-antler-and-more/",
    "flavor": "Phishing emails quoting your recent order are the thing to watch for."
+  },
+  {
+   "org": "Nimble",
+   "records": null,
+   "data": "Names, contact details, ID documents (passport, licence, photo ID), Medicare and bank account numbers, salary, loan details",
+   "via": "Breach notice posted on Nimble website; cause not stated",
+   "spice": 4,
+   "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
+   "flavor": "Loan customers: ignore callers quoting your Medicare or bank details."
   }
  ]
 }

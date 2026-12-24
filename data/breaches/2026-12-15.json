@@ -1,5 +1,6 @@
 {
  "date": "2026-12-15",
+ "updated": "2026-12-24T16:02:43.024Z",
  "breaches": [
   {
    "org": "Corrective Services NSW",
@@ -54,6 +55,24 @@
    "spice": 2,
    "source": "https://theaussiecorporate.com/blogs/pickandscrollnews/alpha-h-data-breach-yotpo-customer-names-emails-phone-numbers",
    "flavor": "Reviews: one star, would not leak again."
+  },
+  {
+   "org": "Miele Australia",
+   "records": null,
+   "data": "Customer emails, order amounts and state",
+   "via": "Bazaarvoice review platform breach",
+   "spice": 2,
+   "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
+   "flavor": "Appliance buyers: double-check any order emails before you click."
+  },
+  {
+   "org": "Bondi Sands",
+   "records": null,
+   "data": "Names, emails, order numbers and order values",
+   "via": "Bazaarvoice review platform breach",
+   "spice": 2,
+   "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
+   "flavor": "Tan lovers: check delivery and refund emails with a sceptical eye."
   }
  ]
 }
