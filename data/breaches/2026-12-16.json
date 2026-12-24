@@ -1,5 +1,6 @@
 {
  "date": "2026-12-16",
+ "updated": "2026-12-24T07:02:20.081Z",
  "breaches": [
   {
    "org": "Hostelworld",
@@ -90,6 +91,15 @@
    "spice": 2,
    "source": "https://www.quadlockcase.com.au/blogs/news/data-breach",
    "flavor": "Locked your phone down. The review list, not so much."
+  },
+  {
+   "org": "MEAA",
+   "records": null,
+   "data": "Some member details (unconfirmed which); MEAA says membership database and payment systems not affected",
+   "via": "Third-party technology provider hit through a Microsoft vulnerability",
+   "spice": 2,
+   "source": "https://www.cyberdaily.au/security/14601-exclusive-meaa-confirms-cyber-incident-impacting-technology-provider-some-member-details-impacted",
+   "flavor": "Union members: be wary of unexpected emails or texts, and skip odd links."
   }
  ]
 }
