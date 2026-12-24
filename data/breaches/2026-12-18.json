@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "updated": "2026-12-24T03:02:39.906Z",
+ "updated": "2026-12-24T05:02:41.915Z",
  "breaches": [
   {
    "org": "AMP Bank",
@@ -109,6 +109,60 @@
    "spice": 2,
    "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
    "flavor": "Unexpected emails about your order? Check the sender before clicking."
+  },
+  {
+   "org": "Pushys",
+   "records": null,
+   "data": "Historic customer data reportedly exposed via Yotpo, though Pushys says it had stopped using Yotpo",
+   "via": "Yotpo third-party breach",
+   "spice": 2,
+   "source": "https://www.smartcompany.com.au/information-technology/yotpo-breach-exposes-customer-data-for-rip-curl-purebaby-antler-and-more/",
+   "flavor": "Left the vendor, yet the old data still walked out the door."
+  },
+  {
+   "org": "Purebaby",
+   "records": null,
+   "data": "Named among retailers whose customer data may have been exposed in the Yotpo breach",
+   "via": "Yotpo third-party breach",
+   "spice": 2,
+   "source": "https://www.smartcompany.com.au/information-technology/yotpo-breach-exposes-customer-data-for-rip-curl-purebaby-antler-and-more/",
+   "flavor": "Phishing emails quoting your recent order are the thing to watch for."
+  },
+  {
+   "org": "Antler",
+   "records": null,
+   "data": "Named among retailers whose customer data may have been exposed in the Yotpo breach",
+   "via": "Yotpo third-party breach",
+   "spice": 2,
+   "source": "https://www.smartcompany.com.au/information-technology/yotpo-breach-exposes-customer-data-for-rip-curl-purebaby-antler-and-more/",
+   "flavor": "Phishing emails quoting your recent order are the thing to watch for."
+  },
+  {
+   "org": "Sportscraft",
+   "records": null,
+   "data": "Named among retailers whose customer data may have been exposed in the Yotpo breach",
+   "via": "Yotpo third-party breach",
+   "spice": 2,
+   "source": "https://www.smartcompany.com.au/information-technology/yotpo-breach-exposes-customer-data-for-rip-curl-purebaby-antler-and-more/",
+   "flavor": "Phishing emails quoting your recent order are the thing to watch for."
+  },
+  {
+   "org": "Kidstuff",
+   "records": null,
+   "data": "Named among retailers whose customer data may have been exposed in the Yotpo breach",
+   "via": "Yotpo third-party breach",
+   "spice": 2,
+   "source": "https://www.smartcompany.com.au/information-technology/yotpo-breach-exposes-customer-data-for-rip-curl-purebaby-antler-and-more/",
+   "flavor": "Phishing emails quoting your recent order are the thing to watch for."
+  },
+  {
+   "org": "JAG",
+   "records": null,
+   "data": "Named among retailers whose customer data may have been exposed in the Yotpo breach",
+   "via": "Yotpo third-party breach",
+   "spice": 2,
+   "source": "https://www.smartcompany.com.au/information-technology/yotpo-breach-exposes-customer-data-for-rip-curl-purebaby-antler-and-more/",
+   "flavor": "Phishing emails quoting your recent order are the thing to watch for."
   }
  ]
 }
