@@ -1,5 +1,6 @@
 {
  "date": "2026-12-19",
+ "updated": "2026-12-24T01:39:23.284Z",
  "breaches": [
   {
    "org": "Officeworks",
@@ -18,6 +19,15 @@
    "spice": 1,
    "source": "https://www.golfaustralia.com.au/news/golf-australia-connect-update-third-party-connections-remain-offline-631211",
    "flavor": "Out of bounds, but no confirmed divot."
+  },
+  {
+   "org": "Supplement Mart",
+   "records": null,
+   "data": "Names, email addresses, phone numbers and order details. No payment, password or address data",
+   "via": "Yotpo review platform breach",
+   "spice": 2,
+   "source": "https://cybersecurityhunter.com/data-breaches/supplier/yotpo/",
+   "flavor": "Gains in the inbox, not the gym. Watch for fake supplement offers."
   }
  ]
 }

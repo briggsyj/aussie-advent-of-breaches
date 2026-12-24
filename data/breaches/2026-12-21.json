@@ -1,5 +1,6 @@
 {
  "date": "2026-12-21",
+ "updated": "2026-12-24T01:39:23.140Z",
  "breaches": [
   {
    "org": "Yazio (calorie app)",
@@ -45,6 +46,42 @@
    "spice": 2,
    "source": "https://www.dickerdata.com.au/blog/cyber-security-incident-update",
    "flavor": "57 doors knocked. No theft confirmed."
+  },
+  {
+   "org": "Wild Secrets (PHE International)",
+   "records": null,
+   "data": "Emails; some purchase history, home addresses, birth dates and partial card details may be accessed",
+   "via": "Unauthorised access; company says some customers personal information was stolen",
+   "spice": 4,
+   "source": "https://www.chrislynchmedia.com/news-items/online-sex-store-latest-retailer-to-be-hacked/",
+   "flavor": "Some secrets stay in the box. Beware fake order emails asking for cards."
+  },
+  {
+   "org": "Redcat",
+   "records": null,
+   "data": "Names, email addresses and phone numbers of loyalty and ordering customers; no evidence of misuse",
+   "via": "Unauthorised activity in IT environment, detected late November",
+   "spice": 2,
+   "source": "https://www.smartcompany.com.au/exclusive/redcat-cyber-breach-major-aussie-food-chains-loyalty-programs/",
+   "flavor": "Loyalty points were the target. Be wary of texts offering free drinks."
+  },
+  {
+   "org": "Beacon Lighting",
+   "records": null,
+   "data": "Names, email addresses and mobile numbers. No passwords, card details or postal addresses",
+   "via": "Yotpo review platform breach",
+   "spice": 2,
+   "source": "https://cybersecurityhunter.com/data-breaches/supplier/yotpo/",
+   "flavor": "Shed some light on suspicious emails before clicking anything."
+  },
+  {
+   "org": "Tommee Tippee (Mayborn ANZ)",
+   "records": null,
+   "data": "Names, email addresses and phone numbers. No payment details or passwords",
+   "via": "Yotpo review platform breach",
+   "spice": 2,
+   "source": "https://cybersecurityhunter.com/data-breaches/supplier/yotpo/",
+   "flavor": "Baby steps: be wary of unexpected parenting-deal texts."
   }
  ]
 }

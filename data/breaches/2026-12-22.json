@@ -1,6 +1,6 @@
 {
  "date": "2026-12-22",
- "updated": "2026-12-24T01:19:09.637Z",
+ "updated": "2026-12-24T01:39:22.856Z",
  "breaches": [
   {
    "org": "Golf Australia (findings)",
@@ -73,6 +73,24 @@
    "spice": 4,
    "source": "https://whtc.com/2026/12/22/australian-insurer-nib-probes-unauthorised-access-to-member-data/",
    "flavor": "Insured with nib? Be wary of surprise emails that know your birthday."
+  },
+  {
+   "org": "Fantastic Furniture",
+   "records": null,
+   "data": "Names, emails, order details and products purchased",
+   "via": "Third-party platform, reported as Yotpo; company emailed customers",
+   "spice": 2,
+   "source": "https://www.thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
+   "flavor": "Sofa, so good? Be wary of order-themed phishing emails."
+  },
+  {
+   "org": "Maggie Beer Holdings (Maggie Beer, The Hamper Emporium, Gifts Australia)",
+   "records": null,
+   "data": "Names, emails; some phone numbers and order details. No addresses, passwords or card data",
+   "via": "Yotpo review platform breach at its provider",
+   "spice": 2,
+   "source": "https://www.maggiebeer.com.au/pages/notice",
+   "flavor": "Real stores never ask for your card details by email. Check first."
   }
  ]
 }
