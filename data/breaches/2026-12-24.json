@@ -1,6 +1,6 @@
 {
  "date": "2026-12-24",
- "updated": "2026-12-24T06:03:12.590Z",
+ "updated": "2026-12-24T12:02:16.029Z",
  "breaches": [
   {
    "org": "MatchWorks (GenU Group)",
@@ -19,6 +19,15 @@
    "spice": 3,
    "source": "https://kalkinemedia.com/au/news/announcements/praemium-reports-security-breach-impacting-powerwrap-aws-data-environment",
    "flavor": "Powerwrap investors: be wary of messages about your account or funds."
+  },
+  {
+   "org": "Supré (Cotton On Group)",
+   "records": 32462,
+   "data": "Names, contact details and card details entered at checkout; purchases Nov 10 to Dec 24",
+   "via": "Checkout data captured through an external analytics tool on the website",
+   "spice": 4,
+   "source": "https://au.headtopics.com/news/supre-confirms-data-breach-exposing-32-000-customers-91011411",
+   "flavor": "Shopped online at Supré? Check card statements for odd charges."
   }
  ]
 }
