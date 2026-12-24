@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "2026-12-24T07:02:20.081Z",
+ "updated": "2026-12-24T17:02:20.846Z",
  "breaches": [
   {
    "org": "Hostelworld",
@@ -100,6 +100,15 @@
    "spice": 2,
    "source": "https://www.cyberdaily.au/security/14601-exclusive-meaa-confirms-cyber-incident-impacting-technology-provider-some-member-details-impacted",
    "flavor": "Union members: be wary of unexpected emails or texts, and skip odd links."
+  },
+  {
+   "org": "Billini",
+   "records": null,
+   "data": "Full name, email and mobile number where applicable; card, password and transaction data not stored or accessed",
+   "via": "Yotpo reviews and loyalty platform breach",
+   "spice": 2,
+   "source": "https://www.billini.com/pages/data-breach-notice",
+   "flavor": "Billini shoppers: ignore unsolicited messages about orders or refunds."
   }
  ]
 }
