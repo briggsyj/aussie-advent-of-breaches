@@ -1,5 +1,6 @@
 {
  "date": "2026-12-09",
+ "updated": "2026-12-24T04:02:18.910Z",
  "breaches": [
   {
    "org": "Mind Australia",
@@ -45,6 +46,15 @@
    "spice": 2,
    "source": "https://tfehotels.com/en/important-notice/",
    "flavor": "Check-in was smooth. Check-out took your data."
+  },
+  {
+   "org": "Australia Post",
+   "records": 5000000,
+   "data": "Customer names, addresses and emails; staff pay and employment details, subcontractor IDs and DOBs",
+   "via": "Unnamed party accessed two pre-production test environments and a payroll system",
+   "spice": 4,
+   "source": "https://ia.acs.org.au/article/2026/data-of-5m-australians-taken-in-auspost-breach.html",
+   "flavor": "Even the test environments held real customer addresses this time."
   }
  ]
 }

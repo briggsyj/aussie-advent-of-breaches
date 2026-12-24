@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "updated": "2026-12-24T01:18:45.267Z",
+ "updated": "2026-12-24T04:02:19.025Z",
  "breaches": [
   {
    "org": "Petbarn",
@@ -19,6 +19,15 @@
    "spice": 3,
    "source": "https://www.thesmithfamily.com.au/donor-support",
    "flavor": "Donated recently? Check your statement for charges you don't know."
+  },
+  {
+   "org": "Melbourne Dental Clinic (University of Melbourne)",
+   "records": null,
+   "data": "Patient information copied and removed by two former employees; data types not yet confirmed",
+   "via": "Two former employees; clinic says it was not a cyber attack",
+   "spice": 4,
+   "source": "https://au.news.yahoo.com/dental-clinic-rocked-internal-data-031622045.html",
+   "flavor": "Watch for odd calls or emails claiming to be from the clinic."
   }
  ]
 }
