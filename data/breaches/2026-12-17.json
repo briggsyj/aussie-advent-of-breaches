@@ -1,5 +1,6 @@
 {
  "date": "2026-12-17",
+ "updated": "2026-12-24T09:02:42.399Z",
  "breaches": [
   {
    "org": "Booking.com",
@@ -99,6 +100,15 @@
    "spice": 2,
    "source": "https://eftm.com/2026/12/kmart-cyber-breach-yotpo-285255",
    "flavor": "The stone rolled. So did the records."
+  },
+  {
+   "org": "Professionals Australia (STEM union)",
+   "records": null,
+   "data": "Some files possibly downloaded from Microsoft 365; membership database believed unaffected",
+   "via": "Unauthorised access to union Microsoft 365 via flaw in a third-party membership tool",
+   "spice": 1,
+   "source": "https://www.cyberdaily.au/security/14603-exclusive-stem-union-professionals-australia-informs-members-of-data-breach",
+   "flavor": "Files downloaded, member details still being checked. Watch for phishing."
   }
  ]
 }
