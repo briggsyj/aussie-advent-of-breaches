@@ -1,5 +1,6 @@
 {
  "date": "2026-12-18",
+ "updated": "2026-12-24T02:02:52.975Z",
  "breaches": [
   {
    "org": "AMP Bank",
@@ -81,6 +82,15 @@
    "spice": 2,
    "source": "https://www.ragtrader.com.au/news/fashion-brands-impacted-in-yotpo-cyber-breach",
    "flavor": "Wipeout. No statement spotted on the beach."
+  },
+  {
+   "org": "Early Settler",
+   "records": null,
+   "data": "Names, emails, order numbers and products bought; phone numbers for some shoppers. No card, bank or ID data",
+   "via": "Yotpo reviews provider breach",
+   "spice": 2,
+   "source": "https://blog.gridinsoft.com/early-settler-yotpo-data-breach/",
+   "flavor": "Watch for emails about past orders that ask for logins or card details."
   }
  ]
 }
