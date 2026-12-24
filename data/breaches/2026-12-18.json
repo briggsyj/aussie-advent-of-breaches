@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "updated": "2026-12-24T02:02:52.975Z",
+ "updated": "2026-12-24T03:02:39.906Z",
  "breaches": [
   {
    "org": "AMP Bank",
@@ -91,6 +91,24 @@
    "spice": 2,
    "source": "https://blog.gridinsoft.com/early-settler-yotpo-data-breach/",
    "flavor": "Watch for emails about past orders that ask for logins or card details."
+  },
+  {
+   "org": "Huxbaby",
+   "records": null,
+   "data": "Names, emails and phone numbers, via Yotpo review and loyalty platform breach",
+   "via": "Third-party review and loyalty platform Yotpo breached",
+   "spice": 2,
+   "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
+   "flavor": "Baby gear shoppers: watch for phishing emails posing as store notices."
+  },
+  {
+   "org": "SABA",
+   "records": null,
+   "data": "Names, emails and addresses, via Yotpo review and loyalty platform breach",
+   "via": "Third-party review and loyalty platform Yotpo breached",
+   "spice": 2,
+   "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
+   "flavor": "Unexpected emails about your order? Check the sender before clicking."
   }
  ]
 }
