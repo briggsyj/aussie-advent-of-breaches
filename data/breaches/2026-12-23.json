@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "updated": "2026-12-24T14:02:21.795Z",
+ "updated": "2026-12-24T18:02:48.613Z",
  "breaches": [
   {
    "org": "Petbarn",
@@ -37,6 +37,15 @@
    "spice": 2,
    "source": "https://www.asu.com.au/",
    "flavor": "Union member? Watch for phishing emails or calls about your membership."
+  },
+  {
+   "org": "nib Group (nib)",
+   "records": 60000,
+   "data": "About 60,000 policyholders: names, DOB, customer numbers and contacts from 2020-21; some corporate records",
+   "via": "Attacker accessed an internal document storage system",
+   "spice": 3,
+   "source": "https://www.itnews.com.au/news/nib-breach-hits-internal-document-storage-system-631240",
+   "flavor": "nib members: be wary of calls or emails quoting your birthday or member number."
   }
  ]
 }
