@@ -1,0 +1,24 @@
+{
+ "date": "2026-12-24",
+ "updated": "2026-12-24T06:03:12.590Z",
+ "breaches": [
+  {
+   "org": "MatchWorks (GenU Group)",
+   "records": null,
+   "data": "Names, emails, DOB, government ID, medical and allowance info; disability and criminal history claimed (unconfirmed)",
+   "via": "Attack on jobseeker services provider Matchworks",
+   "spice": 5,
+   "source": "https://bytewire.news/matchworks-hackers-accessed-jobseekers-medical-disability-data/",
+   "flavor": "Job-service clients: watch for odd calls or emails about your ID or payments."
+  },
+  {
+   "org": "Praemium (Powerwrap)",
+   "records": null,
+   "data": "Names, contact details, dates of birth and account information; no evidence client funds were accessed",
+   "via": "Unauthorised access to an AWS environment for the Powerwrap platform",
+   "spice": 3,
+   "source": "https://kalkinemedia.com/au/news/announcements/praemium-reports-security-breach-impacting-powerwrap-aws-data-environment",
+   "flavor": "Powerwrap investors: be wary of messages about your account or funds."
+  }
+ ]
+}
