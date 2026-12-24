@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "updated": "2026-12-24T04:02:19.025Z",
+ "updated": "2026-12-24T14:02:21.795Z",
  "breaches": [
   {
    "org": "Petbarn",
@@ -28,6 +28,15 @@
    "spice": 4,
    "source": "https://au.news.yahoo.com/dental-clinic-rocked-internal-data-031622045.html",
    "flavor": "Watch for odd calls or emails claiming to be from the clinic."
+  },
+  {
+   "org": "Australian Services Union",
+   "records": null,
+   "data": "Membership data affected not yet known; website and member portal taken offline after a cyber incident",
+   "via": "Cyber incident under investigation",
+   "spice": 2,
+   "source": "https://www.asu.com.au/",
+   "flavor": "Union member? Watch for phishing emails or calls about your membership."
   }
  ]
 }
