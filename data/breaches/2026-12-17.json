@@ -1,6 +1,6 @@
 {
  "date": "2026-12-17",
- "updated": "2026-12-25T04:03:18.409Z",
+ "updated": "2026-12-25T05:04:14.387Z",
  "breaches": [
   {
    "org": "Booking.com",
@@ -154,6 +154,33 @@
    "spice": 2,
    "source": "https://www.sbs.com.au/news/article/what-is-yotpo-australia-data-breaches/l9n34vacd",
    "flavor": "Order emails may be fake now; check the sender before clicking any link."
+  },
+  {
+   "org": "Bed Threads",
+   "records": null,
+   "data": "Shopper names, email addresses, phone numbers and purchase details",
+   "via": "Yotpo review and loyalty platform breach",
+   "spice": 2,
+   "source": "https://www.smartcompany.com.au/information-technology/yotpo-breach-exposes-customer-data-for-rip-curl-purebaby-antler-and-more/",
+   "flavor": "Sleep tight, but keep an eye on your inbox for odd emails."
+  },
+  {
+   "org": "Bras n Things",
+   "records": null,
+   "data": "Shopper names, email addresses, phone numbers and purchase details",
+   "via": "Yotpo review and loyalty platform breach",
+   "spice": 2,
+   "source": "https://www.smartcompany.com.au/information-technology/yotpo-breach-exposes-customer-data-for-rip-curl-purebaby-antler-and-more/",
+   "flavor": "Support your privacy: be wary of unexpected texts and emails."
+  },
+  {
+   "org": "Elk The Label",
+   "records": null,
+   "data": "Shopper names, email addresses, phone numbers and purchase details",
+   "via": "Yotpo review and loyalty platform breach",
+   "spice": 2,
+   "source": "https://www.smartcompany.com.au/information-technology/yotpo-breach-exposes-customer-data-for-rip-curl-purebaby-antler-and-more/",
+   "flavor": "Watch for phishing emails that quote your recent purchases."
   }
  ]
 }
