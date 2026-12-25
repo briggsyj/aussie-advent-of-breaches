@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "updated": "2026-12-24T01:39:23.140Z",
+ "updated": "2026-12-25T17:03:29.060Z",
  "breaches": [
   {
    "org": "Yazio (calorie app)",
@@ -82,6 +82,15 @@
    "spice": 2,
    "source": "https://cybersecurityhunter.com/data-breaches/supplier/yotpo/",
    "flavor": "Baby steps: be wary of unexpected parenting-deal texts."
+  },
+  {
+   "org": "ACT Courts and Tribunals (transcription provider, unnamed)",
+   "records": null,
+   "data": "Court and tribunal hearing transcripts held by a transcription provider; categories and numbers not disclosed",
+   "via": "Breach at a third-party transcription provider for ACT courts and tribunals",
+   "spice": 3,
+   "source": "https://www.upguard.com/news/act-government-data-breach-2026-12-21",
+   "flavor": "Attended an ACT hearing? Watch for odd calls or emails about your case."
   }
  ]
 }
