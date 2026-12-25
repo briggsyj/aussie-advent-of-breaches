@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "2026-12-25T04:03:18.263Z",
+ "updated": "2026-12-25T06:04:27.444Z",
  "breaches": [
   {
    "org": "Hostelworld",
@@ -136,6 +136,15 @@
    "spice": 2,
    "source": "https://eftm.com/2026/12/kmart-cyber-breach-yotpo-285255",
    "flavor": "Yotpo breach again: be wary of phishing emails that quote your order details."
+  },
+  {
+   "org": "Australian Nursing and Midwifery Federation (ANMF)",
+   "records": null,
+   "data": "Member details reportedly affected; members told to update login credentials and watch bank accounts",
+   "via": "Union Innovation Hub iMIS membership platform incident affecting several unions",
+   "spice": 3,
+   "source": "https://www.healthservicesdaily.com.au/nurses-union-caught-up-in-cyberattack/57703",
+   "flavor": "Union members: change your logins and keep an eye on your bank statements."
   }
  ]
 }
