@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-25",
+ "updated": "2026-12-25T20:03:21.484Z",
+ "breaches": [
+  {
+   "org": "Electrolux Australia",
+   "records": null,
+   "data": "Possibly card details entered at checkout; no confirmed customer count yet",
+   "via": "Malicious card-skimming code on online store checkouts",
+   "spice": 4,
+   "source": "https://www.abc.net.au/news/2026-12-25/card-skimming-attack-confirmed-on-electrolux-australia-websites/107537006",
+   "flavor": "Bought online from these brands? Check card statements for odd charges."
+  }
+ ]
+}
