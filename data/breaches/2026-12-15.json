@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "2026-12-25T02:03:37.121Z",
+ "updated": "2026-12-25T13:04:19.669Z",
  "breaches": [
   {
    "org": "Corrective Services NSW",
@@ -91,6 +91,15 @@
    "spice": 2,
    "source": "https://www.mrvitamins.com.au/pages/notice",
    "flavor": "Scammers love real order details. Double-check texts about recent purchases."
+  },
+  {
+   "org": "Australia Post",
+   "records": null,
+   "data": "Listed for sale at US$15,000 on a dark web forum. Claims 3.4m person records (unconfirmed). Includes delivery instructions and staff salary and super",
+   "via": "Cyber attack; data now offered for sale by the hacker",
+   "spice": 4,
+   "source": "https://journalarta.com/en/2026/12/15/australia-post-data-listed-for-us15000-after-customer-breach/",
+   "flavor": "Now up for sale, so expect delivery texts that know too much."
   }
  ]
 }

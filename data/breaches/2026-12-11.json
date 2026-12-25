@@ -1,6 +1,6 @@
 {
  "date": "2026-12-11",
- "updated": "2026-12-25T08:03:35.382Z",
+ "updated": "2026-12-25T13:04:11.559Z",
  "breaches": [
   {
    "org": "David Jones",
@@ -55,6 +55,15 @@
    "spice": 2,
    "source": "https://www.beautyheaven.com.au/forums/topic/beautyheaven-cyber-security-incident/",
    "flavor": "Members are sharing what they received; watch for phishing tied to your account."
+  },
+  {
+   "org": "Children’s Cancer Institute",
+   "records": null,
+   "data": "Supporter information held by fundraising provider Funraisin; affected data still being assessed",
+   "via": "Third-party incident at fundraising provider Funraisin, 20–29 Nov",
+   "spice": 2,
+   "source": "https://www.ccia.org.au/blog/important-information-regarding-a-third-party-data-security-incident",
+   "flavor": "Donors, be wary of calls asking for personal or financial details."
   }
  ]
 }
