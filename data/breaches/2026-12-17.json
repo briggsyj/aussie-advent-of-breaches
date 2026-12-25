@@ -1,6 +1,6 @@
 {
  "date": "2026-12-17",
- "updated": "2026-12-24T16:02:43.263Z",
+ "updated": "2026-12-25T01:03:00.834Z",
  "breaches": [
   {
    "org": "Booking.com",
@@ -118,6 +118,24 @@
    "spice": 2,
    "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
    "flavor": "Churro fans: be cautious with unexpected login or rewards emails."
+  },
+  {
+   "org": "Selfie Leslie",
+   "records": null,
+   "data": "Customer details held by Yotpo, such as email, phone and purchase history; per reports",
+   "via": "Third-party breach at Yotpo, a reviews and loyalty vendor",
+   "spice": 2,
+   "source": "https://www.ibtimes.sg/A000POb",
+   "flavor": "Shopped there? Be wary of emails asking you to click links to confirm."
+  },
+  {
+   "org": "Mode Mischief",
+   "records": null,
+   "data": "Customer details held by Yotpo, such as email, phone and purchase history; per reports",
+   "via": "Third-party breach at Yotpo, a reviews and loyalty vendor",
+   "spice": 2,
+   "source": "https://www.ibtimes.sg/A000POb",
+   "flavor": "Shopped there? Be wary of emails asking you to click links to confirm."
   }
  ]
 }
