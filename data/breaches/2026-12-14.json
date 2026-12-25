@@ -1,6 +1,6 @@
 {
  "date": "2026-12-14",
- "updated": "2026-12-25T10:03:46.872Z",
+ "updated": "2026-12-25T19:05:25.548Z",
  "breaches": [
   {
    "org": "Australia Post (data for sale)",
@@ -73,6 +73,15 @@
    "spice": 2,
    "source": "https://www.smartcompany.com.au/information-technology/live-update-cybersecurity-incidents-and-breaches-december-15/",
    "flavor": "Charity contacts: watch for phishing and confirm any regulator notice first."
+  },
+  {
+   "org": "ACNC (Charity Portal)",
+   "records": 352,
+   "data": "Names and email addresses used to sign in to 352 Charity Portal records; no evidence data was copied",
+   "via": "Incident at an external service provider; access 2 to 5 December 2026",
+   "spice": 2,
+   "source": "https://www.ipcrime.com/2026/12/15/acnc-charity-portal-352-records-third-party-data-incident-december-2026/",
+   "flavor": "Charity Portal users: verify account-recovery requests via ACNC channels."
   }
  ]
 }
