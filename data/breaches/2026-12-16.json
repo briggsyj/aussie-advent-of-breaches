@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "2026-12-25T02:03:41.505Z",
+ "updated": "2026-12-25T04:03:18.263Z",
  "breaches": [
   {
    "org": "Hostelworld",
@@ -127,6 +127,15 @@
    "spice": 2,
    "source": "https://www.drapersonline.com/news/cyber-attack-tracker-scamp-dude-and-meshki-latest-fashion-retailers-hit",
    "flavor": "Party-season shoppers: expect fake order emails and check the sender first."
+  },
+  {
+   "org": "Billabong",
+   "records": null,
+   "data": "Names, email addresses, phone numbers and in some cases order and purchase details",
+   "via": "Yotpo reviews and loyalty platform breach",
+   "spice": 2,
+   "source": "https://eftm.com/2026/12/kmart-cyber-breach-yotpo-285255",
+   "flavor": "Yotpo breach again: be wary of phishing emails that quote your order details."
   }
  ]
 }
