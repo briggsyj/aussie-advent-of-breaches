@@ -1,6 +1,6 @@
 {
  "date": "2026-12-14",
- "updated": "2026-12-25T02:03:37.250Z",
+ "updated": "2026-12-25T10:03:46.872Z",
  "breaches": [
   {
    "org": "Australia Post (data for sale)",
@@ -64,6 +64,15 @@
    "spice": 2,
    "source": "https://gaysydneydaily.com.au/2026/12/14/teamm8-customers-yotpo-data-breach/",
    "flavor": "Rewards emails may be genuine, but treat unexpected links with suspicion."
+  },
+  {
+   "org": "Australian Charities and Not-for-profits Commission",
+   "records": 352,
+   "data": "Names and email addresses linked to 352 Charity Portal records; regulator says no other information accessed",
+   "via": "Unauthorised access through an external service provider, 2 to 5 Dec",
+   "spice": 2,
+   "source": "https://www.smartcompany.com.au/information-technology/live-update-cybersecurity-incidents-and-breaches-december-15/",
+   "flavor": "Charity contacts: watch for phishing and confirm any regulator notice first."
   }
  ]
 }

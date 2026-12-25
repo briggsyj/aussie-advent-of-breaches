@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "2026-12-25T08:03:35.210Z",
+ "updated": "2026-12-25T10:03:47.030Z",
  "breaches": [
   {
    "org": "Hostelworld",
@@ -154,6 +154,15 @@
    "spice": 2,
    "source": "https://grafa.com/en/news/australia/alliance-aviation-services-probes-cyber-incident",
    "flavor": "Staff and contractors: watch for phishing; the investigation is still ongoing."
+  },
+  {
+   "org": "Media, Entertainment and Arts Alliance (MEAA)",
+   "records": null,
+   "data": "Some member details; types still being assessed. MEAA says its membership database and payment systems were not affected",
+   "via": "Cyber incident at an unnamed technology provider linked to its systems",
+   "spice": 2,
+   "source": "https://www.cyberdaily.au/security/14601-exclusive-meaa-confirms-cyber-incident-impacting-technology-provider-some-member-details-impacted",
+   "flavor": "MEAA members: be wary of unexpected emails or texts and dodgy links."
   }
  ]
 }

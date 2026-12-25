@@ -1,6 +1,6 @@
 {
  "date": "2026-12-12",
- "updated": "2026-12-25T02:03:41.090Z",
+ "updated": "2026-12-25T10:03:43.395Z",
  "breaches": [
   {
    "org": "QRIDA (Queensland)",
@@ -19,6 +19,15 @@
    "spice": 2,
    "source": "https://www.pickr.com.au/news/2026/vetchat-added-as-australian-cyber-incident-list-grows/",
    "flavor": "Pet-health stories make scam calls sound trustworthy. Verify before replying."
+  },
+  {
+   "org": "Queensland Rural and Industry Development Authority (QRIDA)",
+   "records": null,
+   "data": "Unauthorised access to a small number of applicant profiles in the ApplyOnline grants portal; personal details not stated",
+   "via": "Unauthorised access to the ApplyOnline grants portal on 11 Dec",
+   "spice": 1,
+   "source": "https://www.qrida.qld.gov.au/",
+   "flavor": "Grant applicants: be wary of messages that quote your application details."
   }
  ]
 }
