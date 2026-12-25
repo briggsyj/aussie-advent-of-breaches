@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "2026-12-25T06:04:27.444Z",
+ "updated": "2026-12-25T08:03:35.210Z",
  "breaches": [
   {
    "org": "Hostelworld",
@@ -145,6 +145,15 @@
    "spice": 3,
    "source": "https://www.healthservicesdaily.com.au/nurses-union-caught-up-in-cyberattack/57703",
    "flavor": "Union members: change your logins and keep an eye on your bank statements."
+  },
+  {
+   "org": "Alliance Aviation Services",
+   "records": null,
+   "data": "Possibly personal details of a few employees, former staff and contractors; some commercial data",
+   "via": "Cyber incident detected 14 December; investigation ongoing",
+   "spice": 2,
+   "source": "https://grafa.com/en/news/australia/alliance-aviation-services-probes-cyber-incident",
+   "flavor": "Staff and contractors: watch for phishing; the investigation is still ongoing."
   }
  ]
 }

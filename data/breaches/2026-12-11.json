@@ -1,6 +1,6 @@
 {
  "date": "2026-12-11",
- "updated": "2026-12-25T03:02:51.437Z",
+ "updated": "2026-12-25T08:03:35.382Z",
  "breaches": [
   {
    "org": "David Jones",
@@ -46,6 +46,15 @@
    "spice": 5,
    "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
    "flavor": "Booked through Flight Centre? Watch for phishing about your trip or passport."
+  },
+  {
+   "org": "BeautyHeaven",
+   "records": null,
+   "data": "Per members quoting its email (unconfirmed): names, usernames, emails, DOB, postal addresses, phone numbers, beauty profile",
+   "via": "Company says it is investigating; details from members’ forum posts",
+   "spice": 2,
+   "source": "https://www.beautyheaven.com.au/forums/topic/beautyheaven-cyber-security-incident/",
+   "flavor": "Members are sharing what they received; watch for phishing tied to your account."
   }
  ]
 }
