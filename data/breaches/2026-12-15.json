@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "2026-12-25T00:02:29.747Z",
+ "updated": "2026-12-25T02:03:37.121Z",
  "breaches": [
   {
    "org": "Corrective Services NSW",
@@ -82,6 +82,15 @@
    "spice": 5,
    "source": "https://trustnothing.au/blog/kantoko-december-2026",
    "flavor": "Watch for scam calls citing your Medicare number; replacements via myGov."
+  },
+  {
+   "org": "Mr Vitamins",
+   "records": null,
+   "data": "Names, emails and phone numbers, some order numbers and product names, possibly postal addresses. No passwords or card details.",
+   "via": "Yotpo, a third-party product reviews and loyalty provider",
+   "spice": 2,
+   "source": "https://www.mrvitamins.com.au/pages/notice",
+   "flavor": "Scammers love real order details. Double-check texts about recent purchases."
   }
  ]
 }

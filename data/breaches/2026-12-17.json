@@ -1,6 +1,6 @@
 {
  "date": "2026-12-17",
- "updated": "2026-12-25T01:03:00.834Z",
+ "updated": "2026-12-25T02:03:41.360Z",
  "breaches": [
   {
    "org": "Booking.com",
@@ -136,6 +136,15 @@
    "spice": 2,
    "source": "https://www.ibtimes.sg/A000POb",
    "flavor": "Shopped there? Be wary of emails asking you to click links to confirm."
+  },
+  {
+   "org": "Orange Sherbet",
+   "records": null,
+   "data": "Names, email addresses, phone numbers if given, and order details. Passwords, postal addresses and payment details not accessed.",
+   "via": "Yotpo loyalty platform; Yotpo told the brand on 13 December",
+   "spice": 2,
+   "source": "https://www.orangesherbet.com.au/pages/security-notice",
+   "flavor": "Scammers love real order details, so be wary of texts about recent buys."
   }
  ]
 }

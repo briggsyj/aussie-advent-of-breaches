@@ -1,5 +1,6 @@
 {
  "date": "2026-12-14",
+ "updated": "2026-12-25T02:03:37.250Z",
  "breaches": [
   {
    "org": "Australia Post (data for sale)",
@@ -54,6 +55,15 @@
    "spice": 2,
    "source": "https://www.abc.net.au/news/2026-12-14/asx-markets-business-live-news/107494624",
    "flavor": "Found by testing. The good kind of hole-poking."
+  },
+  {
+   "org": "TeamM8",
+   "records": null,
+   "data": "Names and email addresses, phone numbers in some cases, for about 15% of customers. No passwords or payment details.",
+   "via": "Yotpo, which previously ran its Club Rewards program",
+   "spice": 2,
+   "source": "https://gaysydneydaily.com.au/2026/12/14/teamm8-customers-yotpo-data-breach/",
+   "flavor": "Rewards emails may be genuine, but treat unexpected links with suspicion."
   }
  ]
 }

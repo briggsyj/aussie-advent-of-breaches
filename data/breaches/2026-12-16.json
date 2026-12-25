@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "2026-12-24T17:02:20.846Z",
+ "updated": "2026-12-25T02:03:41.505Z",
  "breaches": [
   {
    "org": "Hostelworld",
@@ -109,6 +109,24 @@
    "spice": 2,
    "source": "https://www.billini.com/pages/data-breach-notice",
    "flavor": "Billini shoppers: ignore unsolicited messages about orders or refunds."
+  },
+  {
+   "org": "CPSU (Community and Public Sector Union)",
+   "records": null,
+   "data": "Names, phone numbers and email addresses believed involved; investigation ongoing. Membership system and financial details not accessed.",
+   "via": "Unauthorised access under investigation; the union says iMIS was not accessed",
+   "spice": 2,
+   "source": "https://www.cpsu.org.au/CPSU/Content/Info_pages/Cyber_incident_affecting_the_CPSU.aspx",
+   "flavor": "Union mail is worth verifying before you reply to unexpected calls or emails."
+  },
+  {
+   "org": "Meshki",
+   "records": null,
+   "data": "Names, email addresses, phone numbers and order details. Passwords and payment information not compromised, per Meshki.",
+   "via": "Yotpo, its third-party provider, which reported unauthorised access",
+   "spice": 2,
+   "source": "https://www.drapersonline.com/news/cyber-attack-tracker-scamp-dude-and-meshki-latest-fashion-retailers-hit",
+   "flavor": "Party-season shoppers: expect fake order emails and check the sender first."
   }
  ]
 }

@@ -1,5 +1,6 @@
 {
  "date": "2026-12-12",
+ "updated": "2026-12-25T02:03:41.090Z",
  "breaches": [
   {
    "org": "QRIDA (Queensland)",
@@ -9,6 +10,15 @@
    "spice": 3,
    "source": "https://www.abc.net.au/news/2026-12-12/victims-witnesses-information-accessed-justice-dept-scam/107492478",
    "flavor": "Applied for a grant, donated some details."
+  },
+  {
+   "org": "VetChat",
+   "records": null,
+   "data": "Names, email addresses and phone numbers. Passwords and financial details not involved. Number affected not stated.",
+   "via": "Unauthorised access to its systems; VetChat says the incident is contained",
+   "spice": 2,
+   "source": "https://www.pickr.com.au/news/2026/vetchat-added-as-australian-cyber-incident-list-grows/",
+   "flavor": "Pet-health stories make scam calls sound trustworthy. Verify before replying."
   }
  ]
 }
