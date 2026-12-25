@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "updated": "2026-12-24T16:02:43.024Z",
+ "updated": "2026-12-25T00:02:29.747Z",
  "breaches": [
   {
    "org": "Corrective Services NSW",
@@ -73,6 +73,15 @@
    "spice": 2,
    "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
    "flavor": "Tan lovers: check delivery and refund emails with a sceptical eye."
+  },
+  {
+   "org": "Kantoko",
+   "records": null,
+   "data": "Patient app info and a data analysis tool; Medicare card numbers possibly involved (not confirmed by company)",
+   "via": "Unauthorised access to the Kantoko app and a third-party data analysis system",
+   "spice": 5,
+   "source": "https://trustnothing.au/blog/kantoko-december-2026",
+   "flavor": "Watch for scam calls citing your Medicare number; replacements via myGov."
   }
  ]
 }
