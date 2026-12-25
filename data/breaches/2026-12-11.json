@@ -1,5 +1,6 @@
 {
  "date": "2026-12-11",
+ "updated": "2026-12-25T03:02:51.437Z",
  "breaches": [
   {
    "org": "David Jones",
@@ -36,6 +37,15 @@
    "spice": 1,
    "source": "https://afgonline.com.au/update-on-the-recent-afg-cyber-incident/",
    "flavor": "The broker forms were taking more than applications."
+  },
+  {
+   "org": "Flight Centre Travel Group",
+   "records": null,
+   "data": "Booking records, some passport details, and some customer health and mobility details",
+   "via": "Not stated; customers were emailed directly",
+   "spice": 5,
+   "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
+   "flavor": "Booked through Flight Centre? Watch for phishing about your trip or passport."
   }
  ]
 }
