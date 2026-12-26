@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "2026-12-25T10:03:47.030Z",
+ "updated": "2026-12-26T12:04:48.615Z",
  "breaches": [
   {
    "org": "Hostelworld",
@@ -163,6 +163,15 @@
    "spice": 2,
    "source": "https://www.cyberdaily.au/security/14601-exclusive-meaa-confirms-cyber-incident-impacting-technology-provider-some-member-details-impacted",
    "flavor": "MEAA members: be wary of unexpected emails or texts and dodgy links."
+  },
+  {
+   "org": "MS Plus",
+   "records": null,
+   "data": "Unauthorised changes to MS Gong Ride donation page via Funraisin; card and personal details not ruled out",
+   "via": "Unauthorised changes to fundraising platform Funraisin, MS Gong Ride page",
+   "spice": 4,
+   "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
+   "flavor": "Donated to the Gong Ride? Check your card statement for odd charges."
   }
  ]
 }
