@@ -1,6 +1,6 @@
 {
  "date": "2026-12-19",
- "updated": "2026-12-24T01:39:23.284Z",
+ "updated": "2026-12-26T02:04:44.300Z",
  "breaches": [
   {
    "org": "Officeworks",
@@ -28,6 +28,15 @@
    "spice": 2,
    "source": "https://cybersecurityhunter.com/data-breaches/supplier/yotpo/",
    "flavor": "Gains in the inbox, not the gym. Watch for fake supplement offers."
+  },
+  {
+   "org": "Minimax",
+   "records": null,
+   "data": "Names, email addresses, phone numbers, postal addresses, country and order details via Yotpo; passwords and payment info not accessed",
+   "via": "Third-party product reviews provider Yotpo",
+   "spice": 2,
+   "source": "https://www.minimax.com.au/pages/security-notice",
+   "flavor": "Reviews vendor was the weak link; be wary of unexpected texts and calls"
   }
  ]
 }
