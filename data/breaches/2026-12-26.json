@@ -1,0 +1,24 @@
+{
+ "date": "2026-12-26",
+ "updated": "2026-12-26T06:03:19.192Z",
+ "breaches": [
+  {
+   "org": "HelloFresh",
+   "records": null,
+   "data": "Names, postal or billing addresses, emails, phone numbers and order information. Company says payment details and passwords were not exposed",
+   "via": "Unauthorised actors used AI tools to access customer information, per the company",
+   "spice": 2,
+   "source": "https://gcmag.com.au/hellofresh-joins-growing-list-of-brands-hit-by-hackers",
+   "flavor": "Meal-kit customers: expect scam texts and emails that mention your deliveries."
+  },
+  {
+   "org": "IPC Health",
+   "records": null,
+   "data": "Some files containing personal information were downloaded. Types and number of people not yet confirmed",
+   "via": "Unauthorised access to internal information on 10 December, per IPC Health",
+   "spice": 2,
+   "source": "https://www.ipchealth.com.au/",
+   "flavor": "Patient of IPC Health? Be wary of unexpected calls or emails about your care."
+  }
+ ]
+}
