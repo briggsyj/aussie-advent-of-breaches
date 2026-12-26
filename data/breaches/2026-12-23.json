@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "updated": "2026-12-24T18:02:48.613Z",
+ "updated": "2026-12-26T10:03:37.812Z",
  "breaches": [
   {
    "org": "Petbarn",
@@ -46,6 +46,60 @@
    "spice": 3,
    "source": "https://www.itnews.com.au/news/nib-breach-hits-internal-document-storage-system-631240",
    "flavor": "nib members: be wary of calls or emails quoting your birthday or member number."
+  },
+  {
+   "org": "Showpo",
+   "records": null,
+   "data": "Names, emails, phone numbers, order numbers, dates and products purchased",
+   "via": "Breach at Yotpo, a platform that runs reviews and loyalty programs for online shops",
+   "spice": 2,
+   "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
+   "flavor": "Showpo shoppers: be wary of emails that quote your recent orders."
+  },
+  {
+   "org": "Boori",
+   "records": null,
+   "data": "Names, emails, phone numbers, addresses, order numbers and products ordered",
+   "via": "Breach at Yotpo, a platform that runs reviews and loyalty programs for online shops",
+   "spice": 2,
+   "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
+   "flavor": "Boori buyers: phishing that quotes your order could look very convincing."
+  },
+  {
+   "org": "Endota",
+   "records": null,
+   "data": "Names, emails, phone numbers and order details may be involved",
+   "via": "Breach at Yotpo, a platform that runs reviews and loyalty programs for online shops",
+   "spice": 2,
+   "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
+   "flavor": "Skincare fans: be wary of unexpected emails about your orders."
+  },
+  {
+   "org": "Designer Appliances",
+   "records": null,
+   "data": "Names, emails, city and state, IP addresses, products bought and some phone numbers",
+   "via": "Breach at Bazaarvoice, a review platform used by online retailers",
+   "spice": 2,
+   "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
+   "flavor": "Appliance shoppers: check any order emails before clicking links."
+  },
+  {
+   "org": "Dr. Dough Donuts",
+   "records": null,
+   "data": "Names, email addresses and phone numbers, possibly order IDs, dates and product details",
+   "via": "Breach at Yotpo, a platform that runs reviews and loyalty programs for online shops",
+   "spice": 2,
+   "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
+   "flavor": "Donut fans: a sweet deal can still be a scam, so check before clicking."
+  },
+  {
+   "org": "Bulk Nutrients",
+   "records": null,
+   "data": "Names, emails and some order details",
+   "via": "Breach at Yotpo, a platform that runs reviews and loyalty programs for online shops",
+   "spice": 2,
+   "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
+   "flavor": "Supplement buyers: treat unexpected emails about your orders with suspicion."
   }
  ]
 }

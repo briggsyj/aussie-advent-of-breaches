@@ -1,6 +1,6 @@
 {
  "date": "2026-12-26",
- "updated": "2026-12-26T06:03:19.192Z",
+ "updated": "2026-12-26T10:03:36.903Z",
  "breaches": [
   {
    "org": "HelloFresh",
@@ -19,6 +19,15 @@
    "spice": 2,
    "source": "https://www.ipchealth.com.au/",
    "flavor": "Patient of IPC Health? Be wary of unexpected calls or emails about your care."
+  },
+  {
+   "org": "Canberra Health Services",
+   "records": null,
+   "data": "Personal and clinical information of medical imaging patients at Canberra and North Canberra hospitals, 2019 to 2025",
+   "via": "Unauthorised access to a single Everlight Radiology staff account on 7 December",
+   "spice": 5,
+   "source": "https://www.canberratimes.com.au/story/9414013/canberra-patients-to-be-contacted-after-medical-imaging-breach/",
+   "flavor": "Had imaging at a Canberra hospital? Be wary of unexpected calls about results."
   }
  ]
 }
