@@ -1,6 +1,6 @@
 {
  "date": "2026-12-19",
- "updated": "2026-12-26T02:04:44.300Z",
+ "updated": "2026-12-27T19:03:36.812Z",
  "breaches": [
   {
    "org": "Officeworks",
@@ -37,6 +37,42 @@
    "spice": 2,
    "source": "https://www.minimax.com.au/pages/security-notice",
    "flavor": "Reviews vendor was the weak link; be wary of unexpected texts and calls"
+  },
+  {
+   "org": "Bell Financial Group",
+   "records": null,
+   "data": "Some client data likely accessed in a cyber incident; timing and data types not specified",
+   "via": "Unauthorised access in a cyber incident",
+   "spice": 2,
+   "source": "https://www.itnews.com.au/news/australias-bell-financial-says-some-client-data-likely-accessed-630479",
+   "flavor": "Financial clients: be wary of calls or emails about your accounts."
+  },
+  {
+   "org": "Princess Polly",
+   "records": null,
+   "data": "Names, emails, phone numbers and products ordered, per the Yotpo breach",
+   "via": "Yotpo reviews and loyalty platform breach",
+   "spice": 2,
+   "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
+   "flavor": "Fashion orders on show; watch for unexpected delivery texts."
+  },
+  {
+   "org": "Archies Footwear",
+   "records": null,
+   "data": "Names, emails, phone numbers, order dates and products, per former provider Yotpo",
+   "via": "Yotpo reviews and loyalty platform breach",
+   "spice": 2,
+   "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
+   "flavor": "Old data outlived the breakup."
+  },
+  {
+   "org": "Macro Mike",
+   "records": null,
+   "data": "Names, emails and phone numbers, per the Yotpo breach",
+   "via": "Yotpo reviews and loyalty platform breach",
+   "spice": 2,
+   "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
+   "flavor": "Protein orders: watch for scam texts about your delivery."
   }
  ]
 }
