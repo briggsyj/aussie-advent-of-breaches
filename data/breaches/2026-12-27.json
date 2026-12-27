@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "updated": "2026-12-27T03:04:12.104Z",
+ "updated": "2026-12-27T04:03:00.679Z",
  "breaches": [
   {
    "org": "Fujifilm Reimagine",
@@ -10,6 +10,15 @@
    "spice": 2,
    "source": "https://www.officeworks.com.au/resources/pdfs/media-centre/2026/media_release_fujifilm.pdf",
    "flavor": "Printed photos at Officeworks? Be wary of texts about your orders."
+  },
+  {
+   "org": "Bunnings (online customers email)",
+   "records": null,
+   "data": "Names, emails, billing and delivery addresses, phones, online orders, Flybuys numbers; no passwords or card details",
+   "via": "Unauthorised access to e-commerce platforms; Bunnings now emailing all online customers",
+   "spice": 2,
+   "source": "https://abc.net.au/news/2026-12-27/bunnings-data-breach-could-be-larger-than-first-thought-emails/107538944",
+   "flavor": "Shopped Bunnings online? Expect emails and check them for phishing."
   }
  ]
 }
