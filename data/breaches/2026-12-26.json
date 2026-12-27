@@ -1,6 +1,6 @@
 {
  "date": "2026-12-26",
- "updated": "2026-12-26T10:03:36.903Z",
+ "updated": "2026-12-27T16:03:55.587Z",
  "breaches": [
   {
    "org": "HelloFresh",
@@ -28,6 +28,15 @@
    "spice": 5,
    "source": "https://www.canberratimes.com.au/story/9414013/canberra-patients-to-be-contacted-after-medical-imaging-breach/",
    "flavor": "Had imaging at a Canberra hospital? Be wary of unexpected calls about results."
+  },
+  {
+   "org": "Entertainment Rewards",
+   "records": null,
+   "data": "Membership details, contact information, order history and date of birth for some members. No evidence card details or passwords were affected",
+   "via": "Unauthorised activity on its systems, which caused a platform outage",
+   "spice": 2,
+   "source": "https://www.entertainment.com.au/cyber-incident",
+   "flavor": "Got a call or email about your membership? Check it’s really them first."
   }
  ]
 }
