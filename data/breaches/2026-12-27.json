@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "updated": "2026-12-27T05:03:21.680Z",
+ "updated": "2026-12-27T09:04:49.898Z",
  "breaches": [
   {
    "org": "Fujifilm Reimagine",
@@ -46,6 +46,15 @@
    "spice": 4,
    "source": "https://www.accountantsdaily.com.au/technology/23149-darwin-based-accounting-firm-listed-by-hyflock-ransomware",
    "flavor": "Old tax paperwork online? Watch for scams using your TFN or bank details."
+  },
+  {
+   "org": "Electrolux Australia",
+   "records": 18000,
+   "data": "Names, emails, postal addresses, phones and card details; skimmer on five sites, Sept 1 to Dec 25",
+   "via": "Skimming script sent shoppers to a fake form on five sites",
+   "spice": 4,
+   "source": "https://1news.co.nz/2026/12/27/cards-leaked-in-electrolux-hack-in-australia",
+   "flavor": "Bought spare parts online this season? Check card statements for odd charges."
   }
  ]
 }
