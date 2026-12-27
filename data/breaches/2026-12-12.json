@@ -1,6 +1,6 @@
 {
  "date": "2026-12-12",
- "updated": "2026-12-25T10:03:43.395Z",
+ "updated": "2026-12-27T18:04:28.616Z",
  "breaches": [
   {
    "org": "QRIDA (Queensland)",
@@ -28,6 +28,15 @@
    "spice": 1,
    "source": "https://www.qrida.qld.gov.au/",
    "flavor": "Grant applicants: be wary of messages that quote your application details."
+  },
+  {
+   "org": "University of Sydney",
+   "records": 15000,
+   "data": "Data files covering about 15,000 staff, students and supporters; the fields exposed are not specified",
+   "via": "Breach of university systems: first reported 12 Dec with no data found, then data files reported 18 Dec",
+   "spice": 3,
+   "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
+   "flavor": "Campus-themed phishing is the thing to watch for in the coming weeks."
   }
  ]
 }
