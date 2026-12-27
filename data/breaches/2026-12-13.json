@@ -1,5 +1,6 @@
 {
  "date": "2026-12-13",
+ "updated": "2026-12-27T20:03:43.764Z",
  "breaches": [
   {
    "org": "Yotpo",
@@ -9,6 +10,15 @@
    "spice": 3,
    "source": "https://www.smartcompany.com.au/information-technology/yotpo-breach-exposes-customer-data-for-rip-curl-purebaby-antler-and-more/",
    "flavor": "The review widget has some reviews to answer for."
+  },
+  {
+   "org": "Monash IVF",
+   "records": null,
+   "data": "Stolen patient data now published online; court injunction sought. Earlier: bank and card details of 53 patients",
+   "via": "Cyberattack; criminals published stolen data online",
+   "spice": 5,
+   "source": "https://www.monashivfgroup.com.au/statement-from-monash-ivf/",
+   "flavor": "Do not seek out or share the leak. Watch for odd calls and emails."
   }
  ]
 }
