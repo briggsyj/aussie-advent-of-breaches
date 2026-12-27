@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "updated": "2026-12-26T12:04:48.615Z",
+ "updated": "2026-12-27T17:04:07.544Z",
  "breaches": [
   {
    "org": "Hostelworld",
@@ -172,6 +172,15 @@
    "spice": 4,
    "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
    "flavor": "Donated to the Gong Ride? Check your card statement for odd charges."
+  },
+  {
+   "org": "World Nomads (nib Travel)",
+   "records": null,
+   "data": "Names, dates of birth and email addresses where supplied; nib says no banking, card, medical or claims details",
+   "via": "Web service run by nib Travel for World Nomads travel insurance",
+   "spice": 2,
+   "source": "https://www.cyberdaily.au/security/14592-nib-confirms-world-nomads-cyber-incident-service-taken-offline",
+   "flavor": "Travel insurance customers: watch for odd emails that quote your plan."
   }
  ]
 }
