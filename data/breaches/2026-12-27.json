@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "updated": "2026-12-27T04:03:00.679Z",
+ "updated": "2026-12-27T05:03:21.680Z",
  "breaches": [
   {
    "org": "Fujifilm Reimagine",
@@ -19,6 +19,33 @@
    "spice": 2,
    "source": "https://abc.net.au/news/2026-12-27/bunnings-data-breach-could-be-larger-than-first-thought-emails/107538944",
    "flavor": "Shopped Bunnings online? Expect emails and check them for phishing."
+  },
+  {
+   "org": "Quest Apartment Hotels",
+   "records": 1991613,
+   "data": "Names, contacts, DOBs, 297,739 card numbers (no CVV), 46,727 with CVV, 104,268 passport or licence numbers",
+   "via": "Exploited flaw in a third-party provider’s software; Quest confirmed the attack",
+   "spice": 4,
+   "source": "https://www.sbs.com.au/news/article/nearly-two-million-quest-apartment-hotels-customers-affected-by-data-breach/6eu396nng",
+   "flavor": "Stayed at Quest? Watch card statements and be wary of calls about your booking."
+  },
+  {
+   "org": "Icon Cancer Centre",
+   "records": null,
+   "data": "Patient correspondence on a supplier’s system, per Icon. Unconfirmed: names, diagnoses, Medicare details",
+   "via": "Unauthorised access to a supplier’s system; AFP and regulators notified",
+   "spice": 5,
+   "source": "https://www.cyberdaily.au/security/14285-exclusive-australian-patient-data-compromised-in-icon-cancer-centre-hack",
+   "flavor": "Cancer clinic letters: watch for calls or texts that quote your treatment."
+  },
+  {
+   "org": "TCA Accountants and Bookkeepers",
+   "records": null,
+   "data": "Unconfirmed: old tax and BAS files with TFNs, client contacts, bank details, ABNs; mostly 2010–2018",
+   "via": "Ransomware group HYFLOCK leak post; firm confirmed a cyber incident",
+   "spice": 4,
+   "source": "https://www.accountantsdaily.com.au/technology/23149-darwin-based-accounting-firm-listed-by-hyflock-ransomware",
+   "flavor": "Old tax paperwork online? Watch for scams using your TFN or bank details."
   }
  ]
 }
