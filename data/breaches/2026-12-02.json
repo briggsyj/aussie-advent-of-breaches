@@ -1,5 +1,6 @@
 {
  "date": "2026-12-02",
+ "updated": "2026-12-28T15:03:14.989Z",
  "breaches": [
   {
    "org": "Murdoch University",
@@ -9,6 +10,15 @@
    "spice": 2,
    "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
    "flavor": "The plagiarism checker got copied."
+  },
+  {
+   "org": "Endeavour Group (Dan Murphy’s My Dan’s)",
+   "records": null,
+   "data": "Personal information of some My Dan’s loyalty club members reportedly stolen",
+   "via": "Unauthorised access reported by The Nightly; details not yet confirmed by the company",
+   "spice": 2,
+   "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
+   "flavor": "Loyalty accounts are a favourite target: be wary of unexpected member emails."
   }
  ]
 }
