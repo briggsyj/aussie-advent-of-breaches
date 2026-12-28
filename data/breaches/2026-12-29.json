@@ -1,6 +1,6 @@
 {
  "date": "2026-12-29",
- "updated": "2026-12-28T16:03:04.239Z",
+ "updated": "2026-12-28T22:02:56.942Z",
  "breaches": [
   {
    "org": "Aje",
@@ -73,6 +73,15 @@
    "spice": 2,
    "source": "https://eftm.com/2026/12/kmart-cyber-breach-yotpo-285255",
    "flavor": "Shopped MX Store online? Treat unexpected order emails with care."
+  },
+  {
+   "org": "Beginning Boutique",
+   "records": null,
+   "data": "Names, emails, some phone numbers, order numbers and products, order dates; no payment, ID or DOB, per Beginning Boutique",
+   "via": "Breach at Yotpo, a review and loyalty software provider; Beginning Boutique was notified on 13 Dec",
+   "spice": 2,
+   "source": "https://www.beginningboutique.com.au/pages/data-security-update",
+   "flavor": "Order-related texts or emails are the ones to double-check before clicking."
   }
  ]
 }
