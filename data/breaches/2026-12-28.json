@@ -1,6 +1,6 @@
 {
  "date": "2026-12-28",
- "updated": "2026-12-28T05:03:09.385Z",
+ "updated": "2026-12-28T08:03:01.599Z",
  "breaches": [
   {
    "org": "Kinatico (Cited)",
@@ -64,6 +64,24 @@
    "spice": 2,
    "source": "https://www.cyberdaily.au/security/14364-aussie-holiday-park-operators-compromised-by-rms-cloud-third-party-breach",
    "flavor": "Holiday park texts quoting your booking may be fake. Verify before replying."
+  },
+  {
+   "org": "Simone Perele",
+   "records": null,
+   "data": "Told customers their data was exposed in the Yotpo breach; data types not stated",
+   "via": "Third-party reviews and loyalty platform Yotpo",
+   "spice": 2,
+   "source": "https://www.smartcompany.com.au/information-technology/yotpo-breach-exposes-customer-data-for-rip-curl-purebaby-antler-and-more/",
+   "flavor": "Yotpo reach keeps spreading, this time to lingerie shoppers"
+  },
+  {
+   "org": "The Future Collective Company (Nourished Life, Flora & Fauna)",
+   "records": null,
+   "data": "Told customers their data was exposed in the Yotpo breach; data types not stated",
+   "via": "Third-party reviews and loyalty platform Yotpo",
+   "spice": 2,
+   "source": "https://www.smartcompany.com.au/information-technology/yotpo-breach-exposes-customer-data-for-rip-curl-purebaby-antler-and-more/",
+   "flavor": "Yotpo reach keeps spreading, this time to wellness shoppers"
   }
  ]
 }
