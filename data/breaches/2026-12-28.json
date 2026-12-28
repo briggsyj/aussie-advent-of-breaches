@@ -1,0 +1,69 @@
+{
+ "date": "2026-12-28",
+ "updated": "2026-12-28T05:03:09.385Z",
+ "breaches": [
+  {
+   "org": "Kinatico (Cited)",
+   "records": null,
+   "data": "Names, dates of birth and addresses; passport or licence numbers for 19 people; contact details for others",
+   "via": "Unauthorised access to legacy Cited platform; Cited taken offline",
+   "spice": 4,
+   "source": "https://stockwirex.com/asx-stock-news/tech-ai/kyp-kinatico-cyber-incident-investigation-december-2026/",
+   "flavor": "ID numbers are in play: watch for fake official messages quoting your details."
+  },
+  {
+   "org": "Napoleon Perdis",
+   "records": null,
+   "data": "Names, dates of birth, emails, phones, postal addresses and purchase histories; about 340,000 clients",
+   "via": "Breach at a third-party store platform; company notified customers and the OAIC",
+   "spice": 3,
+   "source": "https://www.yourlifechoices.com.au/technology/napoleon-perdis-data-breach-affects-340000-of-the-cosmetics-companys-clients/",
+   "flavor": "Birthday offers from a cosmetics brand? Check any message before you click."
+  },
+  {
+   "org": "Snowys Camping Goods",
+   "records": null,
+   "data": "Checkout and sign-in names, emails and phones; sign-in passwords possibly captured; card details not involved",
+   "via": "Malicious code on the website, Oct 5 to Nov 16; affected passwords reset",
+   "spice": 3,
+   "source": "https://www.yourlifechoices.com.au/technology/bought-camping-gear-online-retailer-warns-customers-passwords-may-be-exposed/",
+   "flavor": "Reused passwords are the risk here: change them on any site that shares one."
+  },
+  {
+   "org": "Lorna Jane",
+   "records": null,
+   "data": "Names, contact details, online purchase history and possibly account preferences; bank details reported safe",
+   "via": "Unauthorised access to customer data held by a third-party provider (Yotpo breach)",
+   "spice": 2,
+   "source": "https://www.yourlifechoices.com.au/retail/shopped-with-this-activewear-brand-watch-for-convincing-scam-texts/",
+   "flavor": "Scam texts may already use your name. Check before replying to any."
+  },
+  {
+   "org": "Who Gives A Crap",
+   "records": null,
+   "data": "Names, emails, phones, mailing addresses and total spend; no payment details, orders or passwords, per the company",
+   "via": "Unnamed US marketing software provider; provider disconnected from customer systems",
+   "spice": 2,
+   "source": "https://www.cyberdaily.au/security/14416-aussie-recycled-toilet-paper-brand-who-gives-a-crap-discloses-data-breach",
+   "flavor": "Toilet paper shoppers, watch for odd delivery texts. Verify before you tap."
+  },
+  {
+   "org": "Bookeasy (Queensland National Parks bookings)",
+   "records": null,
+   "data": "Park booking names, phone numbers, emails and possibly home addresses; no card details found, per Bookeasy",
+   "via": "Breach at Bookeasy, a third-party booking platform; QLD booking link paused",
+   "spice": 2,
+   "source": "https://parks.qld.gov.au/contactus/important-security-update",
+   "flavor": "Booked a campsite? Park staff will not ask for payment by text. Verify first."
+  },
+  {
+   "org": "RMS Cloud",
+   "records": null,
+   "data": "Guest reservation details used in phishing texts and emails; which guest records were accessed not stated",
+   "via": "Third-party breach of RMS Cloud, a holiday park booking platform",
+   "spice": 2,
+   "source": "https://www.cyberdaily.au/security/14364-aussie-holiday-park-operators-compromised-by-rms-cloud-third-party-breach",
+   "flavor": "Holiday park texts quoting your booking may be fake. Verify before replying."
+  }
+ ]
+}
