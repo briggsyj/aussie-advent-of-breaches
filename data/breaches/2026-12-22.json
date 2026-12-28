@@ -1,6 +1,6 @@
 {
  "date": "2026-12-22",
- "updated": "2026-12-24T01:39:22.856Z",
+ "updated": "2026-12-28T17:02:53.968Z",
  "breaches": [
   {
    "org": "Golf Australia (findings)",
@@ -91,6 +91,15 @@
    "spice": 2,
    "source": "https://www.maggiebeer.com.au/pages/notice",
    "flavor": "Real stores never ask for your card details by email. Check first."
+  },
+  {
+   "org": "nib Group",
+   "records": 60000,
+   "data": "Names, dates of birth, customer numbers and contact details for about 60,000 policyholders from 2020 and 2021; some corporate records",
+   "via": "Unauthorised access to an internal document storage system; method not disclosed",
+   "spice": 4,
+   "source": "https://itnews.com.au/news/nib-breach-hits-internal-document-storage-system-631240",
+   "flavor": "Health insurer data with birthdates: watch for calls quoting your policy."
   }
  ]
 }
