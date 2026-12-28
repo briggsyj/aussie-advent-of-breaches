@@ -1,0 +1,78 @@
+{
+ "date": "2026-12-29",
+ "updated": "2026-12-28T16:03:04.239Z",
+ "breaches": [
+  {
+   "org": "Aje",
+   "records": null,
+   "data": "Named as a Yotpo breach victim; data types not reported",
+   "via": "Breach at Yotpo, a reviews and loyalty platform used by online shops",
+   "spice": 2,
+   "source": "https://eftm.com/2026/12/kmart-cyber-breach-yotpo-285255",
+   "flavor": "Shopped Aje online? Treat unexpected order emails with care."
+  },
+  {
+   "org": "BikeBug",
+   "records": null,
+   "data": "Named as a Yotpo breach victim; data types not reported",
+   "via": "Breach at Yotpo, a reviews and loyalty platform used by online shops",
+   "spice": 2,
+   "source": "https://eftm.com/2026/12/kmart-cyber-breach-yotpo-285255",
+   "flavor": "Bought a bike online? Treat unexpected order emails with care."
+  },
+  {
+   "org": "Card.Gift",
+   "records": null,
+   "data": "Named as a Yotpo breach victim; data types not reported",
+   "via": "Breach at Yotpo, a reviews and loyalty platform used by online shops",
+   "spice": 2,
+   "source": "https://eftm.com/2026/12/kmart-cyber-breach-yotpo-285255",
+   "flavor": "Sent or received a gift card online? Check any gift card emails closely."
+  },
+  {
+   "org": "Ena Pelly",
+   "records": null,
+   "data": "Named as a Yotpo breach victim; data types not reported",
+   "via": "Breach at Yotpo, a reviews and loyalty platform used by online shops",
+   "spice": 2,
+   "source": "https://eftm.com/2026/12/kmart-cyber-breach-yotpo-285255",
+   "flavor": "Ordered from Ena Pelly online? Treat unexpected order emails with care."
+  },
+  {
+   "org": "Independence Australia",
+   "records": null,
+   "data": "Named as a Yotpo breach victim; data types not reported",
+   "via": "Breach at Yotpo, a reviews and loyalty platform used by online shops",
+   "spice": 2,
+   "source": "https://eftm.com/2026/12/kmart-cyber-breach-yotpo-285255",
+   "flavor": "Ordered from Independence online? Treat unexpected order emails with care."
+  },
+  {
+   "org": "Mingle",
+   "records": null,
+   "data": "Named as a Yotpo breach victim; data types not reported",
+   "via": "Breach at Yotpo, a reviews and loyalty platform used by online shops",
+   "spice": 2,
+   "source": "https://eftm.com/2026/12/kmart-cyber-breach-yotpo-285255",
+   "flavor": "Shopped Mingle online? Treat unexpected order emails with care."
+  },
+  {
+   "org": "MTB Direct",
+   "records": null,
+   "data": "Named as a Yotpo breach victim; data types not reported",
+   "via": "Breach at Yotpo, a reviews and loyalty platform used by online shops",
+   "spice": 2,
+   "source": "https://eftm.com/2026/12/kmart-cyber-breach-yotpo-285255",
+   "flavor": "Bought from MTB Direct online? Treat unexpected order emails with care."
+  },
+  {
+   "org": "MX Store",
+   "records": null,
+   "data": "Named as a Yotpo breach victim; data types not reported",
+   "via": "Breach at Yotpo, a reviews and loyalty platform used by online shops",
+   "spice": 2,
+   "source": "https://eftm.com/2026/12/kmart-cyber-breach-yotpo-285255",
+   "flavor": "Shopped MX Store online? Treat unexpected order emails with care."
+  }
+ ]
+}
