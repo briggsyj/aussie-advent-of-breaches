@@ -1,6 +1,6 @@
 {
  "date": "2026-12-11",
- "updated": "2026-12-25T13:04:11.559Z",
+ "updated": "2026-12-29T01:03:11.966Z",
  "breaches": [
   {
    "org": "David Jones",
@@ -64,6 +64,15 @@
    "spice": 2,
    "source": "https://www.ccia.org.au/blog/important-information-regarding-a-third-party-data-security-incident",
    "flavor": "Donors, be wary of calls asking for personal or financial details."
+  },
+  {
+   "org": "OFX",
+   "records": null,
+   "data": "Names, contacts, date of birth, bank account and transfer details, IP or device info; some ID numbers; Australian clients unconfirmed",
+   "via": "Unauthorised access to client data, announced 2 October 2026",
+   "spice": 4,
+   "source": "https://www.ofx.com/en-au/security/cyber-statement-of-notification/",
+   "flavor": "Bank details were involved, so treat unexpected payment requests with suspicion"
   }
  ]
 }
