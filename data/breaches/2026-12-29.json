@@ -1,6 +1,6 @@
 {
  "date": "2026-12-29",
- "updated": "2026-12-29T00:03:10.558Z",
+ "updated": "2026-12-29T02:02:34.093Z",
  "breaches": [
   {
    "org": "Aje",
@@ -154,6 +154,24 @@
    "spice": 2,
    "source": "https://eftm.com/2026/12/kmart-cyber-breach-yotpo-285255",
    "flavor": "Shopped Otterbox online? Treat unexpected order emails with care."
+  },
+  {
+   "org": "Coles",
+   "records": null,
+   "data": "Unconfirmed: dozens of user logins reportedly taken via a worker induction portal; Coles says no customer data found",
+   "via": "Intrusion via a worker safety induction portal, reportedly AI-assisted, disputed by Coles",
+   "spice": 3,
+   "source": "https://www.abc.net.au/news/2026-12-18/coles-supermarket-ai-cyber-attack-bigger-than-reported/107512394",
+   "flavor": "Coles says shop as normal, but change any reused passwords."
+  },
+  {
+   "org": "Roxy",
+   "records": null,
+   "data": "Named as a Yotpo breach victim; customers reportedly notified; data types not reported",
+   "via": "Breach at Yotpo, a reviews and loyalty platform used by online shops",
+   "spice": 2,
+   "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
+   "flavor": "Shopped Roxy online? Watch for unexpected order emails."
   }
  ]
 }
