@@ -1,6 +1,6 @@
 {
  "date": "2026-12-29",
- "updated": "2026-12-28T22:02:56.942Z",
+ "updated": "2026-12-29T00:03:10.558Z",
  "breaches": [
   {
    "org": "Aje",
@@ -82,6 +82,78 @@
    "spice": 2,
    "source": "https://www.beginningboutique.com.au/pages/data-security-update",
    "flavor": "Order-related texts or emails are the ones to double-check before clicking."
+  },
+  {
+   "org": "Canva",
+   "records": null,
+   "data": "Some enterprise customer records: business contact details and routine business documents",
+   "via": "Third-party product feedback tool Canny, linked to Canva’s Salesforce account",
+   "spice": 2,
+   "source": "https://www.cyberdaily.au/security/14317-exclusive-aussie-software-giant-canva-confirms-third-party-data-incident",
+   "flavor": "Canva says its designs and accounts are safe, so watch your inbox instead."
+  },
+  {
+   "org": "Sussan",
+   "records": null,
+   "data": "Named as a Yotpo breach victim; data types not reported",
+   "via": "Breach at Yotpo, a reviews and loyalty platform used by online shops",
+   "spice": 2,
+   "source": "https://eftm.com/2026/12/kmart-cyber-breach-yotpo-285255",
+   "flavor": "Shopped Sussan’s brands online? Treat unexpected order emails with care."
+  },
+  {
+   "org": "Sheet Society",
+   "records": null,
+   "data": "Named as a Yotpo breach victim; data types not reported",
+   "via": "Breach at Yotpo, a reviews and loyalty platform used by online shops",
+   "spice": 2,
+   "source": "https://eftm.com/2026/12/kmart-cyber-breach-yotpo-285255",
+   "flavor": "Bought bedding online? Treat unexpected order emails with care."
+  },
+  {
+   "org": "Spell",
+   "records": null,
+   "data": "Named as a Yotpo breach victim; data types not reported",
+   "via": "Breach at Yotpo, a reviews and loyalty platform used by online shops",
+   "spice": 2,
+   "source": "https://eftm.com/2026/12/kmart-cyber-breach-yotpo-285255",
+   "flavor": "Shopped Spell online? Treat unexpected order emails with care."
+  },
+  {
+   "org": "PetPost",
+   "records": null,
+   "data": "Named as a Yotpo breach victim; data types not reported",
+   "via": "Breach at Yotpo, a reviews and loyalty platform used by online shops",
+   "spice": 2,
+   "source": "https://eftm.com/2026/12/kmart-cyber-breach-yotpo-285255",
+   "flavor": "Bought pet gear online? Treat unexpected order emails with care."
+  },
+  {
+   "org": "Nala",
+   "records": null,
+   "data": "Named as a Yotpo breach victim; data types not reported",
+   "via": "Breach at Yotpo, a reviews and loyalty platform used by online shops",
+   "spice": 2,
+   "source": "https://eftm.com/2026/12/kmart-cyber-breach-yotpo-285255",
+   "flavor": "Shopped Nala online? Treat unexpected order emails with care."
+  },
+  {
+   "org": "Speedo",
+   "records": null,
+   "data": "Named as a Yotpo breach victim; data types not reported",
+   "via": "Breach at Yotpo, a reviews and loyalty platform used by online shops",
+   "spice": 2,
+   "source": "https://eftm.com/2026/12/kmart-cyber-breach-yotpo-285255",
+   "flavor": "Shopped Speedo online? Treat unexpected order emails with care."
+  },
+  {
+   "org": "Otterbox",
+   "records": null,
+   "data": "Named as a Yotpo breach victim; data types not reported",
+   "via": "Breach at Yotpo, a reviews and loyalty platform used by online shops",
+   "spice": 2,
+   "source": "https://eftm.com/2026/12/kmart-cyber-breach-yotpo-285255",
+   "flavor": "Shopped Otterbox online? Treat unexpected order emails with care."
   }
  ]
 }
