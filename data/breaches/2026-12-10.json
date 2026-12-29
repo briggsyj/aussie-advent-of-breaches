@@ -1,6 +1,6 @@
 {
  "date": "2026-12-10",
- "updated": "2026-12-24T16:02:43.146Z",
+ "updated": "2026-12-29T06:02:36.489Z",
  "breaches": [
   {
    "org": "Nestlé",
@@ -91,6 +91,15 @@
    "spice": 2,
    "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
    "flavor": "Beauty buyers: treat surprise order messages with caution."
+  },
+  {
+   "org": "McPhersons (Manicare, Swisspers, Lady Jayne)",
+   "records": null,
+   "data": "Not yet confirmed whether customer or other sensitive data was accessed; orders disrupted",
+   "via": "Unauthorised access to IT systems detected 9 December; company says contained",
+   "spice": 1,
+   "source": "https://www.smartcompany.com.au/information-technology/one-week-18-businesses-customer-records-list-of-australia-cyber-breach-attack/",
+   "flavor": "Ordered Manicare or Swisspers lately? Keep an eye on order emails."
   }
  ]
 }
