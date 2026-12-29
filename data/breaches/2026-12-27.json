@@ -1,6 +1,6 @@
 {
  "date": "2026-12-27",
- "updated": "2026-12-27T09:04:49.898Z",
+ "updated": "2026-12-29T03:02:52.496Z",
  "breaches": [
   {
    "org": "Fujifilm Reimagine",
@@ -55,6 +55,15 @@
    "spice": 4,
    "source": "https://1news.co.nz/2026/12/27/cards-leaked-in-electrolux-hack-in-australia",
    "flavor": "Bought spare parts online this season? Check card statements for odd charges."
+  },
+  {
+   "org": "Synnex Australia",
+   "records": null,
+   "data": "Azure tokens obtained in at least 426 Microsoft 365 tenants per Huntress; data viewed not yet known",
+   "via": "Stolen technician login used through delegated partner (GDAP) access",
+   "spice": 3,
+   "source": "https://blog.ciaops.com/2026/12/29/the-synnex-australia-compromise-what-huntress-found-and-how-to-check-and-fix-it-with-grok-bot/",
+   "flavor": "Delegated access is handy right up until someone else is holding the key."
   }
  ]
 }
