@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-30",
+ "updated": "2026-12-30T20:02:47.844Z",
+ "breaches": [
+  {
+   "org": "Culture Kings",
+   "records": null,
+   "data": "Names, emails, phone numbers and products ordered; no payment details, passwords or addresses",
+   "via": "Breach at Yotpo, its review platform provider",
+   "spice": 2,
+   "source": "https://gcmag.com.au/culture-kings-warns-shoppers-after-data-incident/",
+   "flavor": "Shopped Culture Kings online? Treat unexpected order emails with care."
+  }
+ ]
+}
