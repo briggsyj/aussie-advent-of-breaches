@@ -1,6 +1,6 @@
 {
  "date": "2026-12-30",
- "updated": "2026-12-30T20:02:47.844Z",
+ "updated": "2026-12-30T23:03:00.149Z",
  "breaches": [
   {
    "org": "Culture Kings",
@@ -10,6 +10,15 @@
    "spice": 2,
    "source": "https://gcmag.com.au/culture-kings-warns-shoppers-after-data-incident/",
    "flavor": "Shopped Culture Kings online? Treat unexpected order emails with care."
+  },
+  {
+   "org": "Equifax Australia",
+   "records": null,
+   "data": "Individual credit files viewed over three days using a lending customer’s login; at least 10 people targeted with fake loan applications",
+   "via": "Misuse of a Pepper Money lending customer’s credentials; Equifax says its own systems were not compromised",
+   "spice": 4,
+   "source": "https://kiosknews.app/article/7e0166b1b19ed856",
+   "flavor": "Check your credit file for loan applications you did not make."
   }
  ]
 }
