@@ -1,6 +1,6 @@
 {
  "date": "2026-12-12",
- "updated": "2026-12-27T18:04:28.616Z",
+ "updated": "2026-12-31T16:03:27.055Z",
  "breaches": [
   {
    "org": "QRIDA (Queensland)",
@@ -37,6 +37,15 @@
    "spice": 3,
    "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
    "flavor": "Campus-themed phishing is the thing to watch for in the coming weeks."
+  },
+  {
+   "org": "IAG",
+   "records": null,
+   "data": "Work contact details of fewer than 20 Queensland Health staff",
+   "via": "Third-party provider incident, per Queensland Government update",
+   "spice": 2,
+   "source": "https://www.cdsb.qld.gov.au/news/cyber-response",
+   "flavor": "Only work contacts were involved, so treat odd work emails with care."
   }
  ]
 }

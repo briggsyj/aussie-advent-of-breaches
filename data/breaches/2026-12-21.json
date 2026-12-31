@@ -1,6 +1,6 @@
 {
  "date": "2026-12-21",
- "updated": "2026-12-25T17:03:29.060Z",
+ "updated": "2026-12-31T16:03:26.939Z",
  "breaches": [
   {
    "org": "Yazio (calorie app)",
@@ -91,6 +91,15 @@
    "spice": 3,
    "source": "https://www.upguard.com/news/act-government-data-breach-2026-12-21",
    "flavor": "Attended an ACT hearing? Watch for odd calls or emails about your case."
+  },
+  {
+   "org": "Learning On-Line",
+   "records": 29267,
+   "data": "Names, payroll numbers and work emails of 29,267 Hospital and Health Service staff",
+   "via": "Third-party provider incident, per Queensland Government update",
+   "spice": 3,
+   "source": "https://www.cdsb.qld.gov.au/news/cyber-response",
+   "flavor": "Payroll numbers and work emails are phishing bait, so check odd pay emails."
   }
  ]
 }
