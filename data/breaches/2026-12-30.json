@@ -1,6 +1,6 @@
 {
  "date": "2026-12-30",
- "updated": "2026-12-30T23:03:00.149Z",
+ "updated": "2026-12-31T08:02:09.963Z",
  "breaches": [
   {
    "org": "Culture Kings",
@@ -19,6 +19,15 @@
    "spice": 4,
    "source": "https://kiosknews.app/article/7e0166b1b19ed856",
    "flavor": "Check your credit file for loan applications you did not make."
+  },
+  {
+   "org": "CommSec (Commonwealth Bank)",
+   "records": null,
+   "data": "Copies of driver’s licences and passports held by a third-party ID checker, for a small number of customers who opened or verified accounts in November",
+   "via": "Identity verification provider AU10TIX; CommSec’s own systems were not affected",
+   "spice": 4,
+   "source": "https://aapnews.aap.com.au/news/australian-share-traders-alerted-over-data-breach",
+   "flavor": "Opened a CommSec account in November? Keep an eye out for ID misuse."
   }
  ]
 }
