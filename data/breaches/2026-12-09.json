@@ -1,6 +1,6 @@
 {
  "date": "2026-12-09",
- "updated": "2026-12-24T04:02:18.910Z",
+ "updated": "2026-12-31T06:03:07.127Z",
  "breaches": [
   {
    "org": "Mind Australia",
@@ -46,6 +46,15 @@
    "spice": 2,
    "source": "https://tfehotels.com/en/important-notice/",
    "flavor": "Check-in was smooth. Check-out took your data."
+  },
+  {
+   "org": "Woolworths",
+   "records": null,
+   "data": "Woolworths found a sample of customer data posted online, not yet verified; a dark-web sale listing (unconfirmed) claims 93GB",
+   "via": "Dark-web listing by a seller calling themselves KrimCo (unconfirmed); Woolworths says a sample appeared online",
+   "spice": 4,
+   "source": "https://www.helpnetsecurity.com/2026/12/09/woolworths-data-breach-online-shopping/",
+   "flavor": "Woolworths shoppers: beware scam calls and texts posing as Everyday Rewards."
   }
  ]
 }
