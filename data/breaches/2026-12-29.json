@@ -1,6 +1,6 @@
 {
  "date": "2026-12-29",
- "updated": "2026-12-29T02:02:34.093Z",
+ "updated": "2026-12-31T19:03:15.110Z",
  "breaches": [
   {
    "org": "Aje",
@@ -172,6 +172,15 @@
    "spice": 2,
    "source": "https://thenightly.com.au/australia/listed-every-aussie-company-targeted-by-hacks-c-23282109",
    "flavor": "Shopped Roxy online? Watch for unexpected order emails."
+  },
+  {
+   "org": "MyBudget",
+   "records": null,
+   "data": "Not confirmed whether client data was accessed; older app and client portal taken offline",
+   "via": "Suspicious activity first detected 20 Dec, confirmed cyber-related 29 Dec",
+   "spice": 4,
+   "source": "https://www.quebecnouvelles.com/mybudget-customers-locked-out-of-finances-amid-cybercrisis-1597048.html",
+   "flavor": "Locked out of your budget app? Check your bank and watch for unexpected contact."
   }
  ]
 }

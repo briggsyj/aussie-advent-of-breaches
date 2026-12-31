@@ -1,6 +1,6 @@
 {
  "date": "2026-12-31",
- "updated": "2026-12-31T15:02:37.330Z",
+ "updated": "2026-12-31T19:03:14.966Z",
  "breaches": [
   {
    "org": "Smiggle",
@@ -19,6 +19,24 @@
    "spice": 4,
    "source": "https://abc.net.au/news/2026-12-31/equifax-customers-fraudulent-loan-pepper-money/107546766",
    "flavor": "A credit freeze blocked one fake loan try, so a freeze may be worth a look."
+  },
+  {
+   "org": "mycar tyre and auto",
+   "records": null,
+   "data": "Names, contact details and partial payment details; full card numbers not accessed",
+   "via": "Cyber incident on website and booking platform, identified late 23 Dec; store bookings unaffected",
+   "spice": 4,
+   "source": "https://au.finance.yahoo.com/news/aussie-car-giant-hit-cyber-123759756.html",
+   "flavor": "Booked a tyre online? Watch for scam calls quoting your booking details."
+  },
+  {
+   "org": "Peter Alexander",
+   "records": null,
+   "data": "Email addresses and first names of customers in Australia and New Zealand",
+   "via": "Unauthorised third party accessed company systems, per customer email",
+   "spice": 2,
+   "source": "https://archyde.com/peter-alexander-customer-data-breach-exposes-names-emails-australia",
+   "flavor": "Got a Peter Alexander account? Be wary of fake emails and texts."
   }
  ]
 }
