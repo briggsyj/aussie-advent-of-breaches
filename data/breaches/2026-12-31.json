@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-31",
+ "updated": "2026-12-31T10:02:29.303Z",
+ "breaches": [
+  {
+   "org": "Smiggle",
+   "records": null,
+   "data": "Personal information; types and number of customers not stated",
+   "via": "Unauthorised third party accessed company systems, per Smiggle email to customers",
+   "spice": 2,
+   "source": "https://thenightly.com.au/business/smiggle-hack-beloved-australian-stationary-brand-attacked-in-data-breach-c-23356439",
+   "flavor": "Shopped at Smiggle? Be wary of fake messages posing as the brand."
+  }
+ ]
+}
