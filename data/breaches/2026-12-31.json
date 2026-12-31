@@ -1,6 +1,6 @@
 {
  "date": "2026-12-31",
- "updated": "2026-12-31T19:03:14.966Z",
+ "updated": "2026-12-31T21:02:59.873Z",
  "breaches": [
   {
    "org": "Smiggle",
@@ -37,6 +37,15 @@
    "spice": 2,
    "source": "https://archyde.com/peter-alexander-customer-data-breach-exposes-names-emails-australia",
    "flavor": "Got a Peter Alexander account? Be wary of fake emails and texts."
+  },
+  {
+   "org": "CommSec (Commonwealth Bank)",
+   "records": null,
+   "data": "Copies of passports or photo ID and selfies from identity checks; number of customers not stated",
+   "via": "Breach at third-party ID checker AU10TIX in November, per ABC",
+   "spice": 4,
+   "source": "https://abc.net.au/news/2026-12-31/commsec-clients-passport-details-stolen-cyber-attack/107548210",
+   "flavor": "Had a CommSec ID check? Be wary of calls about your passport."
   }
  ]
 }
