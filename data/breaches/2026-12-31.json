@@ -1,6 +1,6 @@
 {
  "date": "2026-12-31",
- "updated": "2026-12-31T10:02:29.303Z",
+ "updated": "2026-12-31T15:02:37.330Z",
  "breaches": [
   {
    "org": "Smiggle",
@@ -10,6 +10,15 @@
    "spice": 2,
    "source": "https://thenightly.com.au/business/smiggle-hack-beloved-australian-stationary-brand-attacked-in-data-breach-c-23356439",
    "flavor": "Shopped at Smiggle? Be wary of fake messages posing as the brand."
+  },
+  {
+   "org": "Equifax Australia",
+   "records": null,
+   "data": "Credit files viewed over three days; at least 10 people report fraudulent $1,000 loan attempts",
+   "via": "Unauthorised login using a lending customer’s credentials",
+   "spice": 4,
+   "source": "https://abc.net.au/news/2026-12-31/equifax-customers-fraudulent-loan-pepper-money/107546766",
+   "flavor": "A credit freeze blocked one fake loan try, so a freeze may be worth a look."
   }
  ]
 }
