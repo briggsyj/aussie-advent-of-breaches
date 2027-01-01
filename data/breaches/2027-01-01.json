@@ -1,6 +1,6 @@
 {
  "date": "2027-01-01",
- "updated": "2027-01-01T06:02:51.701Z",
+ "updated": "2027-01-01T08:02:37.140Z",
  "breaches": [
   {
    "org": "Chemist Warehouse",
@@ -10,6 +10,15 @@
    "spice": 4,
    "source": "https://gazewire.com/technology-innovation/cybersecurity/chemist-warehouse-discloses-data-breach-affecting-thousands-of-customers",
    "flavor": "Declined card attempts, lingering worries: check your statements this week."
+  },
+  {
+   "org": "Summ (formerly Crypto Tax Calculator)",
+   "records": null,
+   "data": "Customer email addresses, card brand and card expiry dates; no passwords or full card numbers",
+   "via": "Unauthorised access to customer contact records on a third-party platform used by several companies",
+   "spice": 2,
+   "source": "https://smbtech.au/news/crypto-tax-platform-summ-discloses-security-incident-involving-third-party-provider/",
+   "flavor": "Check the web address before signing in; the leaked details make phishing easier"
   }
  ]
 }
