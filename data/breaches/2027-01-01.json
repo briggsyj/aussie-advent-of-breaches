@@ -1,6 +1,6 @@
 {
  "date": "2027-01-01",
- "updated": "2027-01-01T08:02:37.140Z",
+ "updated": "2027-01-01T10:02:28.666Z",
  "breaches": [
   {
    "org": "Chemist Warehouse",
@@ -19,6 +19,15 @@
    "spice": 2,
    "source": "https://smbtech.au/news/crypto-tax-platform-summ-discloses-security-incident-involving-third-party-provider/",
    "flavor": "Check the web address before signing in; the leaked details make phishing easier"
+  },
+  {
+   "org": "Plaud",
+   "records": null,
+   "data": "Recordings, transcripts and AI summaries; number affected not disclosed, Australian users unconfirmed",
+   "via": "Intruder reached part of the AI recorder maker’s AWS cloud storage",
+   "spice": 3,
+   "source": "https://itwire.com/business-it-news/security/pyjamas-pills-and-private-meetings-the-peter-alexander-chemist-warehouse-and-plaud-hacks-carry-australias-breach-wave-into-2027",
+   "flavor": "Your meeting notes went for a walk; watch for odd follow-up emails."
   }
  ]
 }
