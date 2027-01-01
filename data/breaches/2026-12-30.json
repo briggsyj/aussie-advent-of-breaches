@@ -1,6 +1,6 @@
 {
  "date": "2026-12-30",
- "updated": "2026-12-31T08:02:09.963Z",
+ "updated": "2027-01-01T22:02:16.609Z",
  "breaches": [
   {
    "org": "Culture Kings",
@@ -28,6 +28,15 @@
    "spice": 4,
    "source": "https://aapnews.aap.com.au/news/australian-share-traders-alerted-over-data-breach",
    "flavor": "Opened a CommSec account in November? Keep an eye out for ID misuse."
+  },
+  {
+   "org": "Programmed",
+   "records": null,
+   "data": "Staff and candidate contact, ID, bank, tax, medical and police check records on FastTrack360; unconfirmed",
+   "via": "Unauthorised access to FastTrack360 platform run by The Access Group",
+   "spice": 5,
+   "source": "https://programmed.com.au/fasttrack-360-security-update/",
+   "flavor": "Health records possibly involved: verify callers before sharing ID or bank info"
   }
  ]
 }
