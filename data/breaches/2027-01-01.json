@@ -1,0 +1,15 @@
+{
+ "date": "2027-01-01",
+ "updated": "2027-01-01T06:02:51.701Z",
+ "breaches": [
+  {
+   "org": "Chemist Warehouse",
+   "records": 4300,
+   "data": "Customer personal info, plus last four card digits and expiry dates from declined payments",
+   "via": "Cyber-attack on a small subset of online customer records",
+   "spice": 4,
+   "source": "https://gazewire.com/technology-innovation/cybersecurity/chemist-warehouse-discloses-data-breach-affecting-thousands-of-customers",
+   "flavor": "Declined card attempts, lingering worries: check your statements this week."
+  }
+ ]
+}
